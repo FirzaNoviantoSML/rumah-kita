@@ -9,7 +9,9 @@ import { ApiError, chooseSpace, destination, errorText, loadProfile, watchSessio
  * Loads the profile from the server for every protected page. `also` lists extra paths that
  * a completed profile may open (for example the one-time space picker after onboarding).
  */
-export function Protected({children,also=[]}:{children:(profile:Profile)=>ReactNode,also?:string[]}) {
+export function Protected({children,also=[],stayOnSwitch=false}:{
+  children:(profile:Profile)=>ReactNode;also?:string[];stayOnSwitch?:boolean
+}) {
   const router=useRouter()
   const path=usePathname()
   const [profile,setProfile]=useState<Profile>()
@@ -89,7 +91,10 @@ export function Protected({children,also=[]}:{children:(profile:Profile)=>ReactN
           setProfile(undefined)
           setSaving(false)
           const target=await chooseSpace(id)
-          if(active) router.replace(target.kind==='personal'?'/saya':'/keluarga/'+target.id)
+          if(stayOnSwitch) {
+            const current=await loadProfile()
+            if(active) {setProfile(current);switching=false}
+          } else if(active) router.replace(target.kind==='personal'?'/saya':'/keluarga/'+target.id)
         } catch {
           if(!active) return
           setNotice('Perpindahan dibatalkan. Periksa koneksi dan akses ruang.')
@@ -118,7 +123,7 @@ export function Protected({children,also=[]}:{children:(profile:Profile)=>ReactN
     }
     // `also` is a static list per page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[attempt,path,router])
+  },[attempt,path,router,stayOnSwitch])
   // Another tab signed out: leave. Another tab signed in: ask the server who we are now.
   useEffect(()=>watchSession(signal=>{
     if (signal==='signed-out') {

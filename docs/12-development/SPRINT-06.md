@@ -1,6 +1,6 @@
 # RumahKita · Sprint 06
 
-**Verifikasi lokal selesai · 30 Desember 2026.** Checkpoint A diterima Product Owner untuk akun mandiri sesuai D-45. Checkpoint B–F lulus dalam cakupan lokal laporan ini. Penerimaan Sprint 06 tetap menjadi keputusan Product Owner.
+**Diterima Product Owner berdasarkan verifikasi lokal.** Checkpoint A mencakup akun mandiri sesuai D-45. Checkpoint B–F lulus dalam cakupan lokal laporan ini. [Sprint 07](SPRINT-07.md) dilanjutkan setelah persetujuan.
 
 ## Pemulihan
 
@@ -144,4 +144,4 @@ Selama resource sesi masih tersedia, `/bin/zsh /tmp/rk06-resume.bFBR7Q8j/verify-
 - Verifikasi memperbarui `tests/starter.test.mjs`, `database.test.ts`, `privileges.mjs`, `vault-integration.mjs`, `sprint05.mjs`, `scripts/diary-e2e.mjs`, `vault-e2e.mjs`, `child-e2e.mjs` dan `smoke.mjs`.
 - Dokumen memperbarui README akar, Kamus data, README API, kontrak JSON/YAML/Explorer, tipe hasil generator, PROGRESS, BACKLOG, ROADMAP, CHANGELOG, DECISIONS, ADR dan threat model. Laporan ini dan tangkapan layar Sprint 06 dibuat saat resume.
 
-Kapasitas disk tercatat sekitar 1,6 GiB saat mulai, 470 MiB ketika browser aktif dan 564 MiB setelah stack uji berhenti. Dependensi, binari Playwright, PostgreSQL dan Mailpit yang tersedia dipakai kembali. Tidak ada penghapusan inbox pengguna, database, volume atau berkas pengguna. Sprint 07 menunggu persetujuan Product Owner.
+Kapasitas disk tercatat sekitar 1,6 GiB saat mulai, 470 MiB ketika browser aktif dan 564 MiB setelah stack uji berhenti. Dependensi, binari Playwright, PostgreSQL dan Mailpit yang tersedia dipakai kembali. Tidak ada penghapusan inbox pengguna, database, volume atau berkas pengguna.

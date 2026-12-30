@@ -1,12 +1,18 @@
 # RumahKita · Progres dan laporan audit
 
+## Sprint 07 · Agenda dan Kalender
+
+Product Owner menerima Sprint 06 berdasarkan implementasi dan pengujian lokal. Sprint 07 dimulai dari migrasi 018 dan OpenAPI 1.10.0. Checkpoint A mengerjakan RK-10–12 dan uji perpindahan ruang RK-04. D-44 dan D-45 tetap berlaku.
+
+**Checkpoint A lulus.** Migrasi 019–020 diterapkan di `rk07_agenda_integration_dev`. Tes HTTP Agenda lulus 6 hasil termasuk isolasi ruang, revisi serentak, DST, pengecualian, pencabutan akses, peran runtime dan deduplikasi pengingat. OpenAPI 1.11.0 lulus validasi. Berkas utama `agenda.controller.ts` dan migrasi 019–020. **Checkpoint B** sudah terintegrasi pada `/agenda` dan `/notifikasi`; verifikasi browser dan tangkapan layar berjalan. Konfigurasi uji ada di `/tmp/rk07.gZ6UQFYq/env`.
+
 ## Sprint 06 · Pemulihan sesi · 30 Desember 2026
 
 **Checkpoint A diterima dalam scope lokal akun mandiri. Checkpoint B–F lulus lokal dan siap ditinjau Product Owner.** Log historis `all14` memuat 28/28 regresi di setiap mesin Chromium, Firefox dan WebKit. Saat resume, migrasi 015–018 menambahkan draf terenkripsi, mood privat, sharing dengan verifikasi fingerprint D-46 dan refleksi mock lokal. Migrasi terakhir **018**. OpenAPI 1.10.0 memuat 158 jalur, 238 operasi dan 90 aktif. Resume menambah 21 operasi draf, penerima dan audience, diary bersama, mood serta consent dan hasil refleksi. [Daftar rute, kriteria, bukti, tangkapan layar dan berkas](SPRINT-06.md).
 
 Verifikasi akhir lulus 42 tes dasar, typecheck, build, smoke, pemulihan proxy, generator dan validator kontrak. PostgreSQL 16.16 lulus 110 pada rollback dan 55 pada commit. Enam khusus commit dan tiga khusus rollback dijalankan pada mode masing-masing. Diary, sharing, mood, refleksi dan Vault lulus di Chromium, Firefox serta WebKit. Axe nol temuan pada 42 kombinasi yang diperiksa. Regresi anak 15/15. Regresi umum 28/28 tiap browser dengan pengulangan khusus Firefox setelah peringatan pemuatan skrip. Pembatasan perangkat, XSS, metadata dan salinan penerima tercatat di [threat model](THREAT-MODEL-DIARY-VAULT.md).
 
-Pengujian resume memakai basis fiktif `rk06_resume_integration_dev` pada klaster PostgreSQL uji port 55596. Konfigurasi sesi ada di `/tmp/rk06-resume.bFBR7Q8j/env`. Web 3200, API 3206, Mailpit 12006/19006. PostgreSQL dan binari Mailpit serta Playwright dipakai kembali dari sesi sebelumnya. Suite rollback dan commit dijalankan berurutan. D-44 dan D-45 tetap berlaku. Sprint 07 menunggu keputusan penerimaan Sprint 06.
+Pengujian resume memakai basis fiktif `rk06_resume_integration_dev` pada klaster PostgreSQL uji port 55596. Konfigurasi sesi ada di `/tmp/rk06-resume.bFBR7Q8j/env`. Web 3200, API 3206, Mailpit 12006/19006. PostgreSQL dan binari Mailpit serta Playwright dipakai kembali dari sesi sebelumnya. Suite rollback dan commit dijalankan berurutan. D-44 dan D-45 tetap berlaku. Product Owner menerima Sprint 06 dan mengotorisasi Sprint 07.
 
 ## Sprint 06 · Security closure Checkpoint A
 

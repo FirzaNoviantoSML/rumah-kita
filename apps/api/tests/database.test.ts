@@ -21,7 +21,7 @@ test('semua jalur CLI dan runtime menolak target di luar _dev sebelum koneksi', 
   process.env.RK_APP_PASSWORD = 'runtime-fixture'
   assert.deepEqual(dbOptions().migrations, [])
   assert.equal(dbOptions().synchronize, false)
-  assert.equal(dbOptions('owner').migrations?.length, 18)
+  assert.equal(dbOptions('owner').migrations?.length, 20)
 })
 
 test('mode mock ditolak ketika proses API dimulai di produksi', async()=>{

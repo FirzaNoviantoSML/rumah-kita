@@ -174,6 +174,20 @@ class LocalDiaryReflection1798848000013 implements MigrationInterface {
   async down():Promise<void> { throw Error('Gunakan migrasi lanjutan untuk pemulihan.') }
 }
 
+class Agenda1798848000014 implements MigrationInterface {
+  async up(runner:QueryRunner) {
+    await runner.query(readFileSync(resolve(root,'database/migrations/019-agenda.sql'),'utf8'))
+  }
+  async down():Promise<void> { throw Error('Gunakan migrasi lanjutan untuk pemulihan.') }
+}
+
+class AgendaReminders1798848000015 implements MigrationInterface {
+  async up(runner:QueryRunner) {
+    await runner.query(readFileSync(resolve(root,'database/migrations/020-agenda-reminders.sql'),'utf8'))
+  }
+  async down():Promise<void> { throw Error('Gunakan migrasi lanjutan untuk pemulihan.') }
+}
+
 export function dbOptions(target: 'runtime' | 'owner' = 'runtime'): PostgresConnectionOptions {
   const database = required('POSTGRES_DB')
   if (process.env.NODE_ENV === 'production' || !/^[a-zA-Z0-9_]+_dev$/.test(database)) {
@@ -190,7 +204,7 @@ export function dbOptions(target: 'runtime' | 'owner' = 'runtime'): PostgresConn
     type:'postgres', host:'127.0.0.1', port:port('POSTGRES_PORT',5432),
     username, password, database, schema:'public', synchronize:false,
     entities:[DemoGuideRow], migrations:runtime ? [] : [InitialRumahKita1798070400000, DemoGuides1798502400000, EmailOnboarding1798588800000,
-      AccountSecurity1798675200000, Families1798761600000, RequestPrivacy1798761600001, DeferredOwner1798761600002, ChildAccounts1798761600003, GuardianApprovalConversion1798761600004, DeclarativeGuardianAdultManagers1798761600005, DiaryVault1798848000006, VaultGate1798848000007, VaultSignatures1798848000008, PersonalDiary1798848000009, EncryptedDiaryDrafts1798848000010, PrivateMood1798848000011, DiarySharing1798848000012, LocalDiaryReflection1798848000013],
+      AccountSecurity1798675200000, Families1798761600000, RequestPrivacy1798761600001, DeferredOwner1798761600002, ChildAccounts1798761600003, GuardianApprovalConversion1798761600004, DeclarativeGuardianAdultManagers1798761600005, DiaryVault1798848000006, VaultGate1798848000007, VaultSignatures1798848000008, PersonalDiary1798848000009, EncryptedDiaryDrafts1798848000010, PrivateMood1798848000011, DiarySharing1798848000012, LocalDiaryReflection1798848000013, Agenda1798848000014, AgendaReminders1798848000015],
     migrationsRun:false, migrationsTableName:'rk_migrations', logging:false,
     installExtensions:false
   }

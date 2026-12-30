@@ -929,13 +929,13 @@ export interface paths {
         };
         /**
          * Daftar agenda
-         * @description Pembuat atau peserta aktif di ruang ini.
+         * @description Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan dalam format RFC 3339. from dan to adalah tanggal lokal zona profil, inklusif, dengan selisih maksimal 62 hari. Setiap kemunculan dikembalikan terpisah.
          */
         get: operations["getSpacesSpaceIdEvents"];
         put?: never;
         /**
          * Buat agenda
-         * @description Anggota aktif ruang yang dituju. Periksa izin objek dan jenis ruang.
+         * @description Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan dalam format RFC 3339. Ruang keluarga mewajibkan audience selected atau family. startsLocal dan endsLocal memakai zona IANA zone. Pengulangan mengecualikan tanggal lokal yang tercantum.
          */
         post: operations["postSpacesSpaceIdEvents"];
         delete?: never;
@@ -953,18 +953,18 @@ export interface paths {
         };
         /**
          * Detail agenda
-         * @description Pembuat atau peserta aktif di ruang ini.
+         * @description Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan dalam format RFC 3339.
          */
         get: operations["getSpacesSpaceIdEventsId"];
         /**
          * Ganti data agenda
-         * @description Pembuat yang masih berizin. Seluruh kolom input diganti. Kolom opsional yang dilewatkan dikosongkan.
+         * @description Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan dalam format RFC 3339. Revisi usang menghasilkan 409.
          */
         put: operations["putSpacesSpaceIdEventsId"];
         post?: never;
         /**
          * Hapus atau arsipkan agenda
-         * @description Pembuat yang masih berizin.
+         * @description Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan dalam format RFC 3339. Revisi usang menghasilkan 409.
          */
         delete: operations["deleteSpacesSpaceIdEventsId"];
         options?: never;
@@ -982,7 +982,7 @@ export interface paths {
         get?: never;
         /**
          * Konfirmasi kehadiran
-         * @description Peserta sendiri.
+         * @description Hanya peserta aktif pada agenda asal. Respons no menghentikan pengingat peserta.
          */
         put: operations["putSpacesSpaceIdEventsEventIdRsvp"];
         post?: never;
@@ -1001,13 +1001,13 @@ export interface paths {
         };
         /**
          * Daftar tanggal istimewa
-         * @description Pembuat atau peserta aktif di ruang ini.
+         * @description Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan dalam format RFC 3339. from dan to adalah tanggal lokal zona profil, inklusif, dengan selisih maksimal 62 hari. Setiap kemunculan dikembalikan terpisah.
          */
         get: operations["getSpacesSpaceIdSpecialDates"];
         put?: never;
         /**
          * Buat tanggal istimewa
-         * @description Anggota aktif ruang yang dituju. Periksa izin objek dan jenis ruang.
+         * @description Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan dalam format RFC 3339. Ruang keluarga mewajibkan audience selected atau family. startsLocal dan endsLocal memakai zona IANA zone. Pengulangan mengecualikan tanggal lokal yang tercantum.
          */
         post: operations["postSpacesSpaceIdSpecialDates"];
         delete?: never;
@@ -1025,18 +1025,18 @@ export interface paths {
         };
         /**
          * Detail tanggal istimewa
-         * @description Pembuat atau peserta aktif di ruang ini.
+         * @description Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan dalam format RFC 3339.
          */
         get: operations["getSpacesSpaceIdSpecialDatesId"];
         /**
          * Ganti data tanggal istimewa
-         * @description Pembuat yang masih berizin. Seluruh kolom input diganti. Kolom opsional yang dilewatkan dikosongkan.
+         * @description Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan dalam format RFC 3339. Revisi usang menghasilkan 409.
          */
         put: operations["putSpacesSpaceIdSpecialDatesId"];
         post?: never;
         /**
          * Hapus atau arsipkan tanggal istimewa
-         * @description Pembuat yang masih berizin.
+         * @description Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan dalam format RFC 3339. Revisi usang menghasilkan 409.
          */
         delete: operations["deleteSpacesSpaceIdSpecialDatesId"];
         options?: never;
@@ -1053,7 +1053,7 @@ export interface paths {
         };
         /**
          * Kotak masuk
-         * @description Penerima aktif saja. Muat ulang izin sumber sebelum membuka.
+         * @description Penerima aktif pada ruang yang sama. Izin sumber diverifikasi ulang. Daftar tidak berisi judul atau cuplikan.
          */
         get: operations["getSpacesSpaceIdNotifications"];
         put?: never;
@@ -1074,7 +1074,7 @@ export interface paths {
         get?: never;
         /**
          * Tandai dibaca
-         * @description Penerima notifikasi.
+         * @description Penerima aktif pada ruang yang sama. Izin sumber diverifikasi ulang. Daftar tidak berisi judul atau cuplikan.
          */
         put: operations["putSpacesSpaceIdNotificationsIdRead"];
         post?: never;
@@ -1096,7 +1096,7 @@ export interface paths {
         post?: never;
         /**
          * Buang notifikasi
-         * @description Penerima notifikasi.
+         * @description Penerima aktif pada ruang yang sama. Izin sumber diverifikasi ulang. Daftar tidak berisi judul atau cuplikan.
          */
         delete: operations["deleteSpacesSpaceIdNotificationsId"];
         options?: never;
@@ -1111,10 +1111,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * Baca preferensi pengingat
+         * @description Hanya akun mandiri mengelola preferensi sendiri.
+         */
+        get: operations["getMeAgendaPreferences"];
         /**
          * Atur kategori pengingat
-         * @description Pemilik akun aktif.
+         * @description Hanya akun mandiri mengelola preferensi sendiri.
          */
         put: operations["putMeNotificationPreferences"];
         post?: never;
@@ -3484,6 +3488,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/spaces/{spaceId}/agenda/context": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Izin dan calon peserta agenda
+         * @description Anggota aktif pada ruang sah. Hanya akun mandiri dapat membuat agenda dan melihat daftar calon peserta terpilih.
+         */
+        get: operations["getSpaceAgendaContext"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/spaces/{spaceId}/notifications/{id}/source": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Buka sumber pengingat
+         * @description Penerima aktif pada ruang yang sama. Izin sumber diverifikasi ulang. Daftar tidak berisi judul atau cuplikan.
+         */
+        get: operations["getSpaceNotificationSource"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3831,84 +3875,146 @@ export interface components {
             nextCursor?: string;
         };
         Event: {
+            title: string;
+            zone: string;
+            /** @enum {string} */
+            audience: "private" | "selected" | "family";
+            participantIds: string[];
+            /** @enum {string} */
+            recurrence: "none" | "daily" | "weekly" | "monthly" | "yearly";
+            startsLocal?: string;
+            endsLocal?: string;
+            /** Format: date */
+            startsOn?: string;
+            /** Format: date */
+            endsOn?: string;
+            /** Format: date */
+            repeatUntil?: string;
+            exceptionDates: string[];
+            remindMinutes?: number;
             /** Format: uuid */
             id: string;
             /** Format: date-time */
             createdAt: string;
-            title: string;
+            /** @enum {string} */
+            kind: "event" | "special";
+            revision: number;
             /** Format: date-time */
             startsAt: string;
             /** Format: date-time */
             endsAt?: string;
-            zone: string;
-            participantIds: string[];
-            recurrence?: string;
-            remindMinutes?: number;
+            canEdit: boolean;
+            /** @enum {string} */
+            myResponse?: "invited" | "yes" | "no" | "maybe";
+            /** Format: date */
+            occurrenceDay?: string;
+            /** Format: date-time */
+            occurrenceStartsAt?: string;
+            /** Format: date-time */
+            occurrenceEndsAt?: string;
         };
         EventInput: {
             title: string;
-            /** Format: date-time */
-            startsAt: string;
-            /** Format: date-time */
-            endsAt?: string;
             zone: string;
+            /** @enum {string} */
+            audience: "private" | "selected" | "family";
             participantIds: string[];
-            recurrence?: string;
+            /** @enum {string} */
+            recurrence: "none" | "daily" | "weekly" | "monthly" | "yearly";
+            startsLocal?: string;
+            endsLocal?: string;
+            /** Format: date */
+            startsOn?: string;
+            /** Format: date */
+            endsOn?: string;
+            /** Format: date */
+            repeatUntil?: string;
+            exceptionDates?: string[];
             remindMinutes?: number;
-            /**
-             * @default event
-             * @enum {string}
-             */
-            kind: "event" | "trip";
         };
         EventPage: {
             items: components["schemas"]["Event"][];
-            nextCursor?: string;
         };
         PutSpacesSpaceIdEventsEventIdRsvpDto: {
             /** @enum {string} */
             response: "yes" | "no" | "maybe";
         };
         SpecialDate: {
+            title: string;
+            zone: string;
+            /** @enum {string} */
+            audience: "private" | "selected" | "family";
+            participantIds: string[];
+            /** @enum {string} */
+            recurrence: "none" | "yearly";
+            /** Format: date */
+            startsOn: string;
+            /** Format: date */
+            endsOn: string;
+            /** Format: date */
+            repeatUntil?: string;
+            exceptionDates: string[];
+            remindMinutes?: number;
+            /** @enum {string} */
+            specialType: "birthday" | "anniversary" | "other";
             /** Format: uuid */
             id: string;
             /** Format: date-time */
             createdAt: string;
-            title: string;
+            /** @enum {string} */
+            kind: "event" | "special";
+            revision: number;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt?: string;
+            canEdit: boolean;
+            /** @enum {string} */
+            myResponse?: "invited" | "yes" | "no" | "maybe";
             /** Format: date */
-            localDay: string;
-            zone: string;
-            yearly: boolean;
-            participantIds: string[];
-            remindMinutes?: number;
+            occurrenceDay?: string;
+            /** Format: date-time */
+            occurrenceStartsAt?: string;
+            /** Format: date-time */
+            occurrenceEndsAt?: string;
         };
         SpecialDateInput: {
             title: string;
-            /** Format: date */
-            localDay: string;
             zone: string;
-            yearly: boolean;
+            /** @enum {string} */
+            audience: "private" | "selected" | "family";
             participantIds: string[];
+            /** @enum {string} */
+            recurrence: "none" | "yearly";
+            /** Format: date */
+            startsOn: string;
+            /** Format: date */
+            endsOn: string;
+            /** Format: date */
+            repeatUntil?: string;
+            exceptionDates?: string[];
             remindMinutes?: number;
+            /** @enum {string} */
+            specialType: "birthday" | "anniversary" | "other";
         };
         SpecialDatePage: {
             items: components["schemas"]["SpecialDate"][];
-            nextCursor?: string;
         };
         Notification: {
             /** Format: uuid */
             id: string;
-            category: string;
+            /** @enum {string} */
+            category: "event" | "special";
             /** Format: date-time */
             dueAt: string;
             read: boolean;
         };
         NotificationPage: {
             items: components["schemas"]["Notification"][];
-            nextCursor?: string;
         };
         PutMeNotificationPreferencesDto: {
-            category: string;
+            /** @enum {string} */
+            category: "event" | "special";
             enabled: boolean;
         };
         Article: {
@@ -5005,6 +5111,66 @@ export interface components {
             /** Format: uuid */
             attempt?: string;
             ciphertext?: string | null;
+        };
+        EventUpdate: {
+            title: string;
+            zone: string;
+            /** @enum {string} */
+            audience: "private" | "selected" | "family";
+            participantIds: string[];
+            /** @enum {string} */
+            recurrence: "none" | "daily" | "weekly" | "monthly" | "yearly";
+            startsLocal?: string;
+            endsLocal?: string;
+            /** Format: date */
+            startsOn?: string;
+            /** Format: date */
+            endsOn?: string;
+            /** Format: date */
+            repeatUntil?: string;
+            exceptionDates?: string[];
+            remindMinutes?: number;
+            revision: number;
+        };
+        SpecialDateUpdate: {
+            title: string;
+            zone: string;
+            /** @enum {string} */
+            audience: "private" | "selected" | "family";
+            participantIds: string[];
+            /** @enum {string} */
+            recurrence: "none" | "yearly";
+            /** Format: date */
+            startsOn: string;
+            /** Format: date */
+            endsOn: string;
+            /** Format: date */
+            repeatUntil?: string;
+            exceptionDates?: string[];
+            remindMinutes?: number;
+            /** @enum {string} */
+            specialType: "birthday" | "anniversary" | "other";
+            revision: number;
+        };
+        AgendaContext: {
+            canCreate: boolean;
+            zone: string;
+            participants: {
+                /** Format: uuid */
+                id: string;
+                displayName: string;
+            }[];
+        };
+        NotificationSource: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            kind: "event" | "special";
+            /** Format: date */
+            on: string;
+        };
+        AgendaPreferences: {
+            items: components["schemas"]["PutMeNotificationPreferencesDto"][];
         };
     };
     responses: {
@@ -7831,9 +7997,6 @@ export interface operations {
     getSpacesSpaceIdEvents: {
         parameters: {
             query?: {
-                cursor?: string;
-                limit?: number;
-                sort?: "createdAt:desc" | "createdAt:asc";
                 from?: string;
                 to?: string;
             };
@@ -7855,14 +8018,22 @@ export interface operations {
                      * @example {
                      *       "items": [
                      *         {
-                     *           "id": "8fa3be0d-0e47-55ab-a508-10daa2f29bca",
-                     *           "createdAt": "2026-12-24T02:00:00Z",
-                     *           "title": "Sarapan bersama",
-                     *           "startsAt": "2027-01-02T02:00:00Z",
+                     *           "title": "Makan bersama",
                      *           "zone": "Asia/Jakarta",
-                     *           "participantIds": [
-                     *             "e7404c82-bac8-5651-890c-a02599cd4a02"
-                     *           ]
+                     *           "audience": "private",
+                     *           "participantIds": [],
+                     *           "recurrence": "none",
+                     *           "startsLocal": "2027-01-05T09:00",
+                     *           "endsLocal": "2027-01-05T10:00",
+                     *           "id": "00000000-0000-4000-8000-000000000001",
+                     *           "createdAt": "2026-12-30T10:00:00Z",
+                     *           "revision": 1,
+                     *           "kind": "event",
+                     *           "canEdit": true,
+                     *           "startsAt": "2027-01-05T02:00:00Z",
+                     *           "exceptionDates": [],
+                     *           "occurrenceDay": "2027-01-05",
+                     *           "occurrenceStartsAt": "2027-01-05T02:00:00Z"
                      *         }
                      *       ]
                      *     }
@@ -7893,19 +8064,20 @@ export interface operations {
             content: {
                 /**
                  * @example {
-                 *       "title": "Sarapan bersama",
-                 *       "startsAt": "2026-12-24T02:00:00Z",
+                 *       "title": "Makan bersama",
                  *       "zone": "Asia/Jakarta",
-                 *       "participantIds": [
-                 *         "e7404c82-bac8-5651-890c-a02599cd4a02"
-                 *       ]
+                 *       "audience": "private",
+                 *       "participantIds": [],
+                 *       "recurrence": "none",
+                 *       "startsLocal": "2027-01-05T09:00",
+                 *       "endsLocal": "2027-01-05T10:00"
                  *     }
                  */
                 "application/json": components["schemas"]["EventInput"];
             };
         };
         responses: {
-            /** @description Dibuat */
+            /** @description Berhasil */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -7913,14 +8085,20 @@ export interface operations {
                 content: {
                     /**
                      * @example {
-                     *       "id": "8fa3be0d-0e47-55ab-a508-10daa2f29bca",
-                     *       "createdAt": "2026-12-24T02:00:00Z",
-                     *       "title": "Sarapan bersama",
-                     *       "startsAt": "2027-01-02T02:00:00Z",
+                     *       "title": "Makan bersama",
                      *       "zone": "Asia/Jakarta",
-                     *       "participantIds": [
-                     *         "e7404c82-bac8-5651-890c-a02599cd4a02"
-                     *       ]
+                     *       "audience": "private",
+                     *       "participantIds": [],
+                     *       "recurrence": "none",
+                     *       "startsLocal": "2027-01-05T09:00",
+                     *       "endsLocal": "2027-01-05T10:00",
+                     *       "id": "00000000-0000-4000-8000-000000000001",
+                     *       "createdAt": "2026-12-30T10:00:00Z",
+                     *       "revision": 1,
+                     *       "kind": "event",
+                     *       "canEdit": true,
+                     *       "startsAt": "2027-01-05T02:00:00Z",
+                     *       "exceptionDates": []
                      *     }
                      */
                     "application/json": components["schemas"]["Event"];
@@ -7956,14 +8134,20 @@ export interface operations {
                 content: {
                     /**
                      * @example {
-                     *       "id": "8fa3be0d-0e47-55ab-a508-10daa2f29bca",
-                     *       "createdAt": "2026-12-24T02:00:00Z",
-                     *       "title": "Sarapan bersama",
-                     *       "startsAt": "2027-01-02T02:00:00Z",
+                     *       "title": "Makan bersama",
                      *       "zone": "Asia/Jakarta",
-                     *       "participantIds": [
-                     *         "e7404c82-bac8-5651-890c-a02599cd4a02"
-                     *       ]
+                     *       "audience": "private",
+                     *       "participantIds": [],
+                     *       "recurrence": "none",
+                     *       "startsLocal": "2027-01-05T09:00",
+                     *       "endsLocal": "2027-01-05T10:00",
+                     *       "id": "00000000-0000-4000-8000-000000000001",
+                     *       "createdAt": "2026-12-30T10:00:00Z",
+                     *       "revision": 1,
+                     *       "kind": "event",
+                     *       "canEdit": true,
+                     *       "startsAt": "2027-01-05T02:00:00Z",
+                     *       "exceptionDates": []
                      *     }
                      */
                     "application/json": components["schemas"]["Event"];
@@ -7993,15 +8177,17 @@ export interface operations {
             content: {
                 /**
                  * @example {
-                 *       "title": "Sarapan bersama",
-                 *       "startsAt": "2026-12-24T02:00:00Z",
+                 *       "title": "Makan bersama",
                  *       "zone": "Asia/Jakarta",
-                 *       "participantIds": [
-                 *         "e7404c82-bac8-5651-890c-a02599cd4a02"
-                 *       ]
+                 *       "audience": "private",
+                 *       "participantIds": [],
+                 *       "recurrence": "none",
+                 *       "startsLocal": "2027-01-05T09:00",
+                 *       "endsLocal": "2027-01-05T10:00",
+                 *       "revision": 1
                  *     }
                  */
-                "application/json": components["schemas"]["EventInput"];
+                "application/json": components["schemas"]["EventUpdate"];
             };
         };
         responses: {
@@ -8013,14 +8199,20 @@ export interface operations {
                 content: {
                     /**
                      * @example {
-                     *       "id": "8fa3be0d-0e47-55ab-a508-10daa2f29bca",
-                     *       "createdAt": "2026-12-24T02:00:00Z",
-                     *       "title": "Sarapan bersama",
-                     *       "startsAt": "2027-01-02T02:00:00Z",
+                     *       "title": "Makan bersama",
                      *       "zone": "Asia/Jakarta",
-                     *       "participantIds": [
-                     *         "e7404c82-bac8-5651-890c-a02599cd4a02"
-                     *       ]
+                     *       "audience": "private",
+                     *       "participantIds": [],
+                     *       "recurrence": "none",
+                     *       "startsLocal": "2027-01-05T09:00",
+                     *       "endsLocal": "2027-01-05T10:00",
+                     *       "id": "00000000-0000-4000-8000-000000000001",
+                     *       "createdAt": "2026-12-30T10:00:00Z",
+                     *       "revision": 2,
+                     *       "kind": "event",
+                     *       "canEdit": true,
+                     *       "startsAt": "2027-01-05T02:00:00Z",
+                     *       "exceptionDates": []
                      *     }
                      */
                     "application/json": components["schemas"]["Event"];
@@ -8039,7 +8231,9 @@ export interface operations {
     deleteSpacesSpaceIdEventsId: {
         parameters: {
             query?: never;
-            header?: never;
+            header: {
+                "X-Agenda-Revision": number;
+            };
             path: {
                 spaceId: string;
                 id: string;
@@ -8048,7 +8242,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Berhasil tanpa isi */
+            /** @description Berhasil */
             204: {
                 headers: {
                     [name: string]: unknown;
@@ -8086,7 +8280,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Berhasil tanpa isi */
+            /** @description Berhasil */
             204: {
                 headers: {
                     [name: string]: unknown;
@@ -8106,9 +8300,8 @@ export interface operations {
     getSpacesSpaceIdSpecialDates: {
         parameters: {
             query?: {
-                cursor?: string;
-                limit?: number;
-                sort?: "createdAt:desc" | "createdAt:asc";
+                from?: string;
+                to?: string;
             };
             header?: never;
             path: {
@@ -8128,15 +8321,23 @@ export interface operations {
                      * @example {
                      *       "items": [
                      *         {
-                     *           "id": "8fa3be0d-0e47-55ab-a508-10daa2f29bca",
-                     *           "createdAt": "2026-12-24T02:00:00Z",
-                     *           "title": "Sarapan bersama",
-                     *           "localDay": "2026-12-24",
+                     *           "title": "Ulang tahun keluarga",
                      *           "zone": "Asia/Jakarta",
-                     *           "yearly": true,
-                     *           "participantIds": [
-                     *             "e7404c82-bac8-5651-890c-a02599cd4a02"
-                     *           ]
+                     *           "audience": "private",
+                     *           "participantIds": [],
+                     *           "recurrence": "yearly",
+                     *           "startsOn": "2027-01-05",
+                     *           "endsOn": "2027-01-06",
+                     *           "specialType": "birthday",
+                     *           "id": "00000000-0000-4000-8000-000000000001",
+                     *           "createdAt": "2026-12-30T10:00:00Z",
+                     *           "revision": 1,
+                     *           "kind": "special",
+                     *           "canEdit": true,
+                     *           "startsAt": "2027-01-04T17:00:00Z",
+                     *           "exceptionDates": [],
+                     *           "occurrenceDay": "2027-01-05",
+                     *           "occurrenceStartsAt": "2027-01-04T17:00:00Z"
                      *         }
                      *       ]
                      *     }
@@ -8167,20 +8368,21 @@ export interface operations {
             content: {
                 /**
                  * @example {
-                 *       "title": "Sarapan bersama",
-                 *       "localDay": "2026-12-24",
+                 *       "title": "Ulang tahun keluarga",
                  *       "zone": "Asia/Jakarta",
-                 *       "yearly": true,
-                 *       "participantIds": [
-                 *         "e7404c82-bac8-5651-890c-a02599cd4a02"
-                 *       ]
+                 *       "audience": "private",
+                 *       "participantIds": [],
+                 *       "recurrence": "yearly",
+                 *       "startsOn": "2027-01-05",
+                 *       "endsOn": "2027-01-06",
+                 *       "specialType": "birthday"
                  *     }
                  */
                 "application/json": components["schemas"]["SpecialDateInput"];
             };
         };
         responses: {
-            /** @description Dibuat */
+            /** @description Berhasil */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -8188,15 +8390,21 @@ export interface operations {
                 content: {
                     /**
                      * @example {
-                     *       "id": "8fa3be0d-0e47-55ab-a508-10daa2f29bca",
-                     *       "createdAt": "2026-12-24T02:00:00Z",
-                     *       "title": "Sarapan bersama",
-                     *       "localDay": "2026-12-24",
+                     *       "title": "Ulang tahun keluarga",
                      *       "zone": "Asia/Jakarta",
-                     *       "yearly": true,
-                     *       "participantIds": [
-                     *         "e7404c82-bac8-5651-890c-a02599cd4a02"
-                     *       ]
+                     *       "audience": "private",
+                     *       "participantIds": [],
+                     *       "recurrence": "yearly",
+                     *       "startsOn": "2027-01-05",
+                     *       "endsOn": "2027-01-06",
+                     *       "specialType": "birthday",
+                     *       "id": "00000000-0000-4000-8000-000000000001",
+                     *       "createdAt": "2026-12-30T10:00:00Z",
+                     *       "revision": 1,
+                     *       "kind": "special",
+                     *       "canEdit": true,
+                     *       "startsAt": "2027-01-04T17:00:00Z",
+                     *       "exceptionDates": []
                      *     }
                      */
                     "application/json": components["schemas"]["SpecialDate"];
@@ -8232,15 +8440,21 @@ export interface operations {
                 content: {
                     /**
                      * @example {
-                     *       "id": "8fa3be0d-0e47-55ab-a508-10daa2f29bca",
-                     *       "createdAt": "2026-12-24T02:00:00Z",
-                     *       "title": "Sarapan bersama",
-                     *       "localDay": "2026-12-24",
+                     *       "title": "Ulang tahun keluarga",
                      *       "zone": "Asia/Jakarta",
-                     *       "yearly": true,
-                     *       "participantIds": [
-                     *         "e7404c82-bac8-5651-890c-a02599cd4a02"
-                     *       ]
+                     *       "audience": "private",
+                     *       "participantIds": [],
+                     *       "recurrence": "yearly",
+                     *       "startsOn": "2027-01-05",
+                     *       "endsOn": "2027-01-06",
+                     *       "specialType": "birthday",
+                     *       "id": "00000000-0000-4000-8000-000000000001",
+                     *       "createdAt": "2026-12-30T10:00:00Z",
+                     *       "revision": 1,
+                     *       "kind": "special",
+                     *       "canEdit": true,
+                     *       "startsAt": "2027-01-04T17:00:00Z",
+                     *       "exceptionDates": []
                      *     }
                      */
                     "application/json": components["schemas"]["SpecialDate"];
@@ -8270,16 +8484,18 @@ export interface operations {
             content: {
                 /**
                  * @example {
-                 *       "title": "Sarapan bersama",
-                 *       "localDay": "2026-12-24",
+                 *       "title": "Ulang tahun keluarga",
                  *       "zone": "Asia/Jakarta",
-                 *       "yearly": true,
-                 *       "participantIds": [
-                 *         "e7404c82-bac8-5651-890c-a02599cd4a02"
-                 *       ]
+                 *       "audience": "private",
+                 *       "participantIds": [],
+                 *       "recurrence": "yearly",
+                 *       "startsOn": "2027-01-05",
+                 *       "endsOn": "2027-01-06",
+                 *       "specialType": "birthday",
+                 *       "revision": 1
                  *     }
                  */
-                "application/json": components["schemas"]["SpecialDateInput"];
+                "application/json": components["schemas"]["SpecialDateUpdate"];
             };
         };
         responses: {
@@ -8291,15 +8507,21 @@ export interface operations {
                 content: {
                     /**
                      * @example {
-                     *       "id": "8fa3be0d-0e47-55ab-a508-10daa2f29bca",
-                     *       "createdAt": "2026-12-24T02:00:00Z",
-                     *       "title": "Sarapan bersama",
-                     *       "localDay": "2026-12-24",
+                     *       "title": "Ulang tahun keluarga",
                      *       "zone": "Asia/Jakarta",
-                     *       "yearly": true,
-                     *       "participantIds": [
-                     *         "e7404c82-bac8-5651-890c-a02599cd4a02"
-                     *       ]
+                     *       "audience": "private",
+                     *       "participantIds": [],
+                     *       "recurrence": "yearly",
+                     *       "startsOn": "2027-01-05",
+                     *       "endsOn": "2027-01-06",
+                     *       "specialType": "birthday",
+                     *       "id": "00000000-0000-4000-8000-000000000001",
+                     *       "createdAt": "2026-12-30T10:00:00Z",
+                     *       "revision": 2,
+                     *       "kind": "special",
+                     *       "canEdit": true,
+                     *       "startsAt": "2027-01-04T17:00:00Z",
+                     *       "exceptionDates": []
                      *     }
                      */
                     "application/json": components["schemas"]["SpecialDate"];
@@ -8318,7 +8540,9 @@ export interface operations {
     deleteSpacesSpaceIdSpecialDatesId: {
         parameters: {
             query?: never;
-            header?: never;
+            header: {
+                "X-Agenda-Revision": number;
+            };
             path: {
                 spaceId: string;
                 id: string;
@@ -8327,7 +8551,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Berhasil tanpa isi */
+            /** @description Berhasil */
             204: {
                 headers: {
                     [name: string]: unknown;
@@ -8347,9 +8571,6 @@ export interface operations {
     getSpacesSpaceIdNotifications: {
         parameters: {
             query?: {
-                cursor?: string;
-                limit?: number;
-                sort?: "createdAt:desc" | "createdAt:asc";
                 unread?: boolean;
             };
             header?: never;
@@ -8370,10 +8591,10 @@ export interface operations {
                      * @example {
                      *       "items": [
                      *         {
-                     *           "id": "8fa3be0d-0e47-55ab-a508-10daa2f29bca",
-                     *           "category": "agenda",
-                     *           "dueAt": "2027-01-01T02:00:00Z",
-                     *           "read": true
+                     *           "id": "00000000-0000-4000-8000-000000000001",
+                     *           "category": "event",
+                     *           "dueAt": "2027-01-05T02:00:00Z",
+                     *           "read": false
                      *         }
                      *       ]
                      *     }
@@ -8403,7 +8624,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Berhasil tanpa isi */
+            /** @description Berhasil */
             204: {
                 headers: {
                     [name: string]: unknown;
@@ -8432,12 +8653,54 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Berhasil tanpa isi */
+            /** @description Berhasil */
             204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            400: components["responses"]["BAD_REQUEST"];
+            401: components["responses"]["INVALID_SESSION"];
+            403: components["responses"]["NOT_ALLOWED"];
+            404: components["responses"]["NOT_FOUND"];
+            409: components["responses"]["CONFLICT"];
+            422: components["responses"]["INVALID_INPUT"];
+            429: components["responses"]["RATE_LIMITED"];
+            503: components["responses"]["SERVICE_UNAVAILABLE"];
+        };
+    };
+    getMeAgendaPreferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Berhasil */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "category": "event",
+                     *           "enabled": true
+                     *         },
+                     *         {
+                     *           "category": "special",
+                     *           "enabled": false
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["AgendaPreferences"];
+                };
             };
             400: components["responses"]["BAD_REQUEST"];
             401: components["responses"]["INVALID_SESSION"];
@@ -8460,15 +8723,15 @@ export interface operations {
             content: {
                 /**
                  * @example {
-                 *       "category": "contoh-category",
-                 *       "enabled": true
+                 *       "category": "special",
+                 *       "enabled": false
                  *     }
                  */
                 "application/json": components["schemas"]["PutMeNotificationPreferencesDto"];
             };
         };
         responses: {
-            /** @description Berhasil tanpa isi */
+            /** @description Berhasil */
             204: {
                 headers: {
                     [name: string]: unknown;
@@ -15915,6 +16178,81 @@ export interface operations {
                      *     }
                      */
                     "application/json": components["schemas"]["DiaryRecipientDirectory"];
+                };
+            };
+            400: components["responses"]["BAD_REQUEST"];
+            401: components["responses"]["INVALID_SESSION"];
+            403: components["responses"]["NOT_ALLOWED"];
+            404: components["responses"]["NOT_FOUND"];
+            409: components["responses"]["CONFLICT"];
+            422: components["responses"]["INVALID_INPUT"];
+            429: components["responses"]["RATE_LIMITED"];
+            503: components["responses"]["SERVICE_UNAVAILABLE"];
+        };
+    };
+    getSpaceAgendaContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Berhasil */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "canCreate": true,
+                     *       "zone": "Asia/Jakarta",
+                     *       "participants": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["AgendaContext"];
+                };
+            };
+            400: components["responses"]["BAD_REQUEST"];
+            401: components["responses"]["INVALID_SESSION"];
+            403: components["responses"]["NOT_ALLOWED"];
+            404: components["responses"]["NOT_FOUND"];
+            409: components["responses"]["CONFLICT"];
+            422: components["responses"]["INVALID_INPUT"];
+            429: components["responses"]["RATE_LIMITED"];
+            503: components["responses"]["SERVICE_UNAVAILABLE"];
+        };
+    };
+    getSpaceNotificationSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Berhasil */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "00000000-0000-4000-8000-000000000001",
+                     *       "kind": "event",
+                     *       "on": "2027-01-05"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["NotificationSource"];
                 };
             };
             400: components["responses"]["BAD_REQUEST"];

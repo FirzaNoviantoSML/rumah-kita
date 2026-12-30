@@ -16,11 +16,13 @@ export const roomPath=(space:Space)=>space.kind==='personal' ? '/saya' : '/kelua
 const renderLink:LinkRenderer=({href,className,current,children})=>
   <Link href={href} className={className} aria-current={current ? 'page' : undefined}>{children}</Link>
 
-function navigation(space:Space,current:boolean,diary:boolean,selected:boolean):NavItem[] {
+function navigation(space:Space,section:'home'|'account'|'family'|'diary'|'agenda',independent:boolean):NavItem[] {
   return [
-    {key:'home',label:'Beranda',icon:<House aria-hidden="true"/>,href:roomPath(space),current},
-    {key:'agenda',label:'Agenda',icon:<CalendarDays aria-hidden="true"/>},
-    {key:'journal',label:'Jurnal',href:diary?'/diary':undefined,current:selected,icon:<BookOpen aria-hidden="true"/>},
+    {key:'home',label:'Beranda',icon:<House aria-hidden="true"/>,href:roomPath(space),current:section==='home'},
+    {key:'agenda',label:'Agenda',href:independent||space.kind!=='personal'?'/agenda':undefined,
+      current:section==='agenda',icon:<CalendarDays aria-hidden="true"/>},
+    {key:'journal',label:'Jurnal',href:space.kind==='personal'&&independent?'/diary':undefined,
+      current:section==='diary',icon:<BookOpen aria-hidden="true"/>},
     {key:'more',label:'Ruang',href:'/ruang',icon:<Menu aria-hidden="true"/>}
   ]
 }
@@ -109,13 +111,13 @@ function UserMenu({profile}:{profile:Profile}) {
   </AccountMenu>
 }
 
-export function AppShell({profile,section='home',children}:{profile:Profile,section?:'home'|'account'|'family'|'diary',children:ReactNode}) {
+export function AppShell({profile,section='home',children}:{profile:Profile,section?:'home'|'account'|'family'|'diary'|'agenda',children:ReactNode}) {
   const room=profile.activeSpace
   const state=useSpaces()
   const [drawer,setDrawer]=useState(false)
   const closeDrawer=useCallback(()=>setDrawer(false),[])
   if (!room) return null
-  const items=navigation(room,section==='home',room.kind==='personal'&&profile.accountKind==='independent',section==='diary')
+  const items=navigation(room,section,profile.accountKind==='independent')
   const today=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:profile.zone}).format(new Date())
   return <div className="rk-shell">
     <a className="rk-skip" href="#main">Lewati ke konten</a>
@@ -128,7 +130,7 @@ export function AppShell({profile,section='home',children}:{profile:Profile,sect
           aria-expanded={drawer} aria-controls="rk-side" onClick={()=>setDrawer(true)}><Menu/></button>
         <span className="rk-bar-brand"><Brand/></span>
         <div className="rk-bar-picker"><SpacePicker current={room} label="Ruang aktif" state={state}/></div>
-        <p className="rk-crumb"><strong>{room.label}</strong><span aria-hidden="true"> / </span><span>{section==='account' ? 'Pengaturan akun' : section==='family'?'Keluarga':section==='diary'?'Diary':'Beranda'}</span></p>
+        <p className="rk-crumb"><strong>{room.label}</strong><span aria-hidden="true"> / </span><span>{section==='account' ? 'Pengaturan akun' : section==='family'?'Keluarga':section==='diary'?'Diary':section==='agenda'?'Agenda':'Beranda'}</span></p>
         <time className="rk-date">{today}</time>
         <UserMenu profile={profile}/>
       </header>

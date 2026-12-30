@@ -1,3 +1,4 @@
+import { AgendaController, AgendaPreferencesController, AgendaService } from './agenda.controller'
 import { DiaryController, DiaryDraftController } from './diary.controller'
 import { MoodController } from './mood.controller'
 import { DiarySharingController } from './diary-sharing.controller'
@@ -57,8 +58,8 @@ class StarterController {
     useFactory: () => ({...dbOptions(), retryAttempts:1}),
     dataSourceFactory: () => openRuntime(dbOptions())
   })],
-  providers:[VaultAuthorization,Sessions,VerificationMail,RateLimiter,OAuthService,{provide:SessionVerifier,useExisting:Sessions},
+  providers:[AgendaService,VaultAuthorization,Sessions,VerificationMail,RateLimiter,OAuthService,{provide:SessionVerifier,useExisting:Sessions},
     {provide:APP_GUARD,useClass:SessionGuard}],
-  controllers:[StarterController,VaultController,DiaryController,DiaryDraftController,MoodController,DiarySharingController,DiaryReflectionController,FamilyController,ChildController,AuthController,OAuthController,AccountController,MockIdpController,MeController]
+  controllers:[StarterController,AgendaController,AgendaPreferencesController,VaultController,DiaryController,DiaryDraftController,MoodController,DiarySharingController,DiaryReflectionController,FamilyController,ChildController,AuthController,OAuthController,AccountController,MockIdpController,MeController]
 })
 export class AppModule {}

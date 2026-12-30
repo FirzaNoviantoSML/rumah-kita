@@ -11,7 +11,7 @@ export function registerDraft(save:()=>Promise<void>) {
   return ()=>{ if(pending===save)pending=undefined }
 }
 
-export function useDraft(spaceId:string,key:string) {
+export function useDraft(spaceId:string,key:string,enabled=true) {
   const path='spaces/'+spaceId+'/drafts/'+key
   const [initial,setInitial]=useState<string>()
   const [status,setStatus]=useState('')
@@ -23,6 +23,7 @@ export function useDraft(spaceId:string,key:string) {
   const attempt=useRef(0)
   const dirty=useRef<string|undefined>(undefined)
   useEffect(()=>{
+    if(!enabled)return
     let active=true
     void protectedRequest<Schema['Draft']>(path).then(d=>{
       if(!active) return
@@ -35,7 +36,7 @@ export function useDraft(spaceId:string,key:string) {
       pending=undefined
       if(dirty.current!==undefined) void save().catch(()=>{})
     }
-  },[path])
+  },[path,enabled])
 
   function save() {
     clearTimeout(timer.current)

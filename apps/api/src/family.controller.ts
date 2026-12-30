@@ -57,7 +57,9 @@ export class FamilyController {
   private async run<K extends keyof S>(req:Request,op:string,fid?:string,target?:string,data:object={}):Promise<S[K]> {
     if (!['detail','member','draftRead'].includes(op))
       this.limiter.check(req,req.session.profileId,'family-'+op,op==='join'?10:op==='draftWrite'?120:30,600)
-    const [{result}]=await this.db.query('SELECT rk.family_action($1,$2,$3,$4,$5) AS result',
+    const draft=(op==='draftRead'||op==='draftWrite')&&'key' in data&&data.key==='agenda'
+    const fn=draft?'rk.agenda_action':'rk.family_action'
+    const [{result}]=await this.db.query(`SELECT ${fn}($1,$2,$3,$4,$5) AS result`,
       [req.session.sessionId,op,fid??null,target??null,JSON.stringify(data)])
     check(result)
     // Reproduce only for managers. PostgreSQL holds just the fingerprint.

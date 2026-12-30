@@ -2,6 +2,12 @@
 
 Catat pekerjaan yang sudah dilakukan per tanggal, terbaru di atas. Sertakan tahap atau sprint, modul terdampak, perubahan perilaku, migrasi atau kontrak bila ada, dan tautan hasil verifikasi. Rencana yang belum dikerjakan tetap di [BACKLOG](BACKLOG.md).
 
+## Sprint 07 · Agenda, kalender, dan pengingat
+
+- Product Owner menerima Sprint 06 berdasarkan verifikasi lokal. Migrasi 019–020 memakai tabel acara, peserta, draf, preferensi, dan notifikasi yang sudah ada untuk Agenda.
+- Kalender pribadi dan keluarga, pengulangan dengan pengecualian, hari spesial, dan pengingat dalam aplikasi. Pengingat memeriksa izin sumber saat dibuka. OpenAPI 1.11.0 berisi 108 dari 241 operasi aktif.
+- [Laporan Sprint 07](SPRINT-07.md) memuat status verifikasi dan batas akun kelolaan.
+
 ## Sprint 06 · Diary Vault, diary, mood dan refleksi mock
 
 - Migrasi 011–014 menutup jalur Vault historis, memindahkan kunci dan dekripsi ke klien, lalu mengaktifkan Vault dan diary privat akun mandiri. D-44 dan D-45 menahan konversi dan enrollment akun kelolaan.

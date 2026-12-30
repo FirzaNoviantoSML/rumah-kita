@@ -4,11 +4,11 @@
 
 | Fase web | Sprint usulan | Cakupan kontrak | Hasil utama |
 |---|---|---|---|
-| P0 | 01–08 | RK-01–14 · 118 operasi | Pengguna dapat mulai sendiri, bergabung, berbagi secara terbatas dan mencabut akses. |
+| P0 | 01–08 | RK-01–14 · 121 operasi | Pengguna dapat mulai sendiri, bergabung, berbagi secara terbatas dan mencabut akses. |
 | P1 | 09–14 | RK-15–25 · 86 operasi | Keluarga mengelola berkas, kas, jajan dan kegiatan bersama sesuai izin masing-masing. |
 | P2 | 15–18 | RK-26–33 · 34 operasi | Keluarga merawat riwayat dan membuka informasi sensitif hanya saat berhak. |
 
-Angka operasi mengikuti OpenAPI v1.10. Ukur kemajuan berdasarkan kriteria penerimaan tiap RK dan uji lintas modul.
+Angka operasi mengikuti OpenAPI v1.11. Ukur kemajuan berdasarkan kriteria penerimaan tiap RK dan uji lintas modul.
 
 ## Sprint 01
 
@@ -39,8 +39,8 @@ Sasarannya agar pengguna dapat masuk, menyelesaikan profil dan memakai ruang pri
 | 03 · **Diterima** | RK-01, RK-02 lanjutan | Pemulihan email, daftar sesi, keluar semua perangkat, sinkronisasi antartab, verifikasi ulang, Google dan Apple melalui penyedia uji, pembatalan tanpa sesi, pengaturan akun | Alur email stabil, D-02. Uji penutupan akun Owner bersama sprint 04 |
 | 04 · [Diterima](SPRINT-04.md) | RK-03, RK-04, RK-05, RK-06 dan uji RK-01 | Buat keluarga inti atau besar, QR 24 jam, persetujuan, peran, keluar, arsip dan simpan otomatis draf asal selama 30 hari. Uji penutupan akun sebelum dan setelah alih Owner | Sesi sah, D-03, D-04, D-06, D-09, D-16, D-23, D-25–33 |
 | 05 · [Accepted](SPRINT-05.md) | RK-01, RK-02, RK-06 untuk anak | Profil tanpa login, akun kelolaan dan mandiri, wali dua pihak (D-34) dan deklaratif (D-39) untuk keluarga satu pengelola, verifikasi dan pembatasan di bawah 18 tahun (D-43). Konversi ke mandiri diblokir (D-44) sampai pembuktian identitas independen. Klaim profil, OAuth dan pemulihan dewasa Deferred | Keanggotaan aktif, D-34, D-35, D-37, D-39, D-43, D-44. Diary tidak aktif. ADR-001 dan threat model Diary Vault (D-40) tersedia. Perlindungan setelah reset PIN menunggu implementasi Sprint 06 |
-| 06 · [Pemulihan dan verifikasi](SPRINT-06.md) | Gate: Diary Vault ([ADR-001](ADR-001-DIARY-VAULT.md)), lalu RK-08, RK-09, RK-14 | Mood dan diary privat, enkripsi terpisah dari kredensial login, sharing, metadata privacy, AI reflection dengan consent per versi dan penyedia mock | D-07–09, D-15, D-40, D-44–46, security gate akun mandiri, regresi P0 |
-| 07 | RK-10, RK-11, RK-12 dan uji RK-04 | Agenda, peserta, pengulangan tahunan, hari spesial, preferensi dan pengingat yang diperbarui atau dibatalkan. Uji perpindahan ruang saat ada draf agenda | D-09, identitas anggota dan proses latar |
+| 06 · [Diterima secara lokal](SPRINT-06.md) | Gate: Diary Vault ([ADR-001](ADR-001-DIARY-VAULT.md)), lalu RK-08, RK-09, RK-14 | Mood dan diary privat, enkripsi terpisah dari kredensial login, sharing, metadata privacy, AI reflection dengan consent per versi dan penyedia mock | D-07–09, D-15, D-40, D-44–46, security gate akun mandiri, regresi P0 |
+| 07 · [Agenda dan Kalender](SPRINT-07.md) | RK-10, RK-11, RK-12 dan uji RK-04 | Kalender bulanan, peserta, pengulangan dan pengecualian, hari spesial, preferensi dan pengingat yang diperbarui atau dibatalkan. Uji perpindahan ruang saat ada draf agenda | D-09, identitas anggota dan proses latar |
 | 08 | RK-07, RK-13 dan integrasi P0 | Beranda empat tampilan, panduan umum, saran personal terpisah dan tampilan kosong tanpa keluarga. Uji seluruh perjalanan P0 | Sumber konten berizin, D-05 dan D-10 |
 
 **Syarat uji coba yang diusulkan.** Sebelum produksi, uji Google dan Apple OAuth dengan kredensial resmi di lingkungan integrasi atau staging HTTPS (kewajiban dari tinjauan Sprint 03, 29 Desember 2026). Buktikan seluruh kriteria RK-01–14 di desktop dan ponsel, termasuk U-01, U-02, U-03, U-04 dan U-06 dari PRD serta U-08 dari matriks akses. Ulangi U-04 setelah kas tersedia dan U-06 dengan data jurnal. Hentikan rilis jika ada kebocoran. Sebelum memakai data nyata, selesaikan persetujuan, retensi, penghapusan dan evaluasi penyedia. Pengujian tiruan hanya membuktikan integrasi lokal.

@@ -1,5 +1,12 @@
 # Kamus data RumahKita · skema rk
 
+## Migrasi 019–020 · Agenda Sprint 07
+
+- `events` menambah audience, batas tanggal sepanjang hari dengan akhir eksklusif, pengecualian dan batas pengulangan, jenis hari spesial, revisi isi serta waktu pembaruan. `starts_at` dan `ends_at` tetap `timestamptz`. Agenda lama tanpa audience tidak ikut kalender baru.
+- `attendees` tetap mengikat penerima dan RSVP pada ID keanggotaan dalam `space_id`. Audience keluarga mengambil snapshot keanggotaan saat disimpan.
+- `notifications` menambah revisi sumber dan tanggal kemunculan. `dedup_key` mengikat entri, revisi, dan tanggal tersebut. `preferences.changed_at` mencegah pengaktifan ulang pengingat yang sudah lewat.
+- `drafts` memakai kunci `agenda` dan batas D-09. Relasi dan kunci utama pada ERD tahap 09 tetap. [Migrasi 019](../../database/migrations/019-agenda.sql) · [migrasi 020](../../database/migrations/020-agenda-reminders.sql).
+
 ## Migrasi 013–018 · Sprint 06
 
 | Objek | Batas dan penggunaan |

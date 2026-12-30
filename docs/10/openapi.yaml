@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: RumahKita API
-  version: 1.10.0
+  version: 1.11.0
   description: Kontrak RumahKita. Data fiktif. Operasi aktif ditandai x-sprint.
   x-status: draft
 servers:
@@ -3655,11 +3655,29 @@ paths:
       tags:
       - RK-10 · Kalender
       summary: Daftar agenda
-      description: 'Pembuat atau peserta aktif di ruang ini. '
-      x-access: Pembuat atau peserta aktif di ruang ini.
-      x-tables:
-      - events
-      - attendees
+      description: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang
+        dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. from dan to adalah tanggal lokal zona profil, inklusif, dengan selisih maksimal 62
+        hari. Setiap kemunculan dikembalikan terpisah.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: from
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
       responses:
         '200':
           description: Berhasil
@@ -3669,13 +3687,22 @@ paths:
                 $ref: '#/components/schemas/EventPage'
               example:
                 items:
-                - id: 8fa3be0d-0e47-55ab-a508-10daa2f29bca
-                  createdAt: '2026-12-24T02:00:00Z'
-                  title: Sarapan bersama
-                  startsAt: '2027-01-02T02:00:00Z'
+                - title: Makan bersama
                   zone: Asia/Jakarta
-                  participantIds:
-                  - e7404c82-bac8-5651-890c-a02599cd4a02
+                  audience: private
+                  participantIds: []
+                  recurrence: none
+                  startsLocal: 2027-01-05T09:00
+                  endsLocal: 2027-01-05T10:00
+                  id: 00000000-0000-4000-8000-000000000001
+                  createdAt: '2026-12-30T10:00:00Z'
+                  revision: 1
+                  kind: event
+                  canEdit: true
+                  startsAt: '2027-01-05T02:00:00Z'
+                  exceptionDates: []
+                  occurrenceDay: '2027-01-05'
+                  occurrenceStartsAt: '2027-01-05T02:00:00Z'
         '400':
           $ref: '#/components/responses/BAD_REQUEST'
         '401':
@@ -3692,75 +3719,55 @@ paths:
           $ref: '#/components/responses/RATE_LIMITED'
         '503':
           $ref: '#/components/responses/SERVICE_UNAVAILABLE'
-      parameters:
-      - name: spaceId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-      - name: cursor
-        in: query
-        required: false
-        schema:
-          type: string
-          minLength: 1
-          maxLength: 1024
-          pattern: \S
-      - name: limit
-        in: query
-        required: false
-        schema:
-          type: integer
-          minimum: 1
-          maximum: 100
-          default: 20
-      - name: sort
-        in: query
-        required: false
-        schema:
-          type: string
-          enum:
-          - createdAt:desc
-          - createdAt:asc
-          default: createdAt:desc
-      - name: from
-        in: query
-        required: false
-        schema:
-          type: string
-          format: date-time
-      - name: to
-        in: query
-        required: false
-        schema:
-          type: string
-          format: date-time
+      x-access: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat
+        menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. from dan to adalah tanggal lokal zona profil, inklusif, dengan selisih maksimal 62
+        hari. Setiap kemunculan dikembalikan terpisah.
+      x-sprint: '07'
+      x-tables:
+      - events
+      - attendees
+      - spaces
+      - members
+      - sessions
     post:
       operationId: postSpacesSpaceIdEvents
       tags:
       - RK-10 · Kalender
       summary: Buat agenda
-      description: 'Anggota aktif ruang yang dituju. Periksa izin objek dan jenis ruang. '
-      x-access: Anggota aktif ruang yang dituju. Periksa izin objek dan jenis ruang.
-      x-tables:
-      - events
-      - attendees
+      description: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang
+        dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. Ruang keluarga mewajibkan audience selected atau family. startsLocal dan endsLocal
+        memakai zona IANA zone. Pengulangan mengecualikan tanggal lokal yang tercantum.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
       responses:
         '201':
-          description: Dibuat
+          description: Berhasil
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Event'
               example:
-                id: 8fa3be0d-0e47-55ab-a508-10daa2f29bca
-                createdAt: '2026-12-24T02:00:00Z'
-                title: Sarapan bersama
-                startsAt: '2027-01-02T02:00:00Z'
+                title: Makan bersama
                 zone: Asia/Jakarta
-                participantIds:
-                - e7404c82-bac8-5651-890c-a02599cd4a02
+                audience: private
+                participantIds: []
+                recurrence: none
+                startsLocal: 2027-01-05T09:00
+                endsLocal: 2027-01-05T10:00
+                id: 00000000-0000-4000-8000-000000000001
+                createdAt: '2026-12-30T10:00:00Z'
+                revision: 1
+                kind: event
+                canEdit: true
+                startsAt: '2027-01-05T02:00:00Z'
+                exceptionDates: []
         '400':
           $ref: '#/components/responses/BAD_REQUEST'
         '401':
@@ -3777,13 +3784,6 @@ paths:
           $ref: '#/components/responses/RATE_LIMITED'
         '503':
           $ref: '#/components/responses/SERVICE_UNAVAILABLE'
-      parameters:
-      - name: spaceId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
       requestBody:
         required: true
         content:
@@ -3791,22 +3791,46 @@ paths:
             schema:
               $ref: '#/components/schemas/EventInput'
             example:
-              title: Sarapan bersama
-              startsAt: '2026-12-24T02:00:00Z'
+              title: Makan bersama
               zone: Asia/Jakarta
-              participantIds:
-              - e7404c82-bac8-5651-890c-a02599cd4a02
+              audience: private
+              participantIds: []
+              recurrence: none
+              startsLocal: 2027-01-05T09:00
+              endsLocal: 2027-01-05T10:00
+      x-access: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat
+        menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. Ruang keluarga mewajibkan audience selected atau family. startsLocal dan endsLocal
+        memakai zona IANA zone. Pengulangan mengecualikan tanggal lokal yang tercantum.
+      x-sprint: '07'
+      x-tables:
+      - events
+      - attendees
+      - spaces
+      - members
+      - sessions
   /spaces/{spaceId}/events/{id}:
     get:
       operationId: getSpacesSpaceIdEventsId
       tags:
       - RK-10 · Kalender
       summary: Detail agenda
-      description: 'Pembuat atau peserta aktif di ruang ini. '
-      x-access: Pembuat atau peserta aktif di ruang ini.
-      x-tables:
-      - events
-      - attendees
+      description: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang
+        dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
       responses:
         '200':
           description: Berhasil
@@ -3815,13 +3839,20 @@ paths:
               schema:
                 $ref: '#/components/schemas/Event'
               example:
-                id: 8fa3be0d-0e47-55ab-a508-10daa2f29bca
-                createdAt: '2026-12-24T02:00:00Z'
-                title: Sarapan bersama
-                startsAt: '2027-01-02T02:00:00Z'
+                title: Makan bersama
                 zone: Asia/Jakarta
-                participantIds:
-                - e7404c82-bac8-5651-890c-a02599cd4a02
+                audience: private
+                participantIds: []
+                recurrence: none
+                startsLocal: 2027-01-05T09:00
+                endsLocal: 2027-01-05T10:00
+                id: 00000000-0000-4000-8000-000000000001
+                createdAt: '2026-12-30T10:00:00Z'
+                revision: 1
+                kind: event
+                canEdit: true
+                startsAt: '2027-01-05T02:00:00Z'
+                exceptionDates: []
         '400':
           $ref: '#/components/responses/BAD_REQUEST'
         '401':
@@ -3838,29 +3869,37 @@ paths:
           $ref: '#/components/responses/RATE_LIMITED'
         '503':
           $ref: '#/components/responses/SERVICE_UNAVAILABLE'
-      parameters:
-      - name: spaceId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
+      x-access: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat
+        menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339.
+      x-sprint: '07'
+      x-tables:
+      - events
+      - attendees
+      - spaces
+      - members
+      - sessions
     put:
       operationId: putSpacesSpaceIdEventsId
       tags:
       - RK-10 · Kalender
       summary: Ganti data agenda
-      description: Pembuat yang masih berizin. Seluruh kolom input diganti. Kolom opsional yang dilewatkan dikosongkan.
-      x-access: Pembuat yang masih berizin.
-      x-tables:
-      - events
-      - attendees
+      description: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang
+        dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. Revisi usang menghasilkan 409.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
       responses:
         '200':
           description: Berhasil
@@ -3869,13 +3908,20 @@ paths:
               schema:
                 $ref: '#/components/schemas/Event'
               example:
-                id: 8fa3be0d-0e47-55ab-a508-10daa2f29bca
-                createdAt: '2026-12-24T02:00:00Z'
-                title: Sarapan bersama
-                startsAt: '2027-01-02T02:00:00Z'
+                title: Makan bersama
                 zone: Asia/Jakarta
-                participantIds:
-                - e7404c82-bac8-5651-890c-a02599cd4a02
+                audience: private
+                participantIds: []
+                recurrence: none
+                startsLocal: 2027-01-05T09:00
+                endsLocal: 2027-01-05T10:00
+                id: 00000000-0000-4000-8000-000000000001
+                createdAt: '2026-12-30T10:00:00Z'
+                revision: 2
+                kind: event
+                canEdit: true
+                startsAt: '2027-01-05T02:00:00Z'
+                exceptionDates: []
         '400':
           $ref: '#/components/responses/BAD_REQUEST'
         '401':
@@ -3892,44 +3938,62 @@ paths:
           $ref: '#/components/responses/RATE_LIMITED'
         '503':
           $ref: '#/components/responses/SERVICE_UNAVAILABLE'
-      parameters:
-      - name: spaceId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EventInput'
+              $ref: '#/components/schemas/EventUpdate'
             example:
-              title: Sarapan bersama
-              startsAt: '2026-12-24T02:00:00Z'
+              title: Makan bersama
               zone: Asia/Jakarta
-              participantIds:
-              - e7404c82-bac8-5651-890c-a02599cd4a02
+              audience: private
+              participantIds: []
+              recurrence: none
+              startsLocal: 2027-01-05T09:00
+              endsLocal: 2027-01-05T10:00
+              revision: 1
+      x-access: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat
+        menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. Revisi usang menghasilkan 409.
+      x-sprint: '07'
+      x-tables:
+      - events
+      - attendees
+      - spaces
+      - members
+      - sessions
     delete:
       operationId: deleteSpacesSpaceIdEventsId
       tags:
       - RK-10 · Kalender
       summary: Hapus atau arsipkan agenda
-      description: 'Pembuat yang masih berizin. '
-      x-access: Pembuat yang masih berizin.
-      x-tables:
-      - events
-      - attendees
+      description: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang
+        dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. Revisi usang menghasilkan 409.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: X-Agenda-Revision
+        in: header
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 2147483646
       responses:
         '204':
-          description: Berhasil tanpa isi
+          description: Berhasil
         '400':
           $ref: '#/components/responses/BAD_REQUEST'
         '401':
@@ -3946,49 +4010,23 @@ paths:
           $ref: '#/components/responses/RATE_LIMITED'
         '503':
           $ref: '#/components/responses/SERVICE_UNAVAILABLE'
-      parameters:
-      - name: spaceId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
+      x-access: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat
+        menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. Revisi usang menghasilkan 409.
+      x-sprint: '07'
+      x-tables:
+      - events
+      - attendees
+      - spaces
+      - members
+      - sessions
   /spaces/{spaceId}/events/{eventId}/rsvp:
     put:
       operationId: putSpacesSpaceIdEventsEventIdRsvp
       tags:
       - RK-10 · Kalender
       summary: Konfirmasi kehadiran
-      description: 'Peserta sendiri. '
-      x-access: Peserta sendiri.
-      x-tables:
-      - events
-      - attendees
-      responses:
-        '204':
-          description: Berhasil tanpa isi
-        '400':
-          $ref: '#/components/responses/BAD_REQUEST'
-        '401':
-          $ref: '#/components/responses/INVALID_SESSION'
-        '403':
-          $ref: '#/components/responses/NOT_ALLOWED'
-        '404':
-          $ref: '#/components/responses/NOT_FOUND'
-        '409':
-          $ref: '#/components/responses/CONFLICT'
-        '422':
-          $ref: '#/components/responses/INVALID_INPUT'
-        '429':
-          $ref: '#/components/responses/RATE_LIMITED'
-        '503':
-          $ref: '#/components/responses/SERVICE_UNAVAILABLE'
+      description: Hanya peserta aktif pada agenda asal. Respons no menghentikan pengingat peserta.
       parameters:
       - name: spaceId
         in: path
@@ -4002,6 +4040,25 @@ paths:
         schema:
           type: string
           format: uuid
+      responses:
+        '204':
+          description: Berhasil
+        '400':
+          $ref: '#/components/responses/BAD_REQUEST'
+        '401':
+          $ref: '#/components/responses/INVALID_SESSION'
+        '403':
+          $ref: '#/components/responses/NOT_ALLOWED'
+        '404':
+          $ref: '#/components/responses/NOT_FOUND'
+        '409':
+          $ref: '#/components/responses/CONFLICT'
+        '422':
+          $ref: '#/components/responses/INVALID_INPUT'
+        '429':
+          $ref: '#/components/responses/RATE_LIMITED'
+        '503':
+          $ref: '#/components/responses/SERVICE_UNAVAILABLE'
       requestBody:
         required: true
         content:
@@ -4010,16 +4067,43 @@ paths:
               $ref: '#/components/schemas/PutSpacesSpaceIdEventsEventIdRsvpDto'
             example:
               response: 'yes'
+      x-access: Hanya peserta aktif pada agenda asal. Respons no menghentikan pengingat peserta.
+      x-sprint: '07'
+      x-tables:
+      - events
+      - attendees
+      - spaces
+      - members
+      - sessions
   /spaces/{spaceId}/special-dates:
     get:
       operationId: getSpacesSpaceIdSpecialDates
       tags:
       - RK-11 · Hari spesial
       summary: Daftar tanggal istimewa
-      description: 'Pembuat atau peserta aktif di ruang ini. '
-      x-access: Pembuat atau peserta aktif di ruang ini.
-      x-tables:
-      - events
+      description: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang
+        dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. from dan to adalah tanggal lokal zona profil, inklusif, dengan selisih maksimal 62
+        hari. Setiap kemunculan dikembalikan terpisah.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: from
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
       responses:
         '200':
           description: Berhasil
@@ -4029,14 +4113,23 @@ paths:
                 $ref: '#/components/schemas/SpecialDatePage'
               example:
                 items:
-                - id: 8fa3be0d-0e47-55ab-a508-10daa2f29bca
-                  createdAt: '2026-12-24T02:00:00Z'
-                  title: Sarapan bersama
-                  localDay: '2026-12-24'
+                - title: Ulang tahun keluarga
                   zone: Asia/Jakarta
-                  yearly: true
-                  participantIds:
-                  - e7404c82-bac8-5651-890c-a02599cd4a02
+                  audience: private
+                  participantIds: []
+                  recurrence: yearly
+                  startsOn: '2027-01-05'
+                  endsOn: '2027-01-06'
+                  specialType: birthday
+                  id: 00000000-0000-4000-8000-000000000001
+                  createdAt: '2026-12-30T10:00:00Z'
+                  revision: 1
+                  kind: special
+                  canEdit: true
+                  startsAt: '2027-01-04T17:00:00Z'
+                  exceptionDates: []
+                  occurrenceDay: '2027-01-05'
+                  occurrenceStartsAt: '2027-01-04T17:00:00Z'
         '400':
           $ref: '#/components/responses/BAD_REQUEST'
         '401':
@@ -4053,63 +4146,56 @@ paths:
           $ref: '#/components/responses/RATE_LIMITED'
         '503':
           $ref: '#/components/responses/SERVICE_UNAVAILABLE'
-      parameters:
-      - name: spaceId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-      - name: cursor
-        in: query
-        required: false
-        schema:
-          type: string
-          minLength: 1
-          maxLength: 1024
-          pattern: \S
-      - name: limit
-        in: query
-        required: false
-        schema:
-          type: integer
-          minimum: 1
-          maximum: 100
-          default: 20
-      - name: sort
-        in: query
-        required: false
-        schema:
-          type: string
-          enum:
-          - createdAt:desc
-          - createdAt:asc
-          default: createdAt:desc
+      x-access: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat
+        menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. from dan to adalah tanggal lokal zona profil, inklusif, dengan selisih maksimal 62
+        hari. Setiap kemunculan dikembalikan terpisah.
+      x-sprint: '07'
+      x-tables:
+      - events
+      - attendees
+      - spaces
+      - members
+      - sessions
     post:
       operationId: postSpacesSpaceIdSpecialDates
       tags:
       - RK-11 · Hari spesial
       summary: Buat tanggal istimewa
-      description: 'Anggota aktif ruang yang dituju. Periksa izin objek dan jenis ruang. '
-      x-access: Anggota aktif ruang yang dituju. Periksa izin objek dan jenis ruang.
-      x-tables:
-      - events
+      description: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang
+        dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. Ruang keluarga mewajibkan audience selected atau family. startsLocal dan endsLocal
+        memakai zona IANA zone. Pengulangan mengecualikan tanggal lokal yang tercantum.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
       responses:
         '201':
-          description: Dibuat
+          description: Berhasil
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/SpecialDate'
               example:
-                id: 8fa3be0d-0e47-55ab-a508-10daa2f29bca
-                createdAt: '2026-12-24T02:00:00Z'
-                title: Sarapan bersama
-                localDay: '2026-12-24'
+                title: Ulang tahun keluarga
                 zone: Asia/Jakarta
-                yearly: true
-                participantIds:
-                - e7404c82-bac8-5651-890c-a02599cd4a02
+                audience: private
+                participantIds: []
+                recurrence: yearly
+                startsOn: '2027-01-05'
+                endsOn: '2027-01-06'
+                specialType: birthday
+                id: 00000000-0000-4000-8000-000000000001
+                createdAt: '2026-12-30T10:00:00Z'
+                revision: 1
+                kind: special
+                canEdit: true
+                startsAt: '2027-01-04T17:00:00Z'
+                exceptionDates: []
         '400':
           $ref: '#/components/responses/BAD_REQUEST'
         '401':
@@ -4126,13 +4212,6 @@ paths:
           $ref: '#/components/responses/RATE_LIMITED'
         '503':
           $ref: '#/components/responses/SERVICE_UNAVAILABLE'
-      parameters:
-      - name: spaceId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
       requestBody:
         required: true
         content:
@@ -4140,22 +4219,47 @@ paths:
             schema:
               $ref: '#/components/schemas/SpecialDateInput'
             example:
-              title: Sarapan bersama
-              localDay: '2026-12-24'
+              title: Ulang tahun keluarga
               zone: Asia/Jakarta
-              yearly: true
-              participantIds:
-              - e7404c82-bac8-5651-890c-a02599cd4a02
+              audience: private
+              participantIds: []
+              recurrence: yearly
+              startsOn: '2027-01-05'
+              endsOn: '2027-01-06'
+              specialType: birthday
+      x-access: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat
+        menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. Ruang keluarga mewajibkan audience selected atau family. startsLocal dan endsLocal
+        memakai zona IANA zone. Pengulangan mengecualikan tanggal lokal yang tercantum.
+      x-sprint: '07'
+      x-tables:
+      - events
+      - attendees
+      - spaces
+      - members
+      - sessions
   /spaces/{spaceId}/special-dates/{id}:
     get:
       operationId: getSpacesSpaceIdSpecialDatesId
       tags:
       - RK-11 · Hari spesial
       summary: Detail tanggal istimewa
-      description: 'Pembuat atau peserta aktif di ruang ini. '
-      x-access: Pembuat atau peserta aktif di ruang ini.
-      x-tables:
-      - events
+      description: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang
+        dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
       responses:
         '200':
           description: Berhasil
@@ -4164,14 +4268,21 @@ paths:
               schema:
                 $ref: '#/components/schemas/SpecialDate'
               example:
-                id: 8fa3be0d-0e47-55ab-a508-10daa2f29bca
-                createdAt: '2026-12-24T02:00:00Z'
-                title: Sarapan bersama
-                localDay: '2026-12-24'
+                title: Ulang tahun keluarga
                 zone: Asia/Jakarta
-                yearly: true
-                participantIds:
-                - e7404c82-bac8-5651-890c-a02599cd4a02
+                audience: private
+                participantIds: []
+                recurrence: yearly
+                startsOn: '2027-01-05'
+                endsOn: '2027-01-06'
+                specialType: birthday
+                id: 00000000-0000-4000-8000-000000000001
+                createdAt: '2026-12-30T10:00:00Z'
+                revision: 1
+                kind: special
+                canEdit: true
+                startsAt: '2027-01-04T17:00:00Z'
+                exceptionDates: []
         '400':
           $ref: '#/components/responses/BAD_REQUEST'
         '401':
@@ -4188,28 +4299,37 @@ paths:
           $ref: '#/components/responses/RATE_LIMITED'
         '503':
           $ref: '#/components/responses/SERVICE_UNAVAILABLE'
-      parameters:
-      - name: spaceId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
+      x-access: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat
+        menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339.
+      x-sprint: '07'
+      x-tables:
+      - events
+      - attendees
+      - spaces
+      - members
+      - sessions
     put:
       operationId: putSpacesSpaceIdSpecialDatesId
       tags:
       - RK-11 · Hari spesial
       summary: Ganti data tanggal istimewa
-      description: Pembuat yang masih berizin. Seluruh kolom input diganti. Kolom opsional yang dilewatkan dikosongkan.
-      x-access: Pembuat yang masih berizin.
-      x-tables:
-      - events
+      description: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang
+        dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. Revisi usang menghasilkan 409.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
       responses:
         '200':
           description: Berhasil
@@ -4218,14 +4338,21 @@ paths:
               schema:
                 $ref: '#/components/schemas/SpecialDate'
               example:
-                id: 8fa3be0d-0e47-55ab-a508-10daa2f29bca
-                createdAt: '2026-12-24T02:00:00Z'
-                title: Sarapan bersama
-                localDay: '2026-12-24'
+                title: Ulang tahun keluarga
                 zone: Asia/Jakarta
-                yearly: true
-                participantIds:
-                - e7404c82-bac8-5651-890c-a02599cd4a02
+                audience: private
+                participantIds: []
+                recurrence: yearly
+                startsOn: '2027-01-05'
+                endsOn: '2027-01-06'
+                specialType: birthday
+                id: 00000000-0000-4000-8000-000000000001
+                createdAt: '2026-12-30T10:00:00Z'
+                revision: 2
+                kind: special
+                canEdit: true
+                startsAt: '2027-01-04T17:00:00Z'
+                exceptionDates: []
         '400':
           $ref: '#/components/responses/BAD_REQUEST'
         '401':
@@ -4242,44 +4369,63 @@ paths:
           $ref: '#/components/responses/RATE_LIMITED'
         '503':
           $ref: '#/components/responses/SERVICE_UNAVAILABLE'
-      parameters:
-      - name: spaceId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SpecialDateInput'
+              $ref: '#/components/schemas/SpecialDateUpdate'
             example:
-              title: Sarapan bersama
-              localDay: '2026-12-24'
+              title: Ulang tahun keluarga
               zone: Asia/Jakarta
-              yearly: true
-              participantIds:
-              - e7404c82-bac8-5651-890c-a02599cd4a02
+              audience: private
+              participantIds: []
+              recurrence: yearly
+              startsOn: '2027-01-05'
+              endsOn: '2027-01-06'
+              specialType: birthday
+              revision: 1
+      x-access: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat
+        menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. Revisi usang menghasilkan 409.
+      x-sprint: '07'
+      x-tables:
+      - events
+      - attendees
+      - spaces
+      - members
+      - sessions
     delete:
       operationId: deleteSpacesSpaceIdSpecialDatesId
       tags:
       - RK-11 · Hari spesial
       summary: Hapus atau arsipkan tanggal istimewa
-      description: 'Pembuat yang masih berizin. '
-      x-access: Pembuat yang masih berizin.
-      x-tables:
-      - events
+      description: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang
+        dapat menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. Revisi usang menghasilkan 409.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: X-Agenda-Revision
+        in: header
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 2147483646
       responses:
         '204':
-          description: Berhasil tanpa isi
+          description: Berhasil
         '400':
           $ref: '#/components/responses/BAD_REQUEST'
         '401':
@@ -4296,30 +4442,36 @@ paths:
           $ref: '#/components/responses/RATE_LIMITED'
         '503':
           $ref: '#/components/responses/SERVICE_UNAVAILABLE'
-      parameters:
-      - name: spaceId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
+      x-access: Anggota aktif ruang. Pemilik konten atau penerima snapshot dapat membaca. Hanya pembuat yang dapat
+        menyunting dan membatalkan. Tanggal akhir sepanjang hari bersifat eksklusif. Waktu absolut dikembalikan
+        dalam format RFC 3339. Revisi usang menghasilkan 409.
+      x-sprint: '07'
+      x-tables:
+      - events
+      - attendees
+      - spaces
+      - members
+      - sessions
   /spaces/{spaceId}/notifications:
     get:
       operationId: getSpacesSpaceIdNotifications
       tags:
       - RK-12 · Notifikasi
       summary: Kotak masuk
-      description: 'Penerima aktif saja. Muat ulang izin sumber sebelum membuka. '
-      x-access: Penerima aktif saja. Muat ulang izin sumber sebelum membuka.
-      x-tables:
-      - notifications
-      - preferences
+      description: Penerima aktif pada ruang yang sama. Izin sumber diverifikasi ulang. Daftar tidak berisi judul
+        atau cuplikan.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: unread
+        in: query
+        required: false
+        schema:
+          type: boolean
       responses:
         '200':
           description: Berhasil
@@ -4329,10 +4481,10 @@ paths:
                 $ref: '#/components/schemas/NotificationPage'
               example:
                 items:
-                - id: 8fa3be0d-0e47-55ab-a508-10daa2f29bca
-                  category: agenda
-                  dueAt: '2027-01-01T02:00:00Z'
-                  read: true
+                - id: 00000000-0000-4000-8000-000000000001
+                  category: event
+                  dueAt: '2027-01-05T02:00:00Z'
+                  read: false
         '400':
           $ref: '#/components/responses/BAD_REQUEST'
         '401':
@@ -4349,57 +4501,40 @@ paths:
           $ref: '#/components/responses/RATE_LIMITED'
         '503':
           $ref: '#/components/responses/SERVICE_UNAVAILABLE'
-      parameters:
-      - name: spaceId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-      - name: cursor
-        in: query
-        required: false
-        schema:
-          type: string
-          minLength: 1
-          maxLength: 1024
-          pattern: \S
-      - name: limit
-        in: query
-        required: false
-        schema:
-          type: integer
-          minimum: 1
-          maximum: 100
-          default: 20
-      - name: sort
-        in: query
-        required: false
-        schema:
-          type: string
-          enum:
-          - createdAt:desc
-          - createdAt:asc
-          default: createdAt:desc
-      - name: unread
-        in: query
-        required: false
-        schema:
-          type: boolean
+      x-access: Penerima aktif pada ruang yang sama. Izin sumber diverifikasi ulang. Daftar tidak berisi judul atau
+        cuplikan.
+      x-sprint: '07'
+      x-tables:
+      - notifications
+      - preferences
+      - events
+      - attendees
+      - members
+      - sessions
   /spaces/{spaceId}/notifications/{id}/read:
     put:
       operationId: putSpacesSpaceIdNotificationsIdRead
       tags:
       - RK-12 · Notifikasi
       summary: Tandai dibaca
-      description: 'Penerima notifikasi. '
-      x-access: Penerima notifikasi.
-      x-tables:
-      - notifications
-      - preferences
+      description: Penerima aktif pada ruang yang sama. Izin sumber diverifikasi ulang. Daftar tidak berisi judul
+        atau cuplikan.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
       responses:
         '204':
-          description: Berhasil tanpa isi
+          description: Berhasil
         '400':
           $ref: '#/components/responses/BAD_REQUEST'
         '401':
@@ -4416,33 +4551,40 @@ paths:
           $ref: '#/components/responses/RATE_LIMITED'
         '503':
           $ref: '#/components/responses/SERVICE_UNAVAILABLE'
-      parameters:
-      - name: spaceId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
+      x-access: Penerima aktif pada ruang yang sama. Izin sumber diverifikasi ulang. Daftar tidak berisi judul atau
+        cuplikan.
+      x-sprint: '07'
+      x-tables:
+      - notifications
+      - preferences
+      - events
+      - attendees
+      - members
+      - sessions
   /spaces/{spaceId}/notifications/{id}:
     delete:
       operationId: deleteSpacesSpaceIdNotificationsId
       tags:
       - RK-12 · Notifikasi
       summary: Buang notifikasi
-      description: 'Penerima notifikasi. '
-      x-access: Penerima notifikasi.
-      x-tables:
-      - notifications
-      - preferences
+      description: Penerima aktif pada ruang yang sama. Izin sumber diverifikasi ulang. Daftar tidak berisi judul
+        atau cuplikan.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
       responses:
         '204':
-          description: Berhasil tanpa isi
+          description: Berhasil
         '400':
           $ref: '#/components/responses/BAD_REQUEST'
         '401':
@@ -4459,33 +4601,27 @@ paths:
           $ref: '#/components/responses/RATE_LIMITED'
         '503':
           $ref: '#/components/responses/SERVICE_UNAVAILABLE'
-      parameters:
-      - name: spaceId
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
+      x-access: Penerima aktif pada ruang yang sama. Izin sumber diverifikasi ulang. Daftar tidak berisi judul atau
+        cuplikan.
+      x-sprint: '07'
+      x-tables:
+      - notifications
+      - preferences
+      - events
+      - attendees
+      - members
+      - sessions
   /me/notification-preferences:
     put:
       operationId: putMeNotificationPreferences
       tags:
       - RK-12 · Notifikasi
       summary: Atur kategori pengingat
-      description: 'Pemilik akun aktif. '
-      x-access: Pemilik akun aktif.
-      x-tables:
-      - notifications
-      - preferences
+      description: Hanya akun mandiri mengelola preferensi sendiri.
+      parameters: []
       responses:
         '204':
-          description: Berhasil tanpa isi
+          description: Berhasil
         '400':
           $ref: '#/components/responses/BAD_REQUEST'
         '401':
@@ -4509,8 +4645,54 @@ paths:
             schema:
               $ref: '#/components/schemas/PutMeNotificationPreferencesDto'
             example:
-              category: contoh-category
-              enabled: true
+              category: special
+              enabled: false
+      x-access: Hanya akun mandiri mengelola preferensi sendiri.
+      x-sprint: '07'
+      x-tables:
+      - preferences
+      - sessions
+    get:
+      operationId: getMeAgendaPreferences
+      tags:
+      - RK-12 · Notifikasi
+      summary: Baca preferensi pengingat
+      description: Hanya akun mandiri mengelola preferensi sendiri.
+      parameters: []
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgendaPreferences'
+              example:
+                items:
+                - category: event
+                  enabled: true
+                - category: special
+                  enabled: false
+        '400':
+          $ref: '#/components/responses/BAD_REQUEST'
+        '401':
+          $ref: '#/components/responses/INVALID_SESSION'
+        '403':
+          $ref: '#/components/responses/NOT_ALLOWED'
+        '404':
+          $ref: '#/components/responses/NOT_FOUND'
+        '409':
+          $ref: '#/components/responses/CONFLICT'
+        '422':
+          $ref: '#/components/responses/INVALID_INPUT'
+        '429':
+          $ref: '#/components/responses/RATE_LIMITED'
+        '503':
+          $ref: '#/components/responses/SERVICE_UNAVAILABLE'
+      x-access: Hanya akun mandiri mengelola preferensi sendiri.
+      x-sprint: '07'
+      x-tables:
+      - preferences
+      - sessions
   /guides:
     get:
       operationId: getGuides
@@ -14436,6 +14618,115 @@ paths:
       - vault_challenges
       - sessions
       x-sprint: '06'
+  /spaces/{spaceId}/agenda/context:
+    get:
+      operationId: getSpaceAgendaContext
+      tags:
+      - RK-10 · Kalender
+      summary: Izin dan calon peserta agenda
+      description: Anggota aktif pada ruang sah. Hanya akun mandiri dapat membuat agenda dan melihat daftar calon
+        peserta terpilih.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgendaContext'
+              example:
+                canCreate: true
+                zone: Asia/Jakarta
+                participants: []
+        '400':
+          $ref: '#/components/responses/BAD_REQUEST'
+        '401':
+          $ref: '#/components/responses/INVALID_SESSION'
+        '403':
+          $ref: '#/components/responses/NOT_ALLOWED'
+        '404':
+          $ref: '#/components/responses/NOT_FOUND'
+        '409':
+          $ref: '#/components/responses/CONFLICT'
+        '422':
+          $ref: '#/components/responses/INVALID_INPUT'
+        '429':
+          $ref: '#/components/responses/RATE_LIMITED'
+        '503':
+          $ref: '#/components/responses/SERVICE_UNAVAILABLE'
+      x-access: Anggota aktif pada ruang sah. Hanya akun mandiri dapat membuat agenda dan melihat daftar calon peserta
+        terpilih.
+      x-sprint: '07'
+      x-tables:
+      - events
+      - attendees
+      - spaces
+      - members
+      - sessions
+  /spaces/{spaceId}/notifications/{id}/source:
+    get:
+      operationId: getSpaceNotificationSource
+      tags:
+      - RK-12 · Notifikasi
+      summary: Buka sumber pengingat
+      description: Penerima aktif pada ruang yang sama. Izin sumber diverifikasi ulang. Daftar tidak berisi judul
+        atau cuplikan.
+      parameters:
+      - name: spaceId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationSource'
+              example:
+                id: 00000000-0000-4000-8000-000000000001
+                kind: event
+                'on': '2027-01-05'
+        '400':
+          $ref: '#/components/responses/BAD_REQUEST'
+        '401':
+          $ref: '#/components/responses/INVALID_SESSION'
+        '403':
+          $ref: '#/components/responses/NOT_ALLOWED'
+        '404':
+          $ref: '#/components/responses/NOT_FOUND'
+        '409':
+          $ref: '#/components/responses/CONFLICT'
+        '422':
+          $ref: '#/components/responses/INVALID_INPUT'
+        '429':
+          $ref: '#/components/responses/RATE_LIMITED'
+        '503':
+          $ref: '#/components/responses/SERVICE_UNAVAILABLE'
+      x-access: Penerima aktif pada ruang yang sama. Izin sumber diverifikasi ulang. Daftar tidak berisi judul atau
+        cuplikan.
+      x-sprint: '07'
+      x-tables:
+      - notifications
+      - preferences
+      - events
+      - attendees
+      - members
+      - sessions
 components:
   securitySchemes:
     bearerJWT:
@@ -15561,118 +15852,190 @@ components:
       - items
     Event:
       type: object
+      additionalProperties: false
       properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: \S
+        zone:
+          type: string
+          minLength: 1
+          maxLength: 64
+        audience:
+          type: string
+          enum:
+          - private
+          - selected
+          - family
+        participantIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 100
+          uniqueItems: true
+        recurrence:
+          type: string
+          enum:
+          - none
+          - daily
+          - weekly
+          - monthly
+          - yearly
+        startsLocal:
+          type: string
+          pattern: ^(?!0000)\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$
+        endsLocal:
+          type: string
+          pattern: ^(?!0000)\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$
+        startsOn:
+          type: string
+          format: date
+        endsOn:
+          type: string
+          format: date
+        repeatUntil:
+          type: string
+          format: date
+        exceptionDates:
+          type: array
+          items:
+            type: string
+            format: date
+          maxItems: 100
+          uniqueItems: true
+        remindMinutes:
+          type: integer
+          minimum: 0
+          maximum: 43200
         id:
           type: string
           format: uuid
         createdAt:
           type: string
           format: date-time
-        title:
+        kind:
           type: string
-          minLength: 1
-          maxLength: 120
-          pattern: \S
+          enum:
+          - event
+          - special
+        revision:
+          type: integer
+          minimum: 1
+          maximum: 2147483646
         startsAt:
           type: string
           format: date-time
         endsAt:
           type: string
           format: date-time
-        zone:
+        canEdit:
+          type: boolean
+        myResponse:
           type: string
-          minLength: 1
-          maxLength: 64
-          pattern: \S
-        participantIds:
-          type: array
-          items:
-            type: string
-            format: uuid
-          minItems: 0
-          maxItems: 100
-          uniqueItems: true
-        recurrence:
+          enum:
+          - invited
+          - 'yes'
+          - 'no'
+          - maybe
+        occurrenceDay:
           type: string
-          minLength: 1
-          maxLength: 120
-          pattern: \S
-        remindMinutes:
-          type: integer
-          minimum: 0
-          maximum: 2147483647
-      additionalProperties: false
+          format: date
+        occurrenceStartsAt:
+          type: string
+          format: date-time
+        occurrenceEndsAt:
+          type: string
+          format: date-time
       required:
+      - title
+      - zone
+      - audience
+      - participantIds
+      - recurrence
       - id
       - createdAt
-      - title
+      - kind
+      - revision
       - startsAt
-      - zone
-      - participantIds
+      - canEdit
+      - exceptionDates
     EventInput:
       type: object
+      additionalProperties: false
       properties:
         title:
           type: string
           minLength: 1
           maxLength: 120
           pattern: \S
-        startsAt:
-          type: string
-          format: date-time
-        endsAt:
-          type: string
-          format: date-time
         zone:
           type: string
           minLength: 1
           maxLength: 64
-          pattern: \S
+        audience:
+          type: string
+          enum:
+          - private
+          - selected
+          - family
         participantIds:
           type: array
           items:
             type: string
             format: uuid
-          minItems: 0
           maxItems: 100
           uniqueItems: true
         recurrence:
           type: string
-          minLength: 1
-          maxLength: 120
-          pattern: \S
+          enum:
+          - none
+          - daily
+          - weekly
+          - monthly
+          - yearly
+        startsLocal:
+          type: string
+          pattern: ^(?!0000)\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$
+        endsLocal:
+          type: string
+          pattern: ^(?!0000)\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$
+        startsOn:
+          type: string
+          format: date
+        endsOn:
+          type: string
+          format: date
+        repeatUntil:
+          type: string
+          format: date
+        exceptionDates:
+          type: array
+          items:
+            type: string
+            format: date
+          maxItems: 100
+          uniqueItems: true
         remindMinutes:
           type: integer
           minimum: 0
-          maximum: 2147483647
-        kind:
-          type: string
-          enum:
-          - event
-          - trip
-          default: event
-      additionalProperties: false
+          maximum: 43200
       required:
       - title
-      - startsAt
       - zone
+      - audience
       - participantIds
+      - recurrence
     EventPage:
       type: object
+      additionalProperties: false
       properties:
         items:
           type: array
           items:
             $ref: '#/components/schemas/Event'
-          minItems: 0
-          maxItems: 100
-          uniqueItems: true
-        nextCursor:
-          type: string
-          minLength: 1
-          maxLength: 1024
-          pattern: \S
-      additionalProperties: false
       required:
       - items
     PutSpacesSpaceIdEventsEventIdRsvpDto:
@@ -15689,102 +16052,190 @@ components:
       - response
     SpecialDate:
       type: object
+      additionalProperties: false
       properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: \S
+        zone:
+          type: string
+          minLength: 1
+          maxLength: 64
+        audience:
+          type: string
+          enum:
+          - private
+          - selected
+          - family
+        participantIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 100
+          uniqueItems: true
+        recurrence:
+          type: string
+          enum:
+          - none
+          - yearly
+        startsOn:
+          type: string
+          format: date
+        endsOn:
+          type: string
+          format: date
+        repeatUntil:
+          type: string
+          format: date
+        exceptionDates:
+          type: array
+          items:
+            type: string
+            format: date
+          maxItems: 100
+          uniqueItems: true
+        remindMinutes:
+          type: integer
+          minimum: 0
+          maximum: 43200
+        specialType:
+          type: string
+          enum:
+          - birthday
+          - anniversary
+          - other
         id:
           type: string
           format: uuid
         createdAt:
           type: string
           format: date-time
-        title:
+        kind:
           type: string
-          minLength: 1
-          maxLength: 120
-          pattern: \S
-        localDay:
+          enum:
+          - event
+          - special
+        revision:
+          type: integer
+          minimum: 1
+          maximum: 2147483646
+        startsAt:
+          type: string
+          format: date-time
+        endsAt:
+          type: string
+          format: date-time
+        canEdit:
+          type: boolean
+        myResponse:
+          type: string
+          enum:
+          - invited
+          - 'yes'
+          - 'no'
+          - maybe
+        occurrenceDay:
           type: string
           format: date
-        zone:
+        occurrenceStartsAt:
           type: string
-          minLength: 1
-          maxLength: 64
-          pattern: \S
-        yearly:
-          type: boolean
-        participantIds:
-          type: array
-          items:
-            type: string
-            format: uuid
-          minItems: 0
-          maxItems: 100
-          uniqueItems: true
-        remindMinutes:
-          type: integer
-          minimum: 0
-          maximum: 2147483647
-      additionalProperties: false
+          format: date-time
+        occurrenceEndsAt:
+          type: string
+          format: date-time
       required:
+      - title
+      - zone
+      - audience
+      - participantIds
+      - recurrence
+      - startsOn
+      - endsOn
+      - specialType
       - id
       - createdAt
-      - title
-      - localDay
-      - zone
-      - yearly
-      - participantIds
+      - kind
+      - revision
+      - startsAt
+      - canEdit
+      - exceptionDates
     SpecialDateInput:
       type: object
+      additionalProperties: false
       properties:
         title:
           type: string
           minLength: 1
           maxLength: 120
           pattern: \S
-        localDay:
-          type: string
-          format: date
         zone:
           type: string
           minLength: 1
           maxLength: 64
-          pattern: \S
-        yearly:
-          type: boolean
+        audience:
+          type: string
+          enum:
+          - private
+          - selected
+          - family
         participantIds:
           type: array
           items:
             type: string
             format: uuid
-          minItems: 0
+          maxItems: 100
+          uniqueItems: true
+        recurrence:
+          type: string
+          enum:
+          - none
+          - yearly
+        startsOn:
+          type: string
+          format: date
+        endsOn:
+          type: string
+          format: date
+        repeatUntil:
+          type: string
+          format: date
+        exceptionDates:
+          type: array
+          items:
+            type: string
+            format: date
           maxItems: 100
           uniqueItems: true
         remindMinutes:
           type: integer
           minimum: 0
-          maximum: 2147483647
-      additionalProperties: false
+          maximum: 43200
+        specialType:
+          type: string
+          enum:
+          - birthday
+          - anniversary
+          - other
       required:
       - title
-      - localDay
       - zone
-      - yearly
+      - audience
       - participantIds
+      - recurrence
+      - startsOn
+      - endsOn
+      - specialType
     SpecialDatePage:
       type: object
+      additionalProperties: false
       properties:
         items:
           type: array
           items:
             $ref: '#/components/schemas/SpecialDate'
-          minItems: 0
-          maxItems: 100
-          uniqueItems: true
-        nextCursor:
-          type: string
-          minLength: 1
-          maxLength: 1024
-          pattern: \S
-      additionalProperties: false
       required:
       - items
     Notification:
@@ -15795,9 +16246,9 @@ components:
           format: uuid
         category:
           type: string
-          minLength: 1
-          maxLength: 120
-          pattern: \S
+          enum:
+          - event
+          - special
         dueAt:
           type: string
           format: date-time
@@ -15811,33 +16262,26 @@ components:
       - read
     NotificationPage:
       type: object
+      additionalProperties: false
       properties:
         items:
           type: array
           items:
             $ref: '#/components/schemas/Notification'
-          minItems: 0
           maxItems: 100
-          uniqueItems: true
-        nextCursor:
-          type: string
-          minLength: 1
-          maxLength: 1024
-          pattern: \S
-      additionalProperties: false
       required:
       - items
     PutMeNotificationPreferencesDto:
       type: object
+      additionalProperties: false
       properties:
         category:
           type: string
-          minLength: 1
-          maxLength: 120
-          pattern: \S
+          enum:
+          - event
+          - special
         enabled:
           type: boolean
-      additionalProperties: false
       required:
       - category
       - enabled
@@ -19274,6 +19718,203 @@ components:
       - status
       - revision
       additionalProperties: false
+    EventUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: \S
+        zone:
+          type: string
+          minLength: 1
+          maxLength: 64
+        audience:
+          type: string
+          enum:
+          - private
+          - selected
+          - family
+        participantIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 100
+          uniqueItems: true
+        recurrence:
+          type: string
+          enum:
+          - none
+          - daily
+          - weekly
+          - monthly
+          - yearly
+        startsLocal:
+          type: string
+          pattern: ^(?!0000)\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$
+        endsLocal:
+          type: string
+          pattern: ^(?!0000)\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$
+        startsOn:
+          type: string
+          format: date
+        endsOn:
+          type: string
+          format: date
+        repeatUntil:
+          type: string
+          format: date
+        exceptionDates:
+          type: array
+          items:
+            type: string
+            format: date
+          maxItems: 100
+          uniqueItems: true
+        remindMinutes:
+          type: integer
+          minimum: 0
+          maximum: 43200
+        revision:
+          type: integer
+          minimum: 1
+          maximum: 2147483646
+      required:
+      - title
+      - zone
+      - audience
+      - participantIds
+      - recurrence
+      - revision
+    SpecialDateUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+          pattern: \S
+        zone:
+          type: string
+          minLength: 1
+          maxLength: 64
+        audience:
+          type: string
+          enum:
+          - private
+          - selected
+          - family
+        participantIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 100
+          uniqueItems: true
+        recurrence:
+          type: string
+          enum:
+          - none
+          - yearly
+        startsOn:
+          type: string
+          format: date
+        endsOn:
+          type: string
+          format: date
+        repeatUntil:
+          type: string
+          format: date
+        exceptionDates:
+          type: array
+          items:
+            type: string
+            format: date
+          maxItems: 100
+          uniqueItems: true
+        remindMinutes:
+          type: integer
+          minimum: 0
+          maximum: 43200
+        specialType:
+          type: string
+          enum:
+          - birthday
+          - anniversary
+          - other
+        revision:
+          type: integer
+          minimum: 1
+          maximum: 2147483646
+      required:
+      - title
+      - zone
+      - audience
+      - participantIds
+      - recurrence
+      - startsOn
+      - endsOn
+      - specialType
+      - revision
+    AgendaContext:
+      type: object
+      additionalProperties: false
+      properties:
+        canCreate:
+          type: boolean
+        zone:
+          type: string
+        participants:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              id:
+                type: string
+                format: uuid
+              displayName:
+                type: string
+            required:
+            - id
+            - displayName
+      required:
+      - canCreate
+      - zone
+      - participants
+    NotificationSource:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum:
+          - event
+          - special
+        'on':
+          type: string
+          format: date
+      required:
+      - id
+      - kind
+      - 'on'
+    AgendaPreferences:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PutMeNotificationPreferencesDto'
+      required:
+      - items
   responses:
     BAD_REQUEST:
       description: Parameter tidak sesuai.

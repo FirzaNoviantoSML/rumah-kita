@@ -1,5 +1,10 @@
 # RumahKita · Backlog
 
+## Sprint 07 · Agenda dan Kalender
+
+- [x] Checkpoint A · Migrasi 019–020, API Agenda, hari spesial, dan pengingat. Tes HTTP terarah lulus.
+- [ ] Checkpoint B–C · E2E, verifikasi akhir, dan penerimaan Product Owner. [Laporan Sprint 07](SPRINT-07.md).
+
 ## Sprint 06 · Checkpoint A–F
 
 - [x] A1 dan A2 diterima. Security closure akun mandiri memakai migrasi 013, ECDSA, enkripsi klien dan fixture diary. [Laporan](PROGRESS.md).
@@ -7,7 +12,7 @@
 - [x] Checkpoint B · Personal Diary privat akun mandiri, CRUD dengan bukti terikat tindakan, pencarian lokal dan antarmuka /diary.
 - [x] Implementasi resume · migrasi 015–018, draf privat, pembagian dan pencabutan akses pembaca, mood privat dan refleksi mock. D-46 memilih verifikasi fingerprint di luar aplikasi. [Status kriteria, operasi dan perintah](SPRINT-06.md).
 - [x] Checkpoint F · Pengujian lokal selesai. HTTP dan izin basis data, 42 tes dasar, 110 rollback dan 55 commit, tiga browser, 84 langkah regresi umum, 15 langkah anak dan wali, serta 42 pemeriksaan axe. Perintah melanjutkan dan resource uji tercatat di [laporan](SPRINT-06.md#menjalankan-dan-melanjutkan-lokal).
-- [ ] Penerimaan Sprint 06 oleh Product Owner. Sprint 07 menunggu keputusan ini.
+- [x] Product Owner menerima Sprint 06 berdasarkan implementasi dan pengujian lokal. Sprint 07 dimulai.
 - [ ] RK-09 · Paginasi untuk koleksi besar serta kebijakan UX ketika isi entri yang telah dibagikan berubah. Versi lama saat ini ditutup sampai penulis menerbitkan versi baru.
 - [ ] Review produksi · Distribusi klien, perlindungan XSS, uji perangkat dan audit kriptografi. Penanganan rekaman lama A2 memerlukan keputusan terpisah.
 
@@ -181,7 +186,7 @@ Rancangan teknis S01-04 ini menerapkan D-01/02/10/16 pada alur berikutnya. Nama 
 
 Satu baris mewakili satu modul. **Operasi** menghitung metode HTTP per tag pada [OpenAPI](../10/openapi.json). **Sprint** mencakup implementasi awal serta pengujian ulang saat terhubung dengan modul lain. Contohnya, RK-09 diuji untuk P0 di sprint 06, lalu diuji lagi untuk lampiran di P1 dan suara di P2. Kriteria singkat perlu dibaca bersama [aturan BR dan U-01–11](../05-RumahKita-Aturan-dan-Hak-Akses-v1.0.md) dan [rute tahap 06](../06-RumahKita-Sitemap-dan-Alur-v1.0.md). Catat metode dan rute yang sudah diuji di PROGRESS.
 
-### P0 · 14 modul dan 118 operasi
+### P0 · 14 modul dan 121 operasi
 
 | RK dan modul | Sprint | Operasi | Status | Bukti penerimaan utama |
 |---|---|---:|---|---|
@@ -194,9 +199,9 @@ Satu baris mewakili satu modul. **Operasi** menghitung metode HTTP per tag pada 
 | RK-07 Beranda adaptif | 08 | 1 | Belum | Empat tampilan dan pilihan manual. Kartu mengikuti hak sumber, mode lansia memperbesar kontrol, ruang kosong menawarkan tindakan yang tersedia. |
 | RK-08 Daily Mood | 06 | 8 | Sebagian · CRUD dan kalender privat akun mandiri | Satu mood aktif per penulis dan tanggal lokal. Perubahan tersimpan. Mood privat tidak muncul di keluarga. |
 | RK-09 Diary | 06, 09, 17 | 20 | Sebagian · Vault, draf dan diary akun mandiri | Buat, ubah dan hapus. Cari isi jika perlindungan tersedia. Pisahkan revisi akses dan isi. Awali privat, cek penerima, cabut akses di semua jalur, tolak perubahan usang. Admin maupun wali tidak mendapat akses khusus. U-01 dan U-06. Ulangi untuk lampiran dan suara saat tersedia. |
-| RK-10 Kalender | 07 | 6 | Belum | Agenda pribadi dan bersama, waktu lokal, peserta dan respons. Perubahan mengganti jadwal peserta, pembatalan menghentikan pengingat lama. |
-| RK-11 Hari spesial | 07 | 5 | Belum | Hitung mundur mengikuti hari lokal. Acara tahunan muncul tepat sekali tahun berikutnya. Uji pergantian tahun dan tanggal khusus. |
-| RK-12 Notifikasi | 07 | 4 | Belum | Pusat notifikasi serta baca dan ubah preferensi per kategori. Matikan kiriman, cegah duplikasi, periksa ulang sumber saat dibuka dan singkirkan cuplikan setelah izin habis. |
+| RK-10 Kalender | 07 | 7 | Diimplementasikan lokal | Agenda pribadi dan bersama, waktu lokal, peserta dan respons. Perubahan mengganti jadwal peserta, pembatalan menghentikan pengingat lama. |
+| RK-11 Hari spesial | 07 | 5 | Diimplementasikan lokal | Hitung mundur mengikuti hari lokal. Acara tahunan muncul tepat sekali tahun berikutnya. Uji pergantian tahun dan tanggal khusus. |
+| RK-12 Notifikasi | 07 | 6 | Diimplementasikan lokal | Pusat notifikasi serta baca dan ubah preferensi per kategori. Matikan kiriman, cegah duplikasi, periksa ulang sumber saat dibuka dan singkirkan cuplikan setelah izin habis. |
 | RK-13 Panduan | 08 | 5 | Belum | Pengguna masuk tanpa keluarga atau diary bisa memfilter artikel terbit. Hanya editor aplikasi dapat mengelola. Tips personal hanya untuk pemilik. |
 | RK-14 Refleksi AI | 06 | 6 | Sebagian · mock klien dengan persetujuan versi aktif | Jelaskan AI. Tanpa izin sah per versi, simpan tanpa AI. Dengan izin, proses asinkron saat menyimpan isi. Dilarang untuk pelatihan model. Simpan tetap berhasil saat AI gagal. Satu pekerjaan aktif per revisi, buang hasil terlambat setelah revisi, penghapusan atau pencabutan persetujuan. U-02 dan U-03. |
 

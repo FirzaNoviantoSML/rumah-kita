@@ -52,12 +52,12 @@ test('env:init menambahkan login aplikasi sekali pada konfigurasi lama',()=>{
 test('Kontrak tahap 10 lengkap dan operasi demo terpisah',()=>{
   const spec=json('docs/10/openapi.json')
   assert.equal(spec.tags.length,33)
-  assert.equal(Object.keys(spec.paths).length,158)
-  assert.equal(new Set(Object.values(spec.paths).flatMap(o=>Object.values(o).map(op=>op.operationId))).size,238)
+  assert.equal(Object.keys(spec.paths).length,160)
+  assert.equal(new Set(Object.values(spec.paths).flatMap(o=>Object.values(o).map(op=>op.operationId))).size,241)
   assert.ok(!spec.paths['/demo/guides'])
   const operations=Object.values(spec.paths).flatMap(path=>Object.values(path))
-  assert.equal(operations.filter(op=>!op.security).length,226)
-  assert.equal(operations.filter(op=>op['x-sprint']).length,90)
+  assert.equal(operations.filter(op=>!op.security).length,229)
+  assert.equal(operations.filter(op=>op['x-sprint']).length,108)
   assert.equal(operations.filter(op=>op.security?.length===0).length,10)
   for (const route of ['/auth/refresh','/auth/logout']) {
     assert.deepEqual(spec.paths[route].post.security,[{refreshSession:[],csrf:[]}])
@@ -80,7 +80,7 @@ test('Proxy lokal hanya meneruskan bootstrap, operasi aktif Sprint 02–06 dan p
   const config=(await import('../apps/web/next.config.mjs')).default
   const urls=await config.rewrites()
   const active=Object.entries(json('docs/10/openapi.json').paths)
-    .filter(([,methods])=>Object.values(methods).some(op=>['02','03','04','05','06'].includes(op['x-sprint'])))
+    .filter(([,methods])=>Object.values(methods).some(op=>['02','03','04','05','06','07'].includes(op['x-sprint'])))
     .map(([route])=>'/api/v1'+route.replace(/{(\w+)}/g,':$1'))
   assert.deepEqual(urls.map(r=>r.source).sort(),['/api/v1/health','/api/v1/demo/guides','/api/v1/mock-idp/:path*',...active].sort())
   urls.forEach(r=>assert.ok(r.destination.startsWith('http://127.0.0.1:')))

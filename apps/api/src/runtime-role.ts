@@ -2,6 +2,8 @@ import { DataSource } from 'typeorm'
 import type { PostgresConnectionOptions } from 'typeorm/driver/postgres/PostgresConnectionOptions'
 
 const functions = [
+  'rk.agenda_action(uuid,text,uuid,uuid,jsonb)',
+  'rk.agenda_tick(uuid,uuid)',
   'rk.diary_draft(uuid,jsonb,text,uuid,uuid,uuid,text)',
   'rk.private_mood(uuid,jsonb,text,uuid,integer,text)',
   'rk.diary_sharing(uuid,jsonb,text,uuid,uuid,jsonb)',
