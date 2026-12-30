@@ -1,0 +1,12 @@
+OK Second owner
+OK Duplicate active membership
+OK Cross-space event
+OK Extended cash
+OK Forged sender
+OK Retry
+OK Zero amount
+OK Self transfer
+OK expense 25000 allowance 75000
+OK expense 0 allowance 100000
+OK Duplicate reversal
+OK all relational foreign keys

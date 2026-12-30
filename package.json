@@ -1,0 +1,31 @@
+{
+  "name": "rumahkita",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "env:init": "node scripts/env.mjs",
+    "db:up": "docker compose --env-file .env -f docker/compose.yaml up -d --wait",
+    "db:stop": "docker compose --env-file .env -f docker/compose.yaml stop",
+    "db:migrate": "pnpm --filter @rk/api db:migrate",
+    "db:runtime": "pnpm --filter @rk/api db:runtime",
+    "db:seed": "pnpm --filter @rk/api db:seed",
+    "db:test": "pnpm --filter @rk/api db:test",
+    "setup": "pnpm run env:init && pnpm run db:up && pnpm run db:migrate && pnpm run db:runtime && pnpm run db:seed",
+    "dev": "pnpm --parallel --filter @rk/web --filter @rk/api run dev",
+    "build": "pnpm --filter @rk/api run build && pnpm --filter @rk/web run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "node --test tests/*.test.mjs && pnpm --filter @rk/api run test",
+    "smoke": "node scripts/smoke.mjs",
+    "contracts": "pnpm --filter @rk/contracts run generate",
+    "smoke:proxy": "node scripts/proxy-recovery.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "e2e:browsers": "playwright install chromium firefox webkit"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

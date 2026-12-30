@@ -1,0 +1,3 @@
+OK • 33 modules, 155 paths, 229 unique operations, 205 JSON schemas, 2098 JSON examples including repeated error responses
+OK • FastAPI OpenAPI models, YAML/JSON equality, local refs, path parameters, private audience, shared response, transfer keys, IDR negative cases
+Contract only. No server, database, authorization, provider, or load tests.

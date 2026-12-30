@@ -1,0 +1,1284 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>RumahKita · Atlas data</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f3;color:#213e33;font:16px/1.55 system-ui}main{max-width:1150px;margin:auto;padding:30px 5%}header{background:#214e41;color:#fffaf3;padding:36px;border-radius:24px}header b{font-size:12px;letter-spacing:2px;color:#ffcfae}h1,h2{font-family:Georgia,serif;margin:10px 0}h1{font-size:clamp(30px,5vw,50px)}nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}a,button,input{color:inherit;border:1px solid #c9d8cd;border-radius:11px;background:white;text-decoration:none;padding:10px 14px;font:inherit}input{width:100%;margin:10px 0}a:hover,button:hover{background:#fae4d7;cursor:pointer}.graph,details{background:white;border:1px solid #e1e6da;border-radius:16px;padding:16px;margin:10px 0;overflow:auto}.graph svg{display:block;margin:auto;width:100%;min-width:620px;height:auto;max-height:590px}summary{cursor:pointer}summary b{margin-right:16px}section{margin:32px 0}pre{font-size:13px;line-height:1.6;color:#245443}td,th{padding:8px;text-align:left;border-bottom:1px solid #dce4dc}table{border-collapse:collapse;width:100%}small{color:#58685d}button{float:right}[hidden]{display:none!important}@media print{nav,button,input{display:none}section{break-before:page}details{break-inside:avoid}}</style><main><header><b>RUMAHKITA &nbsp; / &nbsp; TAHAP 09</b><h1>Atlas data keluarga</h1>PostgreSQL · 48 tabel &nbsp; / &nbsp; 33 modul &nbsp; / &nbsp; 5 diagram</header><nav><a href="#g1">Akun dan ruang</a><a href="#g2">Jurnal dan asisten</a><a href="#g3">Agenda dan kegiatan</a><a href="#g4">Media dan akses</a><a href="#g5">Keuangan dan audit</a><a href="#mod">Indeks RK</a></nav><p>Panah mengarah dari tabel yang menyimpan foreign key ke tabel rujukan. Diagram merangkum relasi dalam satu kelompok. Relasi lintas kelompok dan kunci gabungan ada di detail tabel. Geser diagram di layar kecil.</p><label for="q">Cari tabel, kolom, atau kode modul</label><input id="q" placeholder="Misalnya journal_grants, child_id atau RK-17"><small id="count" aria-live="polite"></small><section id="g1"><button onclick="zoom(this)">Perbesar</button><h2>01 · Akun dan ruang</h2><div class="graph"><svg width="835pt" height="365pt"
+ viewBox="0.00 0.00 835.40 365.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 358.2)">
+<title>G</title>
+<!-- profiles -->
+<g id="node1" class="node">
+<title>profiles</title>
+<path fill="#fae4d7" stroke="#c2d2c8" d="M809,-225C809,-225 765,-225 765,-225 759,-225 753,-219 753,-213 753,-213 753,-201 753,-201 753,-195 759,-189 765,-189 765,-189 809,-189 809,-189 815,-189 821,-195 821,-201 821,-201 821,-213 821,-213 821,-219 815,-225 809,-225"/>
+<text text-anchor="middle" x="787" y="-203.6" font-family="DM Sans" font-size="13.00" fill="#204537">profiles</text>
+</g>
+<!-- accounts -->
+<g id="node2" class="node">
+<title>accounts</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M632,-296C632,-296 577,-296 577,-296 571,-296 565,-290 565,-284 565,-284 565,-272 565,-272 565,-266 571,-260 577,-260 577,-260 632,-260 632,-260 638,-260 644,-266 644,-272 644,-272 644,-284 644,-284 644,-290 638,-296 632,-296"/>
+<text text-anchor="middle" x="604.5" y="-274.6" font-family="DM Sans" font-size="13.00" fill="#204537">accounts</text>
+</g>
+<!-- accounts&#45;&gt;profiles -->
+<g id="edge1" class="edge">
+<title>accounts&#45;&gt;profiles</title>
+<path fill="none" stroke="#779487" d="M644.15,-271.84C670.11,-266.79 704.63,-258.28 733,-245 741.91,-240.83 750.87,-235.12 758.83,-229.39"/>
+<polygon fill="#779487" stroke="#779487" points="760.54,-231.17 764.7,-225.03 757.62,-227.23 760.54,-231.17"/>
+<text text-anchor="middle" x="698.5" y="-269.8" font-family="DM Sans" font-size="9.00" fill="#38564a">profile_id</text>
+</g>
+<!-- identities -->
+<g id="node3" class="node">
+<title>identities</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M463,-295C463,-295 407,-295 407,-295 401,-295 395,-289 395,-283 395,-283 395,-271 395,-271 395,-265 401,-259 407,-259 407,-259 463,-259 463,-259 469,-259 475,-265 475,-271 475,-271 475,-283 475,-283 475,-289 469,-295 463,-295"/>
+<text text-anchor="middle" x="435" y="-273.6" font-family="DM Sans" font-size="13.00" fill="#204537">identities</text>
+</g>
+<!-- identities&#45;&gt;accounts -->
+<g id="edge2" class="edge">
+<title>identities&#45;&gt;accounts</title>
+<path fill="none" stroke="#779487" d="M475.27,-277.23C499.93,-277.38 531.84,-277.57 557.65,-277.73"/>
+<polygon fill="#779487" stroke="#779487" points="557.75,-280.18 564.76,-277.77 557.78,-275.28 557.75,-280.18"/>
+<text text-anchor="middle" x="520" y="-279.8" font-family="DM Sans" font-size="9.00" fill="#38564a">account_id</text>
+</g>
+<!-- sessions -->
+<g id="node4" class="node">
+<title>sessions</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M460.5,-351C460.5,-351 409.5,-351 409.5,-351 403.5,-351 397.5,-345 397.5,-339 397.5,-339 397.5,-327 397.5,-327 397.5,-321 403.5,-315 409.5,-315 409.5,-315 460.5,-315 460.5,-315 466.5,-315 472.5,-321 472.5,-327 472.5,-327 472.5,-339 472.5,-339 472.5,-345 466.5,-351 460.5,-351"/>
+<text text-anchor="middle" x="435" y="-329.6" font-family="DM Sans" font-size="13.00" fill="#204537">sessions</text>
+</g>
+<!-- sessions&#45;&gt;accounts -->
+<g id="edge3" class="edge">
+<title>sessions&#45;&gt;accounts</title>
+<path fill="none" stroke="#779487" d="M472.76,-320.93C497.88,-312.68 531.35,-301.69 558.13,-292.9"/>
+<polygon fill="#779487" stroke="#779487" points="558.9,-295.22 564.79,-290.71 557.37,-290.57 558.9,-295.22"/>
+<text text-anchor="middle" x="520" y="-314.8" font-family="DM Sans" font-size="9.00" fill="#38564a">account_id</text>
+</g>
+<!-- spaces -->
+<g id="node5" class="node">
+<title>spaces</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M625.5,-146C625.5,-146 583.5,-146 583.5,-146 577.5,-146 571.5,-140 571.5,-134 571.5,-134 571.5,-122 571.5,-122 571.5,-116 577.5,-110 583.5,-110 583.5,-110 625.5,-110 625.5,-110 631.5,-110 637.5,-116 637.5,-122 637.5,-122 637.5,-134 637.5,-134 637.5,-140 631.5,-146 625.5,-146"/>
+<text text-anchor="middle" x="604.5" y="-124.6" font-family="DM Sans" font-size="13.00" fill="#204537">spaces</text>
+</g>
+<!-- spaces&#45;&gt;profiles -->
+<g id="edge4" class="edge">
+<title>spaces&#45;&gt;profiles</title>
+<path fill="none" stroke="#779487" d="M637.63,-132.12C664.34,-136.51 702.74,-145.09 733,-161 744.25,-166.92 755.14,-175.65 764.08,-183.93"/>
+<polygon fill="#779487" stroke="#779487" points="762.63,-185.93 769.39,-188.99 766.02,-182.38 762.63,-185.93"/>
+<text text-anchor="middle" x="698.5" y="-163.8" font-family="DM Sans" font-size="9.00" fill="#38564a">personal_owner</text>
+</g>
+<!-- members -->
+<g id="node6" class="node">
+<title>members</title>
+<path fill="#fae4d7" stroke="#c2d2c8" d="M463,-142C463,-142 407,-142 407,-142 401,-142 395,-136 395,-130 395,-130 395,-118 395,-118 395,-112 401,-106 407,-106 407,-106 463,-106 463,-106 469,-106 475,-112 475,-118 475,-118 475,-130 475,-130 475,-136 469,-142 463,-142"/>
+<text text-anchor="middle" x="435" y="-120.6" font-family="DM Sans" font-size="13.00" fill="#204537">members</text>
+</g>
+<!-- members&#45;&gt;profiles -->
+<g id="edge6" class="edge">
+<title>members&#45;&gt;profiles</title>
+<path fill="none" stroke="#779487" d="M475.27,-135.65C481.84,-137.51 488.6,-139.35 495,-141 584.01,-163.9 689.41,-186.76 745.73,-198.63"/>
+<polygon fill="#779487" stroke="#779487" points="745.33,-201.05 752.68,-200.1 746.34,-196.26 745.33,-201.05"/>
+<text text-anchor="middle" x="604.5" y="-177.8" font-family="DM Sans" font-size="9.00" fill="#38564a">profile_id</text>
+</g>
+<!-- members&#45;&gt;spaces -->
+<g id="edge5" class="edge">
+<title>members&#45;&gt;spaces</title>
+<path fill="none" stroke="#779487" d="M475.27,-124.94C502.05,-125.58 537.38,-126.42 564.17,-127.06"/>
+<polygon fill="#779487" stroke="#779487" points="564.43,-129.52 571.49,-127.24 564.55,-124.62 564.43,-129.52"/>
+<text text-anchor="middle" x="520" y="-128.8" font-family="DM Sans" font-size="9.00" fill="#38564a">space_id</text>
+</g>
+<!-- guardians -->
+<g id="node7" class="node">
+<title>guardians</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M252,-198C252,-198 195,-198 195,-198 189,-198 183,-192 183,-186 183,-186 183,-174 183,-174 183,-168 189,-162 195,-162 195,-162 252,-162 252,-162 258,-162 264,-168 264,-174 264,-174 264,-186 264,-186 264,-192 258,-198 252,-198"/>
+<text text-anchor="middle" x="223.5" y="-176.6" font-family="DM Sans" font-size="13.00" fill="#204537">guardians</text>
+</g>
+<!-- guardians&#45;&gt;members -->
+<g id="edge7" class="edge">
+<title>guardians&#45;&gt;members</title>
+<path fill="none" stroke="#779487" d="M264.4,-169.34C299.57,-159.93 350.82,-146.23 387.77,-136.36"/>
+<polygon fill="#779487" stroke="#779487" points="388.83,-138.61 394.96,-134.44 387.56,-133.88 388.83,-138.61"/>
+<text text-anchor="middle" x="329.5" y="-165.8" font-family="DM Sans" font-size="9.00" fill="#38564a">guardian_id, child_id</text>
+</g>
+<!-- invites -->
+<g id="node8" class="node">
+<title>invites</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M242.5,-36C242.5,-36 204.5,-36 204.5,-36 198.5,-36 192.5,-30 192.5,-24 192.5,-24 192.5,-12 192.5,-12 192.5,-6 198.5,0 204.5,0 204.5,0 242.5,0 242.5,0 248.5,0 254.5,-6 254.5,-12 254.5,-12 254.5,-24 254.5,-24 254.5,-30 248.5,-36 242.5,-36"/>
+<text text-anchor="middle" x="223.5" y="-14.6" font-family="DM Sans" font-size="13.00" fill="#204537">invites</text>
+</g>
+<!-- invites&#45;&gt;members -->
+<g id="edge8" class="edge">
+<title>invites&#45;&gt;members</title>
+<path fill="none" stroke="#779487" d="M254.7,-18.52C286.76,-20.35 337.85,-27.04 375,-50 394.5,-62.05 410.26,-82.94 420.57,-99.45"/>
+<polygon fill="#779487" stroke="#779487" points="418.67,-101.05 424.39,-105.77 422.87,-98.51 418.67,-101.05"/>
+<text text-anchor="middle" x="329.5" y="-52.8" font-family="DM Sans" font-size="9.00" fill="#38564a">issuer_id</text>
+</g>
+<!-- join_requests -->
+<g id="node9" class="node">
+<title>join_requests</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M93,-94C93,-94 12,-94 12,-94 6,-94 0,-88 0,-82 0,-82 0,-70 0,-70 0,-64 6,-58 12,-58 12,-58 93,-58 93,-58 99,-58 105,-64 105,-70 105,-70 105,-82 105,-82 105,-88 99,-94 93,-94"/>
+<text text-anchor="middle" x="52.5" y="-72.6" font-family="DM Sans" font-size="13.00" fill="#204537">join_requests</text>
+</g>
+<!-- join_requests&#45;&gt;profiles -->
+<g id="edge10" class="edge">
+<title>join_requests&#45;&gt;profiles</title>
+<path fill="none" stroke="#779487" d="M62.53,-94.15C84.13,-134.68 142.95,-229 222.5,-229 222.5,-229 222.5,-229 605.5,-229 654.04,-229 709.38,-221.06 745.85,-214.73"/>
+<polygon fill="#779487" stroke="#779487" points="746.41,-217.11 752.88,-213.48 745.56,-212.29 746.41,-217.11"/>
+<text text-anchor="middle" x="435" y="-231.8" font-family="DM Sans" font-size="9.00" fill="#38564a">applicant_id</text>
+</g>
+<!-- join_requests&#45;&gt;members -->
+<g id="edge11" class="edge">
+<title>join_requests&#45;&gt;members</title>
+<path fill="none" stroke="#779487" d="M105.2,-75.98C147.95,-76.55 210.15,-78.76 264,-86 306.39,-91.7 353.83,-102.7 387.81,-111.41"/>
+<polygon fill="#779487" stroke="#779487" points="387.45,-113.85 394.84,-113.23 388.68,-109.1 387.45,-113.85"/>
+<text text-anchor="middle" x="223.5" y="-88.8" font-family="DM Sans" font-size="9.00" fill="#38564a">reviewer_id</text>
+</g>
+<!-- join_requests&#45;&gt;invites -->
+<g id="edge9" class="edge">
+<title>join_requests&#45;&gt;invites</title>
+<path fill="none" stroke="#779487" d="M102.66,-57.89C110.13,-55.21 117.76,-52.5 125,-50 144.77,-43.16 166.91,-35.87 185.1,-29.97"/>
+<polygon fill="#779487" stroke="#779487" points="186.21,-32.19 192.11,-27.7 184.7,-27.52 186.21,-32.19"/>
+<text text-anchor="middle" x="144" y="-52.8" font-family="DM Sans" font-size="9.00" fill="#38564a">invite_id</text>
+</g>
+<!-- kinships -->
+<g id="node10" class="node">
+<title>kinships</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M247.5,-142C247.5,-142 199.5,-142 199.5,-142 193.5,-142 187.5,-136 187.5,-130 187.5,-130 187.5,-118 187.5,-118 187.5,-112 193.5,-106 199.5,-106 199.5,-106 247.5,-106 247.5,-106 253.5,-106 259.5,-112 259.5,-118 259.5,-118 259.5,-130 259.5,-130 259.5,-136 253.5,-142 247.5,-142"/>
+<text text-anchor="middle" x="223.5" y="-120.6" font-family="DM Sans" font-size="13.00" fill="#204537">kinships</text>
+</g>
+<!-- kinships&#45;&gt;members -->
+<g id="edge12" class="edge">
+<title>kinships&#45;&gt;members</title>
+<path fill="none" stroke="#779487" d="M259.57,-124C294.77,-124 349.18,-124 387.86,-124"/>
+<polygon fill="#779487" stroke="#779487" points="387.9,-126.45 394.9,-124 387.9,-121.55 387.9,-126.45"/>
+<text text-anchor="middle" x="329.5" y="-126.8" font-family="DM Sans" font-size="9.00" fill="#38564a">source_id, target_id</text>
+</g>
+</g>
+</svg>
+</div><details id="profiles"><summary><b>profiles</b>Profil stabil, termasuk anak tanpa login</summary><p>RK-02 RK-07 RK-26</p><pre>id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+deleted_at timestamptz
+display_name text NOT NULL
+born_on date
+layout text DEFAULT &#x27;adult&#x27; NOT NULL
+zone text DEFAULT &#x27;Asia/Jakarta&#x27; NOT NULL
+status text DEFAULT &#x27;active&#x27; CHECK (status IN (&#x27;active&#x27;,&#x27;memorial&#x27;,&#x27;closed&#x27;)) NOT NULL
+
+PRIMARY KEY (id)
+</pre></details><details id="accounts"><summary><b>accounts</b>Satu akun per profil yang dapat masuk</summary><p>RK-01 RK-02</p><pre>id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+profile_id uuid NOT NULL
+managed boolean DEFAULT false NOT NULL
+disabled_at timestamptz
+
+PRIMARY KEY (id)
+FOREIGN KEY (profile_id) REFERENCES profiles (id)
+UNIQUE (profile_id)
+</pre></details><details id="identities"><summary><b>identities</b>Identitas email, sosial, atau username anak</summary><p>RK-01</p><pre>id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+account_id uuid NOT NULL
+provider text CHECK (provider IN (&#x27;email&#x27;,&#x27;google&#x27;,&#x27;apple&#x27;,&#x27;username&#x27;)) NOT NULL
+subject text NOT NULL
+secret_hash text
+verified_at timestamptz
+
+PRIMARY KEY (id)
+FOREIGN KEY (account_id) REFERENCES accounts (id)
+UNIQUE (provider,subject)
+CHECK (provider NOT IN (&#x27;email&#x27;,&#x27;username&#x27;) OR secret_hash IS NOT NULL)
+
+CREATE INDEX ix_identities_1 ON identities (account_id);</pre></details><details id="sessions"><summary><b>sessions</b>Sesi perangkat dan ruang terakhir</summary><p>RK-01 RK-04</p><pre>id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+account_id uuid NOT NULL
+token_hash text UNIQUE NOT NULL
+expires_at timestamptz NOT NULL
+revoked_at timestamptz
+last_space_id uuid
+
+PRIMARY KEY (id)
+FOREIGN KEY (account_id) REFERENCES accounts (id)
+FOREIGN KEY (last_space_id) REFERENCES spaces (id)
+
+CREATE INDEX ix_sessions_2 ON sessions (account_id);
+CREATE INDEX ix_sessions_3 ON sessions (last_space_id);</pre></details><details id="spaces"><summary><b>spaces</b>Ruang pribadi, keluarga inti atau besar</summary><p>RK-03 RK-04</p><pre>id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+personal_owner uuid
+kind text CHECK (kind IN (&#x27;personal&#x27;,&#x27;core&#x27;,&#x27;extended&#x27;)) NOT NULL
+label text NOT NULL
+zone text DEFAULT &#x27;Asia/Jakarta&#x27; NOT NULL
+archived_at timestamptz
+
+PRIMARY KEY (id)
+FOREIGN KEY (personal_owner) REFERENCES profiles (id)
+UNIQUE (id,kind)
+UNIQUE (personal_owner)
+CHECK ((kind=&#x27;personal&#x27;)=(personal_owner IS NOT NULL))
+</pre></details><details id="members"><summary><b>members</b>Satu masa keanggotaan per baris</summary><p>RK-03 RK-04 RK-06 RK-07</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+profile_id uuid NOT NULL
+role text DEFAULT &#x27;member&#x27; CHECK (role IN (&#x27;owner&#x27;,&#x27;admin&#x27;,&#x27;member&#x27;)) NOT NULL
+kin_label text
+left_at timestamptz
+child boolean DEFAULT false NOT NULL
+cashier boolean DEFAULT false NOT NULL
+cash_age smallint CHECK (cash_age BETWEEN 0 AND 120)
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (profile_id) REFERENCES profiles (id)
+UNIQUE (space_id,id,profile_id)
+CHECK (NOT child OR NOT cashier)
+
+CREATE INDEX ix_members_4 ON members (profile_id);
+CREATE UNIQUE INDEX ix_members_5 ON members (space_id,profile_id) WHERE left_at IS NULL;
+CREATE UNIQUE INDEX ix_members_6 ON members (space_id) WHERE role=&#x27;owner&#x27; AND left_at IS NULL;</pre></details><details id="guardians"><summary><b>guardians</b>Hak wali yang disahkan untuk satu anak</summary><p>RK-06 RK-17</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL CHECK (space_kind IN (&#x27;core&#x27;,&#x27;extended&#x27;))
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+guardian_id uuid NOT NULL
+child_id uuid NOT NULL
+verified_at timestamptz
+ended_at timestamptz
+sets_age boolean DEFAULT false NOT NULL
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,guardian_id) REFERENCES members (space_id,id)
+FOREIGN KEY (space_id,child_id) REFERENCES members (space_id,id)
+CHECK (guardian_id&lt;&gt;child_id)
+
+CREATE INDEX ix_guardians_7 ON guardians (space_id,guardian_id);
+CREATE INDEX ix_guardians_8 ON guardians (space_id,child_id);
+CREATE UNIQUE INDEX ix_guardians_9 ON guardians (space_id,guardian_id,child_id) WHERE ended_at IS NULL;</pre></details><details id="invites"><summary><b>invites</b>QR berisi token acak, database hanya menyimpan hash</summary><p>RK-05</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL CHECK (space_kind IN (&#x27;core&#x27;,&#x27;extended&#x27;))
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+issuer_id uuid NOT NULL
+token_hash text UNIQUE NOT NULL
+expires_at timestamptz NOT NULL
+revoked_at timestamptz
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,issuer_id) REFERENCES members (space_id,id)
+CHECK (expires_at&gt;created_at)
+
+CREATE INDEX ix_invites_10 ON invites (space_id,issuer_id);</pre></details><details id="join_requests"><summary><b>join_requests</b>Permintaan masuk dan keputusan</summary><p>RK-05</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL CHECK (space_kind IN (&#x27;core&#x27;,&#x27;extended&#x27;))
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+invite_id uuid NOT NULL
+applicant_id uuid NOT NULL
+reviewer_id uuid
+status text DEFAULT &#x27;pending&#x27; CHECK (status IN (&#x27;pending&#x27;,&#x27;approved&#x27;,&#x27;rejected&#x27;,&#x27;cancelled&#x27;)) NOT NULL
+decided_at timestamptz
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,invite_id) REFERENCES invites (space_id,id)
+FOREIGN KEY (applicant_id) REFERENCES profiles (id)
+FOREIGN KEY (space_id,reviewer_id) REFERENCES members (space_id,id)
+UNIQUE (space_id,invite_id,applicant_id)
+
+CREATE INDEX ix_join_requests_11 ON join_requests (applicant_id);
+CREATE INDEX ix_join_requests_12 ON join_requests (space_id,reviewer_id);
+CREATE UNIQUE INDEX ix_join_requests_13 ON join_requests (space_id,applicant_id) WHERE status=&#x27;pending&#x27;;</pre></details><details id="kinships"><summary><b>kinships</b>Hubungan keluarga untuk silsilah</summary><p>RK-26</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL CHECK (space_kind IN (&#x27;core&#x27;,&#x27;extended&#x27;))
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+deleted_at timestamptz
+source_id uuid NOT NULL
+target_id uuid NOT NULL
+kind text CHECK (kind IN (&#x27;parent&#x27;,&#x27;partner&#x27;)) NOT NULL
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,source_id) REFERENCES members (space_id,id)
+FOREIGN KEY (space_id,target_id) REFERENCES members (space_id,id)
+CHECK (source_id&lt;&gt;target_id)
+UNIQUE (space_id,source_id,target_id,kind)
+
+CREATE INDEX ix_kinships_14 ON kinships (space_id,target_id);</pre></details></section><section id="g2"><button onclick="zoom(this)">Perbesar</button><h2>02 · Jurnal dan asisten</h2><div class="graph"><svg width="275pt" height="330pt"
+ viewBox="0.00 0.00 275.40 330.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 323.2)">
+<title>G</title>
+<!-- journals -->
+<g id="node1" class="node">
+<title>journals</title>
+<path fill="#fae4d7" stroke="#c2d2c8" d="M249,-64C249,-64 204,-64 204,-64 198,-64 192,-58 192,-52 192,-52 192,-40 192,-40 192,-34 198,-28 204,-28 204,-28 249,-28 249,-28 255,-28 261,-34 261,-40 261,-40 261,-52 261,-52 261,-58 255,-64 249,-64"/>
+<text text-anchor="middle" x="226.5" y="-42.6" font-family="DM Sans" font-size="13.00" fill="#204537">journals</text>
+</g>
+<!-- journal_grants -->
+<g id="node2" class="node">
+<title>journal_grants</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M97,-92C97,-92 12,-92 12,-92 6,-92 0,-86 0,-80 0,-80 0,-68 0,-68 0,-62 6,-56 12,-56 12,-56 97,-56 97,-56 103,-56 109,-62 109,-68 109,-68 109,-80 109,-80 109,-86 103,-92 97,-92"/>
+<text text-anchor="middle" x="54.5" y="-70.6" font-family="DM Sans" font-size="13.00" fill="#204537">journal_grants</text>
+</g>
+<!-- journal_grants&#45;&gt;journals -->
+<g id="edge1" class="edge">
+<title>journal_grants&#45;&gt;journals</title>
+<path fill="none" stroke="#779487" d="M109.29,-65.14C133.69,-61.12 162.08,-56.45 184.69,-52.72"/>
+<polygon fill="#779487" stroke="#779487" points="185.3,-55.1 191.81,-51.55 184.51,-50.27 185.3,-55.1"/>
+<text text-anchor="middle" x="150.5" y="-63.8" font-family="DM Sans" font-size="9.00" fill="#38564a">journal_id</text>
+</g>
+<!-- consents -->
+<g id="node3" class="node">
+<title>consents</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M82,-148C82,-148 27,-148 27,-148 21,-148 15,-142 15,-136 15,-136 15,-124 15,-124 15,-118 21,-112 27,-112 27,-112 82,-112 82,-112 88,-112 94,-118 94,-124 94,-124 94,-136 94,-136 94,-142 88,-148 82,-148"/>
+<text text-anchor="middle" x="54.5" y="-126.6" font-family="DM Sans" font-size="13.00" fill="#204537">consents</text>
+</g>
+<!-- reflections -->
+<g id="node4" class="node">
+<title>reflections</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M86,-36C86,-36 23,-36 23,-36 17,-36 11,-30 11,-24 11,-24 11,-12 11,-12 11,-6 17,0 23,0 23,0 86,0 86,0 92,0 98,-6 98,-12 98,-12 98,-24 98,-24 98,-30 92,-36 86,-36"/>
+<text text-anchor="middle" x="54.5" y="-14.6" font-family="DM Sans" font-size="13.00" fill="#204537">reflections</text>
+</g>
+<!-- reflections&#45;&gt;journals -->
+<g id="edge2" class="edge">
+<title>reflections&#45;&gt;journals</title>
+<path fill="none" stroke="#779487" d="M98.4,-25.07C124.92,-29.43 158.76,-35.01 184.85,-39.31"/>
+<polygon fill="#779487" stroke="#779487" points="184.69,-41.76 192,-40.48 185.49,-36.93 184.69,-41.76"/>
+<text text-anchor="middle" x="150.5" y="-38.8" font-family="DM Sans" font-size="9.00" fill="#38564a">journal_id</text>
+</g>
+<!-- articles -->
+<g id="node5" class="node">
+<title>articles</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M76,-204C76,-204 33,-204 33,-204 27,-204 21,-198 21,-192 21,-192 21,-180 21,-180 21,-174 27,-168 33,-168 33,-168 76,-168 76,-168 82,-168 88,-174 88,-180 88,-180 88,-192 88,-192 88,-198 82,-204 76,-204"/>
+<text text-anchor="middle" x="54.5" y="-182.6" font-family="DM Sans" font-size="13.00" fill="#204537">articles</text>
+</g>
+<!-- notifications -->
+<g id="node6" class="node">
+<title>notifications</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M91.5,-260C91.5,-260 17.5,-260 17.5,-260 11.5,-260 5.5,-254 5.5,-248 5.5,-248 5.5,-236 5.5,-236 5.5,-230 11.5,-224 17.5,-224 17.5,-224 91.5,-224 91.5,-224 97.5,-224 103.5,-230 103.5,-236 103.5,-236 103.5,-248 103.5,-248 103.5,-254 97.5,-260 91.5,-260"/>
+<text text-anchor="middle" x="54.5" y="-238.6" font-family="DM Sans" font-size="13.00" fill="#204537">notifications</text>
+</g>
+<!-- preferences -->
+<g id="node7" class="node">
+<title>preferences</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M90.5,-316C90.5,-316 18.5,-316 18.5,-316 12.5,-316 6.5,-310 6.5,-304 6.5,-304 6.5,-292 6.5,-292 6.5,-286 12.5,-280 18.5,-280 18.5,-280 90.5,-280 90.5,-280 96.5,-280 102.5,-286 102.5,-292 102.5,-292 102.5,-304 102.5,-304 102.5,-310 96.5,-316 90.5,-316"/>
+<text text-anchor="middle" x="54.5" y="-294.6" font-family="DM Sans" font-size="13.00" fill="#204537">preferences</text>
+</g>
+</g>
+</svg>
+</div><details id="journals"><summary><b>journals</b>Diary dan mood melekat ke profil penulis</summary><p>RK-08 RK-09 RK-14</p><pre>id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+deleted_at timestamptz
+author_id uuid NOT NULL
+kind text CHECK (kind IN (&#x27;diary&#x27;,&#x27;mood&#x27;)) NOT NULL
+local_day date NOT NULL
+body_cipher bytea
+mood smallint CHECK (mood BETWEEN 1 AND 5)
+revision integer DEFAULT 1 CHECK (revision&gt;0) NOT NULL
+updated_at timestamptz DEFAULT now() NOT NULL
+
+PRIMARY KEY (id)
+FOREIGN KEY (author_id) REFERENCES profiles (id)
+CHECK ((kind=&#x27;mood&#x27; AND mood IS NOT NULL) OR (kind=&#x27;diary&#x27; AND body_cipher IS NOT NULL))
+UNIQUE (id,author_id)
+
+CREATE INDEX ix_journals_15 ON journals (author_id);
+CREATE UNIQUE INDEX ix_journals_16 ON journals (author_id,local_day) WHERE kind=&#x27;mood&#x27; AND deleted_at IS NULL;
+CREATE INDEX ix_journals_17 ON journals (author_id,local_day DESC) WHERE deleted_at IS NULL;</pre></details><details id="journal_grants"><summary><b>journal_grants</b>Satu penerima per entri, termasuk snapshot seluruh keluarga</summary><p>RK-08 RK-09</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL CHECK (space_kind IN (&#x27;core&#x27;,&#x27;extended&#x27;))
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+journal_id uuid NOT NULL
+sender_id uuid NOT NULL
+reader_id uuid NOT NULL
+audience text CHECK (audience IN (&#x27;selected&#x27;,&#x27;family&#x27;)) NOT NULL
+revoked_at timestamptz
+author_profile uuid NOT NULL
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (journal_id) REFERENCES journals (id)
+FOREIGN KEY (space_id,sender_id) REFERENCES members (space_id,id)
+FOREIGN KEY (space_id,reader_id) REFERENCES members (space_id,id)
+FOREIGN KEY (journal_id,author_profile) REFERENCES journals (id,author_id)
+FOREIGN KEY (space_id,sender_id,author_profile) REFERENCES members (space_id,id,profile_id)
+CHECK (sender_id&lt;&gt;reader_id)
+
+CREATE INDEX ix_journal_grants_18 ON journal_grants (journal_id);
+CREATE INDEX ix_journal_grants_19 ON journal_grants (space_id,sender_id);
+CREATE INDEX ix_journal_grants_20 ON journal_grants (space_id,reader_id);
+CREATE UNIQUE INDEX ix_journal_grants_21 ON journal_grants (space_id,journal_id,reader_id) WHERE revoked_at IS NULL;</pre></details><details id="consents"><summary><b>consents</b>Riwayat persetujuan pemrosesan pribadi</summary><p>RK-14</p><pre>id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+subject_id uuid NOT NULL
+approver_id uuid NOT NULL
+purpose text NOT NULL
+policy_version text NOT NULL
+revoked_at timestamptz
+
+PRIMARY KEY (id)
+FOREIGN KEY (subject_id) REFERENCES profiles (id)
+FOREIGN KEY (approver_id) REFERENCES profiles (id)
+
+CREATE INDEX ix_consents_22 ON consents (subject_id);
+CREATE INDEX ix_consents_23 ON consents (approver_id);</pre></details><details id="reflections"><summary><b>reflections</b>Hasil AI per versi jurnal, pemilik diturunkan dari entri</summary><p>RK-14</p><pre>id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+journal_id uuid NOT NULL
+revision integer NOT NULL
+result_cipher bytea
+status text DEFAULT &#x27;pending&#x27; CHECK (status IN (&#x27;pending&#x27;,&#x27;ready&#x27;,&#x27;failed&#x27;,&#x27;discarded&#x27;)) NOT NULL
+
+PRIMARY KEY (id)
+FOREIGN KEY (journal_id) REFERENCES journals (id)
+UNIQUE (journal_id,revision)
+</pre></details><details id="articles"><summary><b>articles</b>Panduan umum terbitan editor</summary><p>RK-13</p><pre>id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+deleted_at timestamptz
+topic text NOT NULL
+title text NOT NULL
+body text NOT NULL
+published_at timestamptz
+
+PRIMARY KEY (id)
+</pre></details><details id="notifications"><summary><b>notifications</b>Kotak masuk per anggota, muat ulang izin sumber</summary><p>RK-12</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+deleted_at timestamptz
+recipient_id uuid NOT NULL
+kind text NOT NULL
+source_id uuid
+due_at timestamptz NOT NULL
+read_at timestamptz
+dedup_key text NOT NULL
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,recipient_id) REFERENCES members (space_id,id)
+UNIQUE (space_id,recipient_id,dedup_key)
+
+CREATE INDEX ix_notifications_24 ON notifications (space_id,recipient_id,due_at) WHERE read_at IS NULL AND deleted_at IS NULL;</pre></details><details id="preferences"><summary><b>preferences</b>Pengaturan notifikasi per pengguna</summary><p>RK-12</p><pre>id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+profile_id uuid NOT NULL
+category text NOT NULL
+enabled boolean DEFAULT true NOT NULL
+
+PRIMARY KEY (id)
+FOREIGN KEY (profile_id) REFERENCES profiles (id)
+UNIQUE (profile_id,category)
+</pre></details></section><section id="g3"><button onclick="zoom(this)">Perbesar</button><h2>03 · Agenda dan kegiatan</h2><div class="graph"><svg width="409pt" height="276pt"
+ viewBox="0.00 0.00 409.40 276.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 269.2)">
+<title>G</title>
+<!-- events -->
+<g id="node1" class="node">
+<title>events</title>
+<path fill="#fae4d7" stroke="#c2d2c8" d="M383,-64C383,-64 344,-64 344,-64 338,-64 332,-58 332,-52 332,-52 332,-40 332,-40 332,-34 338,-28 344,-28 344,-28 383,-28 383,-28 389,-28 395,-34 395,-40 395,-40 395,-52 395,-52 395,-58 389,-64 383,-64"/>
+<text text-anchor="middle" x="363.5" y="-42.6" font-family="DM Sans" font-size="13.00" fill="#204537">events</text>
+</g>
+<!-- attendees -->
+<g id="node2" class="node">
+<title>attendees</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M241,-92C241,-92 180,-92 180,-92 174,-92 168,-86 168,-80 168,-80 168,-68 168,-68 168,-62 174,-56 180,-56 180,-56 241,-56 241,-56 247,-56 253,-62 253,-68 253,-68 253,-80 253,-80 253,-86 247,-92 241,-92"/>
+<text text-anchor="middle" x="210.5" y="-70.6" font-family="DM Sans" font-size="13.00" fill="#204537">attendees</text>
+</g>
+<!-- attendees&#45;&gt;events -->
+<g id="edge1" class="edge">
+<title>attendees&#45;&gt;events</title>
+<path fill="none" stroke="#779487" d="M253.16,-66.27C275.59,-62.12 303.05,-57.02 324.83,-52.98"/>
+<polygon fill="#779487" stroke="#779487" points="325.55,-55.34 331.99,-51.66 324.66,-50.52 325.55,-55.34"/>
+<text text-anchor="middle" x="292.5" y="-65.8" font-family="DM Sans" font-size="9.00" fill="#38564a">event_id</text>
+</g>
+<!-- trips -->
+<g id="node3" class="node">
+<title>trips</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M225.5,-36C225.5,-36 195.5,-36 195.5,-36 189.5,-36 183.5,-30 183.5,-24 183.5,-24 183.5,-12 183.5,-12 183.5,-6 189.5,0 195.5,0 195.5,0 225.5,0 225.5,0 231.5,0 237.5,-6 237.5,-12 237.5,-12 237.5,-24 237.5,-24 237.5,-30 231.5,-36 225.5,-36"/>
+<text text-anchor="middle" x="210.5" y="-14.6" font-family="DM Sans" font-size="13.00" fill="#204537">trips</text>
+</g>
+<!-- trips&#45;&gt;events -->
+<g id="edge2" class="edge">
+<title>trips&#45;&gt;events</title>
+<path fill="none" stroke="#779487" d="M237.8,-22.88C261.85,-27.34 297.69,-33.98 324.78,-39.01"/>
+<polygon fill="#779487" stroke="#779487" points="324.49,-41.44 331.82,-40.31 325.38,-36.63 324.49,-41.44"/>
+<text text-anchor="middle" x="292.5" y="-39.8" font-family="DM Sans" font-size="9.00" fill="#38564a">event_id</text>
+</g>
+<!-- trip_items -->
+<g id="node4" class="node">
+<title>trip_items</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M74,-36C74,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 74,0 74,0 80,0 86,-6 86,-12 86,-12 86,-24 86,-24 86,-30 80,-36 74,-36"/>
+<text text-anchor="middle" x="43" y="-14.6" font-family="DM Sans" font-size="13.00" fill="#204537">trip_items</text>
+</g>
+<!-- trip_items&#45;&gt;trips -->
+<g id="edge3" class="edge">
+<title>trip_items&#45;&gt;trips</title>
+<path fill="none" stroke="#779487" d="M86.19,-18C114.2,-18 150.45,-18 176.39,-18"/>
+<polygon fill="#779487" stroke="#779487" points="176.41,-20.45 183.41,-18 176.41,-15.55 176.41,-20.45"/>
+<text text-anchor="middle" x="127" y="-20.8" font-family="DM Sans" font-size="9.00" fill="#38564a">trip_id</text>
+</g>
+<!-- tasks -->
+<g id="node5" class="node">
+<title>tasks</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M225.5,-148C225.5,-148 195.5,-148 195.5,-148 189.5,-148 183.5,-142 183.5,-136 183.5,-136 183.5,-124 183.5,-124 183.5,-118 189.5,-112 195.5,-112 195.5,-112 225.5,-112 225.5,-112 231.5,-112 237.5,-118 237.5,-124 237.5,-124 237.5,-136 237.5,-136 237.5,-142 231.5,-148 225.5,-148"/>
+<text text-anchor="middle" x="210.5" y="-126.6" font-family="DM Sans" font-size="13.00" fill="#204537">tasks</text>
+</g>
+<!-- task_runs -->
+<g id="node6" class="node">
+<title>task_runs</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M72.5,-148C72.5,-148 13.5,-148 13.5,-148 7.5,-148 1.5,-142 1.5,-136 1.5,-136 1.5,-124 1.5,-124 1.5,-118 7.5,-112 13.5,-112 13.5,-112 72.5,-112 72.5,-112 78.5,-112 84.5,-118 84.5,-124 84.5,-124 84.5,-136 84.5,-136 84.5,-142 78.5,-148 72.5,-148"/>
+<text text-anchor="middle" x="43" y="-126.6" font-family="DM Sans" font-size="13.00" fill="#204537">task_runs</text>
+</g>
+<!-- task_runs&#45;&gt;tasks -->
+<g id="edge4" class="edge">
+<title>task_runs&#45;&gt;tasks</title>
+<path fill="none" stroke="#779487" d="M84.91,-130C113.08,-130 150.04,-130 176.37,-130"/>
+<polygon fill="#779487" stroke="#779487" points="176.5,-132.45 183.5,-130 176.5,-127.55 176.5,-132.45"/>
+<text text-anchor="middle" x="127" y="-132.8" font-family="DM Sans" font-size="9.00" fill="#38564a">task_id</text>
+</g>
+<!-- shopping -->
+<g id="node7" class="node">
+<title>shopping</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M70.5,-205C70.5,-205 15.5,-205 15.5,-205 9.5,-205 3.5,-199 3.5,-193 3.5,-193 3.5,-181 3.5,-181 3.5,-175 9.5,-169 15.5,-169 15.5,-169 70.5,-169 70.5,-169 76.5,-169 82.5,-175 82.5,-181 82.5,-181 82.5,-193 82.5,-193 82.5,-199 76.5,-205 70.5,-205"/>
+<text text-anchor="middle" x="43" y="-183.6" font-family="DM Sans" font-size="13.00" fill="#204537">shopping</text>
+</g>
+<!-- polls -->
+<g id="node8" class="node">
+<title>polls</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M378.5,-241C378.5,-241 348.5,-241 348.5,-241 342.5,-241 336.5,-235 336.5,-229 336.5,-229 336.5,-217 336.5,-217 336.5,-211 342.5,-205 348.5,-205 348.5,-205 378.5,-205 378.5,-205 384.5,-205 390.5,-211 390.5,-217 390.5,-217 390.5,-229 390.5,-229 390.5,-235 384.5,-241 378.5,-241"/>
+<text text-anchor="middle" x="363.5" y="-219.6" font-family="DM Sans" font-size="13.00" fill="#204537">polls</text>
+</g>
+<!-- options -->
+<g id="node9" class="node">
+<title>options</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M232.5,-204C232.5,-204 188.5,-204 188.5,-204 182.5,-204 176.5,-198 176.5,-192 176.5,-192 176.5,-180 176.5,-180 176.5,-174 182.5,-168 188.5,-168 188.5,-168 232.5,-168 232.5,-168 238.5,-168 244.5,-174 244.5,-180 244.5,-180 244.5,-192 244.5,-192 244.5,-198 238.5,-204 232.5,-204"/>
+<text text-anchor="middle" x="210.5" y="-182.6" font-family="DM Sans" font-size="13.00" fill="#204537">options</text>
+</g>
+<!-- options&#45;&gt;polls -->
+<g id="edge5" class="edge">
+<title>options&#45;&gt;polls</title>
+<path fill="none" stroke="#779487" d="M244.64,-194.12C269.87,-200.3 304.44,-208.77 329.61,-214.94"/>
+<polygon fill="#779487" stroke="#779487" points="329.07,-217.33 336.45,-216.62 330.23,-212.57 329.07,-217.33"/>
+<text text-anchor="middle" x="292.5" y="-211.8" font-family="DM Sans" font-size="9.00" fill="#38564a">poll_id</text>
+</g>
+<!-- ballots -->
+<g id="node10" class="node">
+<title>ballots</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M62.5,-262C62.5,-262 23.5,-262 23.5,-262 17.5,-262 11.5,-256 11.5,-250 11.5,-250 11.5,-238 11.5,-238 11.5,-232 17.5,-226 23.5,-226 23.5,-226 62.5,-226 62.5,-226 68.5,-226 74.5,-232 74.5,-238 74.5,-238 74.5,-250 74.5,-250 74.5,-256 68.5,-262 62.5,-262"/>
+<text text-anchor="middle" x="43" y="-240.6" font-family="DM Sans" font-size="13.00" fill="#204537">ballots</text>
+</g>
+<!-- ballots&#45;&gt;polls -->
+<g id="edge6" class="edge">
+<title>ballots&#45;&gt;polls</title>
+<path fill="none" stroke="#779487" d="M74.54,-241.99C134.39,-238.04 266.67,-229.32 328.9,-225.22"/>
+<polygon fill="#779487" stroke="#779487" points="329.31,-227.64 336.13,-224.74 328.98,-222.75 329.31,-227.64"/>
+<text text-anchor="middle" x="210.5" y="-237.8" font-family="DM Sans" font-size="9.00" fill="#38564a">poll_id</text>
+</g>
+<!-- ballots&#45;&gt;options -->
+<g id="edge7" class="edge">
+<title>ballots&#45;&gt;options</title>
+<path fill="none" stroke="#779487" d="M74.67,-230.44C84.59,-226.25 95.69,-221.75 106,-218 126.62,-210.51 149.95,-203.2 169.23,-197.46"/>
+<polygon fill="#779487" stroke="#779487" points="170.11,-199.75 176.13,-195.42 168.73,-195.05 170.11,-199.75"/>
+<text text-anchor="middle" x="127" y="-220.8" font-family="DM Sans" font-size="9.00" fill="#38564a">option_id</text>
+</g>
+</g>
+</svg>
+</div><details id="events"><summary><b>events</b>Agenda, tanggal spesial dan acara perjalanan</summary><p>RK-07 RK-10 RK-11 RK-21 RK-32 RK-33</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+deleted_at timestamptz
+creator_id uuid NOT NULL
+kind text CHECK (kind IN (&#x27;event&#x27;,&#x27;special&#x27;,&#x27;trip&#x27;)) NOT NULL
+title text NOT NULL
+starts_at timestamptz NOT NULL
+ends_at timestamptz
+zone text NOT NULL
+rrule text
+remind_minutes integer CHECK (remind_minutes&gt;=0)
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,creator_id) REFERENCES members (space_id,id)
+CHECK (ends_at IS NULL OR ends_at&gt;=starts_at)
+
+CREATE INDEX ix_events_25 ON events (space_id,creator_id);
+CREATE INDEX ix_events_26 ON events (space_id,starts_at) WHERE deleted_at IS NULL;</pre></details><details id="attendees"><summary><b>attendees</b>Peserta dan konfirmasi kehadiran</summary><p>RK-10 RK-21 RK-33</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+event_id uuid NOT NULL
+member_id uuid NOT NULL
+status text DEFAULT &#x27;invited&#x27; CHECK (status IN (&#x27;invited&#x27;,&#x27;yes&#x27;,&#x27;no&#x27;,&#x27;maybe&#x27;)) NOT NULL
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,event_id) REFERENCES events (space_id,id)
+FOREIGN KEY (space_id,member_id) REFERENCES members (space_id,id)
+UNIQUE (space_id,event_id,member_id)
+
+CREATE INDEX ix_attendees_27 ON attendees (space_id,member_id);</pre></details><details id="trips"><summary><b>trips</b>Satu liburan per agenda, tanpa tautan saldo kas</summary><p>RK-21</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL CHECK (space_kind IN (&#x27;core&#x27;,&#x27;extended&#x27;))
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+event_id uuid NOT NULL
+destination text NOT NULL
+estimate_idr bigint DEFAULT 0 CHECK (estimate_idr&gt;=0) NOT NULL
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,event_id) REFERENCES events (space_id,id)
+UNIQUE (space_id,event_id)
+</pre></details><details id="trip_items"><summary><b>trip_items</b>Rencana harian, biaya dan checklist</summary><p>RK-21</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL CHECK (space_kind IN (&#x27;core&#x27;,&#x27;extended&#x27;))
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+deleted_at timestamptz
+trip_id uuid NOT NULL
+label text NOT NULL
+planned_at timestamptz
+done boolean DEFAULT false NOT NULL
+cost_idr bigint CHECK (cost_idr&gt;=0)
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,trip_id) REFERENCES trips (space_id,id)
+
+CREATE INDEX ix_trip_items_28 ON trip_items (space_id,trip_id);</pre></details><details id="tasks"><summary><b>tasks</b>Definisi tugas berulang</summary><p>RK-23</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL CHECK (space_kind IN (&#x27;core&#x27;,&#x27;extended&#x27;))
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+deleted_at timestamptz
+creator_id uuid NOT NULL
+assignee_id uuid NOT NULL
+title text NOT NULL
+rrule text
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,creator_id) REFERENCES members (space_id,id)
+FOREIGN KEY (space_id,assignee_id) REFERENCES members (space_id,id)
+
+CREATE INDEX ix_tasks_29 ON tasks (space_id,creator_id);
+CREATE INDEX ix_tasks_30 ON tasks (space_id,assignee_id);</pre></details><details id="task_runs"><summary><b>task_runs</b>Status terpisah untuk tiap jatuh tempo</summary><p>RK-23</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL CHECK (space_kind IN (&#x27;core&#x27;,&#x27;extended&#x27;))
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+task_id uuid NOT NULL
+due_at timestamptz NOT NULL
+completed_at timestamptz
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,task_id) REFERENCES tasks (space_id,id)
+UNIQUE (space_id,task_id,due_at)
+</pre></details><details id="shopping"><summary><b>shopping</b>Barang dan penanda pembelian</summary><p>RK-24 RK-29</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL CHECK (space_kind IN (&#x27;core&#x27;,&#x27;extended&#x27;))
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+deleted_at timestamptz
+creator_id uuid NOT NULL
+buyer_id uuid
+label text NOT NULL
+quantity text NOT NULL
+bought_at timestamptz
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,creator_id) REFERENCES members (space_id,id)
+FOREIGN KEY (space_id,buyer_id) REFERENCES members (space_id,id)
+
+CREATE INDEX ix_shopping_31 ON shopping (space_id,creator_id);
+CREATE INDEX ix_shopping_32 ON shopping (space_id,buyer_id);</pre></details><details id="polls"><summary><b>polls</b>Pemungutan suara dan waktu tutup</summary><p>RK-25</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL CHECK (space_kind IN (&#x27;core&#x27;,&#x27;extended&#x27;))
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+creator_id uuid NOT NULL
+question text NOT NULL
+closes_at timestamptz NOT NULL
+cancelled_at timestamptz
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,creator_id) REFERENCES members (space_id,id)
+CHECK (closes_at&gt;created_at)
+
+CREATE INDEX ix_polls_33 ON polls (space_id,creator_id);</pre></details><details id="options"><summary><b>options</b>Opsi per pertanyaan</summary><p>RK-25</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL CHECK (space_kind IN (&#x27;core&#x27;,&#x27;extended&#x27;))
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+poll_id uuid NOT NULL
+label text NOT NULL
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,poll_id) REFERENCES polls (space_id,id)
+UNIQUE (space_id,poll_id,id)
+UNIQUE (space_id,poll_id,label)
+</pre></details><details id="ballots"><summary><b>ballots</b>Baris undangan pemilih, pilihan kosong sebelum memilih</summary><p>RK-25</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL CHECK (space_kind IN (&#x27;core&#x27;,&#x27;extended&#x27;))
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+poll_id uuid NOT NULL
+voter_id uuid NOT NULL
+option_id uuid
+voted_at timestamptz
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,poll_id) REFERENCES polls (space_id,id)
+FOREIGN KEY (space_id,voter_id) REFERENCES members (space_id,id)
+UNIQUE (space_id,poll_id,voter_id)
+FOREIGN KEY (space_id,poll_id,option_id) REFERENCES options (space_id,poll_id,id)
+
+CREATE INDEX ix_ballots_34 ON ballots (space_id,voter_id);
+CREATE INDEX ix_ballots_35 ON ballots (space_id,poll_id,option_id);</pre></details></section><section id="g4"><button onclick="zoom(this)">Perbesar</button><h2>04 · Media dan akses</h2><div class="graph"><svg width="663pt" height="498pt"
+ viewBox="0.00 0.00 663.40 498.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 491.2)">
+<title>G</title>
+<!-- drive_links -->
+<g id="node1" class="node">
+<title>drive_links</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M637,-352C637,-352 574,-352 574,-352 568,-352 562,-346 562,-340 562,-340 562,-328 562,-328 562,-322 568,-316 574,-316 574,-316 637,-316 637,-316 643,-316 649,-322 649,-328 649,-328 649,-340 649,-340 649,-346 643,-352 637,-352"/>
+<text text-anchor="middle" x="605.5" y="-330.6" font-family="DM Sans" font-size="13.00" fill="#204537">drive_links</text>
+</g>
+<!-- storage -->
+<g id="node2" class="node">
+<title>storage</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M447,-352C447,-352 404,-352 404,-352 398,-352 392,-346 392,-340 392,-340 392,-328 392,-328 392,-322 398,-316 404,-316 404,-316 447,-316 447,-316 453,-316 459,-322 459,-328 459,-328 459,-340 459,-340 459,-346 453,-352 447,-352"/>
+<text text-anchor="middle" x="425.5" y="-330.6" font-family="DM Sans" font-size="13.00" fill="#204537">storage</text>
+</g>
+<!-- storage&#45;&gt;drive_links -->
+<g id="edge1" class="edge">
+<title>storage&#45;&gt;drive_links</title>
+<path fill="none" stroke="#779487" d="M459.15,-334C485.91,-334 524.21,-334 554.78,-334"/>
+<polygon fill="#779487" stroke="#779487" points="554.98,-336.45 561.98,-334 554.98,-331.55 554.98,-336.45"/>
+<text text-anchor="middle" x="510.5" y="-336.8" font-family="DM Sans" font-size="9.00" fill="#38564a">connection_id</text>
+</g>
+<!-- assets -->
+<g id="node3" class="node">
+<title>assets</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M283.5,-352C283.5,-352 245.5,-352 245.5,-352 239.5,-352 233.5,-346 233.5,-340 233.5,-340 233.5,-328 233.5,-328 233.5,-322 239.5,-316 245.5,-316 245.5,-316 283.5,-316 283.5,-316 289.5,-316 295.5,-322 295.5,-328 295.5,-328 295.5,-340 295.5,-340 295.5,-346 289.5,-352 283.5,-352"/>
+<text text-anchor="middle" x="264.5" y="-330.6" font-family="DM Sans" font-size="13.00" fill="#204537">assets</text>
+</g>
+<!-- assets&#45;&gt;storage -->
+<g id="edge2" class="edge">
+<title>assets&#45;&gt;storage</title>
+<path fill="none" stroke="#779487" d="M295.78,-334C321.01,-334 357.14,-334 384.7,-334"/>
+<polygon fill="#779487" stroke="#779487" points="384.87,-336.45 391.87,-334 384.87,-331.55 384.87,-336.45"/>
+<text text-anchor="middle" x="349" y="-336.8" font-family="DM Sans" font-size="9.00" fill="#38564a">storage_id</text>
+</g>
+<!-- journal_media -->
+<g id="node4" class="node">
+<title>journal_media</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M107,-372C107,-372 24,-372 24,-372 18,-372 12,-366 12,-360 12,-360 12,-348 12,-348 12,-342 18,-336 24,-336 24,-336 107,-336 107,-336 113,-336 119,-342 119,-348 119,-348 119,-360 119,-360 119,-366 113,-372 107,-372"/>
+<text text-anchor="middle" x="65.5" y="-350.6" font-family="DM Sans" font-size="13.00" fill="#204537">journal_media</text>
+</g>
+<!-- journal_media&#45;&gt;assets -->
+<g id="edge3" class="edge">
+<title>journal_media&#45;&gt;assets</title>
+<path fill="none" stroke="#779487" d="M119.03,-348.67C152.91,-345.23 196.13,-340.84 226.43,-337.76"/>
+<polygon fill="#779487" stroke="#779487" points="226.74,-340.19 233.46,-337.05 226.25,-335.32 226.74,-340.19"/>
+<text text-anchor="middle" x="177" y="-347.8" font-family="DM Sans" font-size="9.00" fill="#38564a">asset_id</text>
+</g>
+<!-- resources -->
+<g id="node5" class="node">
+<title>resources</title>
+<path fill="#fae4d7" stroke="#c2d2c8" d="M294,-176C294,-176 235,-176 235,-176 229,-176 223,-170 223,-164 223,-164 223,-152 223,-152 223,-146 229,-140 235,-140 235,-140 294,-140 294,-140 300,-140 306,-146 306,-152 306,-152 306,-164 306,-164 306,-170 300,-176 294,-176"/>
+<text text-anchor="middle" x="264.5" y="-154.6" font-family="DM Sans" font-size="13.00" fill="#204537">resources</text>
+</g>
+<!-- recipients -->
+<g id="node6" class="node">
+<title>recipients</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M95,-260C95,-260 36,-260 36,-260 30,-260 24,-254 24,-248 24,-248 24,-236 24,-236 24,-230 30,-224 36,-224 36,-224 95,-224 95,-224 101,-224 107,-230 107,-236 107,-236 107,-248 107,-248 107,-254 101,-260 95,-260"/>
+<text text-anchor="middle" x="65.5" y="-238.6" font-family="DM Sans" font-size="13.00" fill="#204537">recipients</text>
+</g>
+<!-- recipients&#45;&gt;resources -->
+<g id="edge4" class="edge">
+<title>recipients&#45;&gt;resources</title>
+<path fill="none" stroke="#779487" d="M107.18,-226.93C134.52,-216.55 171.22,-202.14 203,-188 209.06,-185.31 215.39,-182.34 221.58,-179.35"/>
+<polygon fill="#779487" stroke="#779487" points="223.01,-181.38 228.23,-176.11 220.86,-176.98 223.01,-181.38"/>
+<text text-anchor="middle" x="177" y="-210.8" font-family="DM Sans" font-size="9.00" fill="#38564a">resource_id</text>
+</g>
+<!-- resource_files -->
+<g id="node7" class="node">
+<title>resource_files</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M108,-316C108,-316 23,-316 23,-316 17,-316 11,-310 11,-304 11,-304 11,-292 11,-292 11,-286 17,-280 23,-280 23,-280 108,-280 108,-280 114,-280 120,-286 120,-292 120,-292 120,-304 120,-304 120,-310 114,-316 108,-316"/>
+<text text-anchor="middle" x="65.5" y="-294.6" font-family="DM Sans" font-size="13.00" fill="#204537">resource_files</text>
+</g>
+<!-- resource_files&#45;&gt;assets -->
+<g id="edge6" class="edge">
+<title>resource_files&#45;&gt;assets</title>
+<path fill="none" stroke="#779487" d="M120.07,-307.79C153.82,-313.96 196.54,-321.76 226.54,-327.25"/>
+<polygon fill="#779487" stroke="#779487" points="226.17,-329.67 233.5,-328.52 227.05,-324.85 226.17,-329.67"/>
+<text text-anchor="middle" x="177" y="-324.8" font-family="DM Sans" font-size="9.00" fill="#38564a">asset_id</text>
+</g>
+<!-- resource_files&#45;&gt;resources -->
+<g id="edge5" class="edge">
+<title>resource_files&#45;&gt;resources</title>
+<path fill="none" stroke="#779487" d="M110.69,-280C117.58,-276.86 124.55,-273.47 131,-270 164.65,-251.88 173.77,-247.61 203,-223 217.86,-210.49 232.75,-194.55 244.04,-181.58"/>
+<polygon fill="#779487" stroke="#779487" points="245.94,-183.13 248.64,-176.23 242.22,-179.94 245.94,-183.13"/>
+<text text-anchor="middle" x="177" y="-260.8" font-family="DM Sans" font-size="9.00" fill="#38564a">resource_id</text>
+</g>
+<!-- albums -->
+<g id="node8" class="node">
+<title>albums</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M86.5,-204C86.5,-204 44.5,-204 44.5,-204 38.5,-204 32.5,-198 32.5,-192 32.5,-192 32.5,-180 32.5,-180 32.5,-174 38.5,-168 44.5,-168 44.5,-168 86.5,-168 86.5,-168 92.5,-168 98.5,-174 98.5,-180 98.5,-180 98.5,-192 98.5,-192 98.5,-198 92.5,-204 86.5,-204"/>
+<text text-anchor="middle" x="65.5" y="-182.6" font-family="DM Sans" font-size="13.00" fill="#204537">albums</text>
+</g>
+<!-- albums&#45;&gt;resources -->
+<g id="edge7" class="edge">
+<title>albums&#45;&gt;resources</title>
+<path fill="none" stroke="#779487" d="M98.59,-181.44C130.38,-176.92 179.44,-169.95 215.79,-164.78"/>
+<polygon fill="#779487" stroke="#779487" points="216.3,-167.18 222.89,-163.77 215.61,-162.33 216.3,-167.18"/>
+<text text-anchor="middle" x="177" y="-175.8" font-family="DM Sans" font-size="9.00" fill="#38564a">resource_id</text>
+</g>
+<!-- capsules -->
+<g id="node9" class="node">
+<title>capsules</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M92,-148C92,-148 39,-148 39,-148 33,-148 27,-142 27,-136 27,-136 27,-124 27,-124 27,-118 33,-112 39,-112 39,-112 92,-112 92,-112 98,-112 104,-118 104,-124 104,-124 104,-136 104,-136 104,-142 98,-148 92,-148"/>
+<text text-anchor="middle" x="65.5" y="-126.6" font-family="DM Sans" font-size="13.00" fill="#204537">capsules</text>
+</g>
+<!-- capsules&#45;&gt;resources -->
+<g id="edge8" class="edge">
+<title>capsules&#45;&gt;resources</title>
+<path fill="none" stroke="#779487" d="M104.02,-135.33C135.7,-139.84 181.26,-146.31 215.58,-151.19"/>
+<polygon fill="#779487" stroke="#779487" points="215.45,-153.65 222.73,-152.2 216.14,-148.79 215.45,-153.65"/>
+<text text-anchor="middle" x="177" y="-150.8" font-family="DM Sans" font-size="9.00" fill="#38564a">resource_id</text>
+</g>
+<!-- recipes -->
+<g id="node10" class="node">
+<title>recipes</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M87.5,-92C87.5,-92 43.5,-92 43.5,-92 37.5,-92 31.5,-86 31.5,-80 31.5,-80 31.5,-68 31.5,-68 31.5,-62 37.5,-56 43.5,-56 43.5,-56 87.5,-56 87.5,-56 93.5,-56 99.5,-62 99.5,-68 99.5,-68 99.5,-80 99.5,-80 99.5,-86 93.5,-92 87.5,-92"/>
+<text text-anchor="middle" x="65.5" y="-70.6" font-family="DM Sans" font-size="13.00" fill="#204537">recipes</text>
+</g>
+<!-- recipes&#45;&gt;resources -->
+<g id="edge9" class="edge">
+<title>recipes&#45;&gt;resources</title>
+<path fill="none" stroke="#779487" d="M99.71,-85.8C127.6,-95.98 168.33,-111.44 203,-127 209.62,-129.97 216.55,-133.31 223.26,-136.66"/>
+<polygon fill="#779487" stroke="#779487" points="222.53,-139.03 229.88,-140 224.74,-134.65 222.53,-139.03"/>
+<text text-anchor="middle" x="177" y="-129.8" font-family="DM Sans" font-size="9.00" fill="#38564a">resource_id</text>
+</g>
+<!-- sensitive_records -->
+<g id="node11" class="node">
+<title>sensitive_records</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M119,-36C119,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 119,0 119,0 125,0 131,-6 131,-12 131,-12 131,-24 131,-24 131,-30 125,-36 119,-36"/>
+<text text-anchor="middle" x="65.5" y="-14.6" font-family="DM Sans" font-size="13.00" fill="#204537">sensitive_records</text>
+</g>
+<!-- sensitive_records&#45;&gt;resources -->
+<g id="edge10" class="edge">
+<title>sensitive_records&#45;&gt;resources</title>
+<path fill="none" stroke="#779487" d="M110.26,-36.01C117.27,-39.18 124.39,-42.57 131,-46 164.28,-63.29 174.22,-65.95 203,-90 218.7,-103.12 234,-120.37 245.28,-134.21"/>
+<polygon fill="#779487" stroke="#779487" points="243.57,-135.99 249.86,-139.91 247.39,-132.92 243.57,-135.99"/>
+<text text-anchor="middle" x="177" y="-92.8" font-family="DM Sans" font-size="9.00" fill="#38564a">resource_id</text>
+</g>
+<!-- recaps -->
+<g id="node12" class="node">
+<title>recaps</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M85.5,-428C85.5,-428 45.5,-428 45.5,-428 39.5,-428 33.5,-422 33.5,-416 33.5,-416 33.5,-404 33.5,-404 33.5,-398 39.5,-392 45.5,-392 45.5,-392 85.5,-392 85.5,-392 91.5,-392 97.5,-398 97.5,-404 97.5,-404 97.5,-416 97.5,-416 97.5,-422 91.5,-428 85.5,-428"/>
+<text text-anchor="middle" x="65.5" y="-406.6" font-family="DM Sans" font-size="13.00" fill="#204537">recaps</text>
+</g>
+<!-- suggestions -->
+<g id="node13" class="node">
+<title>suggestions</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M101,-484C101,-484 30,-484 30,-484 24,-484 18,-478 18,-472 18,-472 18,-460 18,-460 18,-454 24,-448 30,-448 30,-448 101,-448 101,-448 107,-448 113,-454 113,-460 113,-460 113,-472 113,-472 113,-478 107,-484 101,-484"/>
+<text text-anchor="middle" x="65.5" y="-462.6" font-family="DM Sans" font-size="13.00" fill="#204537">suggestions</text>
+</g>
+</g>
+</svg>
+</div><details id="drive_links"><summary><b>drive_links</b>Referensi kredensial di penyimpan rahasia</summary><p>RK-15</p><pre>id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+owner_id uuid NOT NULL
+vault_ref text NOT NULL
+revoked_at timestamptz
+
+PRIMARY KEY (id)
+FOREIGN KEY (owner_id) REFERENCES profiles (id)
+
+CREATE INDEX ix_drive_links_36 ON drive_links (owner_id);</pre></details><details id="storage"><summary><b>storage</b>Folder Drive yang disetujui pemilik</summary><p>RK-15</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+connection_id uuid NOT NULL
+manager_id uuid NOT NULL
+folder_ref text NOT NULL
+disconnected_at timestamptz
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (connection_id) REFERENCES drive_links (id)
+FOREIGN KEY (space_id,manager_id) REFERENCES members (space_id,id)
+
+CREATE INDEX ix_storage_37 ON storage (connection_id);
+CREATE INDEX ix_storage_38 ON storage (space_id,manager_id);</pre></details><details id="assets"><summary><b>assets</b>Metadata berkas, tanpa tautan publik</summary><p>RK-15 RK-19 RK-28 RK-31</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+deleted_at timestamptz
+storage_id uuid NOT NULL
+uploader_id uuid NOT NULL
+provider_key text NOT NULL
+mime_type text NOT NULL
+bytes bigint CHECK (bytes&gt;=0) NOT NULL
+status text DEFAULT &#x27;pending&#x27; CHECK (status IN (&#x27;pending&#x27;,&#x27;ready&#x27;,&#x27;failed&#x27;,&#x27;missing&#x27;,&#x27;revoking&#x27;)) NOT NULL
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,storage_id) REFERENCES storage (space_id,id)
+FOREIGN KEY (space_id,uploader_id) REFERENCES members (space_id,id)
+UNIQUE (space_id,storage_id,provider_key)
+
+CREATE INDEX ix_assets_39 ON assets (space_id,uploader_id);</pre></details><details id="journal_media"><summary><b>journal_media</b>Lampiran jurnal hanya di ruang pribadi penulis</summary><p>RK-09 RK-31</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL DEFAULT &#x27;personal&#x27; CHECK (space_kind=&#x27;personal&#x27;)
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+journal_id uuid NOT NULL
+asset_id uuid NOT NULL
+author_profile uuid NOT NULL
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (journal_id) REFERENCES journals (id)
+FOREIGN KEY (space_id,asset_id) REFERENCES assets (space_id,id)
+FOREIGN KEY (journal_id,author_profile) REFERENCES journals (id,author_id)
+UNIQUE (space_id,asset_id)
+
+CREATE INDEX ix_journal_media_40 ON journal_media (journal_id);</pre></details><details id="resources"><summary><b>resources</b>Induk untuk konten dengan daftar pembaca</summary><p>RK-20 RK-22 RK-27 RK-28 RK-29 RK-30</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+deleted_at timestamptz
+creator_id uuid NOT NULL
+kind text CHECK (kind IN (&#x27;album&#x27;,&#x27;capsule&#x27;,&#x27;recipe&#x27;,&#x27;medical&#x27;,&#x27;document&#x27;,&#x27;emergency&#x27;)) NOT NULL
+title_cipher bytea NOT NULL
+unlock_at timestamptz
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,creator_id) REFERENCES members (space_id,id)
+CHECK ((kind=&#x27;capsule&#x27;)=(unlock_at IS NOT NULL))
+
+CREATE INDEX ix_resources_41 ON resources (space_id,creator_id);</pre></details><details id="recipients"><summary><b>recipients</b>Izin baca untuk satu anggota</summary><p>RK-20 RK-22 RK-27 RK-30</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+resource_id uuid NOT NULL
+member_id uuid NOT NULL
+revoked_at timestamptz
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,resource_id) REFERENCES resources (space_id,id)
+FOREIGN KEY (space_id,member_id) REFERENCES members (space_id,id)
+UNIQUE (space_id,resource_id,member_id)
+
+CREATE INDEX ix_recipients_42 ON recipients (space_id,member_id);</pre></details><details id="resource_files"><summary><b>resource_files</b>Berkas album, audio, dokumen atau kapsul</summary><p>RK-20 RK-28 RK-31</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+deleted_at timestamptz
+resource_id uuid NOT NULL
+asset_id uuid NOT NULL
+caption_cipher bytea
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,resource_id) REFERENCES resources (space_id,id)
+FOREIGN KEY (space_id,asset_id) REFERENCES assets (space_id,id)
+UNIQUE (space_id,asset_id)
+
+CREATE INDEX ix_resource_files_43 ON resource_files (space_id,resource_id);</pre></details><details id="albums"><summary><b>albums</b>Album dapat terhubung ke agenda</summary><p>RK-20 RK-32</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+resource_id uuid NOT NULL
+event_id uuid
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,resource_id) REFERENCES resources (space_id,id)
+FOREIGN KEY (space_id,event_id) REFERENCES events (space_id,id)
+UNIQUE (space_id,resource_id)
+
+CREATE INDEX ix_albums_44 ON albums (space_id,event_id);</pre></details><details id="capsules"><summary><b>capsules</b>Pesan yang terkunci hingga waktu buka</summary><p>RK-30</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+resource_id uuid NOT NULL
+message_cipher bytea NOT NULL
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,resource_id) REFERENCES resources (space_id,id)
+UNIQUE (space_id,resource_id)
+</pre></details><details id="recipes"><summary><b>recipes</b>Resep, takaran dan langkah</summary><p>RK-29</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+resource_id uuid NOT NULL
+servings integer CHECK (servings&gt;0) NOT NULL
+ingredients jsonb NOT NULL
+steps jsonb NOT NULL
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,resource_id) REFERENCES resources (space_id,id)
+UNIQUE (space_id,resource_id)
+</pre></details><details id="sensitive_records"><summary><b>sensitive_records</b>Detail kesehatan, dokumen atau kartu darurat</summary><p>RK-22 RK-27 RK-28</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+resource_id uuid NOT NULL
+subject_id uuid NOT NULL
+payload_cipher bytea NOT NULL
+expires_on date
+reminder_at timestamptz
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,resource_id) REFERENCES resources (space_id,id)
+FOREIGN KEY (space_id,subject_id) REFERENCES members (space_id,id)
+UNIQUE (space_id,resource_id)
+
+CREATE INDEX ix_sensitive_records_45 ON sensitive_records (space_id,subject_id);</pre></details><details id="recaps"><summary><b>recaps</b>Rekap yang disusun ulang untuk penerima</summary><p>RK-32</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL CHECK (space_kind IN (&#x27;core&#x27;,&#x27;extended&#x27;))
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+recipient_id uuid NOT NULL
+period_start date NOT NULL
+period_end date NOT NULL
+generated_at timestamptz
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,recipient_id) REFERENCES members (space_id,id)
+CHECK (period_end&gt;period_start)
+UNIQUE (space_id,recipient_id,period_start,period_end)
+</pre></details><details id="suggestions"><summary><b>suggestions</b>Kartu keluarga bersumber dari agenda, bukan jurnal</summary><p>RK-33</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+event_id uuid NOT NULL
+recipient_id uuid NOT NULL
+template_key text NOT NULL
+dismissed_at timestamptz
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,event_id) REFERENCES events (space_id,id)
+FOREIGN KEY (space_id,recipient_id) REFERENCES members (space_id,id)
+FOREIGN KEY (space_id,event_id,recipient_id) REFERENCES attendees (space_id,event_id,member_id)
+
+CREATE INDEX ix_suggestions_46 ON suggestions (space_id,event_id);
+CREATE INDEX ix_suggestions_47 ON suggestions (space_id,recipient_id);</pre></details></section><section id="g5"><button onclick="zoom(this)">Perbesar</button><h2>05 · Keuangan dan audit</h2><div class="graph"><svg width="446pt" height="347pt"
+ viewBox="0.00 0.00 446.40 347.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 340.2)">
+<title>G</title>
+<!-- wallets -->
+<g id="node1" class="node">
+<title>wallets</title>
+<path fill="#fae4d7" stroke="#c2d2c8" d="M238,-265C238,-265 197,-265 197,-265 191,-265 185,-259 185,-253 185,-253 185,-241 185,-241 185,-235 191,-229 197,-229 197,-229 238,-229 238,-229 244,-229 250,-235 250,-241 250,-241 250,-253 250,-253 250,-259 244,-265 238,-265"/>
+<text text-anchor="middle" x="217.5" y="-243.6" font-family="DM Sans" font-size="13.00" fill="#204537">wallets</text>
+</g>
+<!-- categories -->
+<g id="node2" class="node">
+<title>categories</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M420,-148C420,-148 358,-148 358,-148 352,-148 346,-142 346,-136 346,-136 346,-124 346,-124 346,-118 352,-112 358,-112 358,-112 420,-112 420,-112 426,-112 432,-118 432,-124 432,-124 432,-136 432,-136 432,-142 426,-148 420,-148"/>
+<text text-anchor="middle" x="389" y="-126.6" font-family="DM Sans" font-size="13.00" fill="#204537">categories</text>
+</g>
+<!-- budgets -->
+<g id="node3" class="node">
+<title>budgets</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M242,-36C242,-36 193,-36 193,-36 187,-36 181,-30 181,-24 181,-24 181,-12 181,-12 181,-6 187,0 193,0 193,0 242,0 242,0 248,0 254,-6 254,-12 254,-12 254,-24 254,-24 254,-30 248,-36 242,-36"/>
+<text text-anchor="middle" x="217.5" y="-14.6" font-family="DM Sans" font-size="13.00" fill="#204537">budgets</text>
+</g>
+<!-- budgets&#45;&gt;categories -->
+<g id="edge1" class="edge">
+<title>budgets&#45;&gt;categories</title>
+<path fill="none" stroke="#779487" d="M246.11,-36.24C275.75,-55.83 322.84,-86.94 354.55,-107.9"/>
+<polygon fill="#779487" stroke="#779487" points="353.49,-110.13 360.68,-111.95 356.19,-106.05 353.49,-110.13"/>
+<text text-anchor="middle" x="300" y="-89.8" font-family="DM Sans" font-size="9.00" fill="#38564a">category_id</text>
+</g>
+<!-- bills -->
+<g id="node4" class="node">
+<title>bills</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M232.5,-148C232.5,-148 202.5,-148 202.5,-148 196.5,-148 190.5,-142 190.5,-136 190.5,-136 190.5,-124 190.5,-124 190.5,-118 196.5,-112 202.5,-112 202.5,-112 232.5,-112 232.5,-112 238.5,-112 244.5,-118 244.5,-124 244.5,-124 244.5,-136 244.5,-136 244.5,-142 238.5,-148 232.5,-148"/>
+<text text-anchor="middle" x="217.5" y="-126.6" font-family="DM Sans" font-size="13.00" fill="#204537">bills</text>
+</g>
+<!-- bills&#45;&gt;categories -->
+<g id="edge2" class="edge">
+<title>bills&#45;&gt;categories</title>
+<path fill="none" stroke="#779487" d="M244.61,-130C269.54,-130 307.76,-130 338.46,-130"/>
+<polygon fill="#779487" stroke="#779487" points="338.69,-132.45 345.69,-130 338.69,-127.55 338.69,-132.45"/>
+<text text-anchor="middle" x="300" y="-132.8" font-family="DM Sans" font-size="9.00" fill="#38564a">category_id</text>
+</g>
+<!-- goals -->
+<g id="node5" class="node">
+<title>goals</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M55,-277C55,-277 25,-277 25,-277 19,-277 13,-271 13,-265 13,-265 13,-253 13,-253 13,-247 19,-241 25,-241 25,-241 55,-241 55,-241 61,-241 67,-247 67,-253 67,-253 67,-265 67,-265 67,-271 61,-277 55,-277"/>
+<text text-anchor="middle" x="40" y="-255.6" font-family="DM Sans" font-size="13.00" fill="#204537">goals</text>
+</g>
+<!-- goals&#45;&gt;wallets -->
+<g id="edge3" class="edge">
+<title>goals&#45;&gt;wallets</title>
+<path fill="none" stroke="#779487" d="M67.27,-257.2C96.52,-255.2 144.08,-251.95 177.63,-249.66"/>
+<polygon fill="#779487" stroke="#779487" points="178.18,-252.08 184.99,-249.15 177.84,-247.19 178.18,-252.08"/>
+<text text-anchor="middle" x="130.5" y="-256.8" font-family="DM Sans" font-size="9.00" fill="#38564a">wallet_id</text>
+</g>
+<!-- receipts -->
+<g id="node6" class="node">
+<title>receipts</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M242,-92C242,-92 193,-92 193,-92 187,-92 181,-86 181,-80 181,-80 181,-68 181,-68 181,-62 187,-56 193,-56 193,-56 242,-56 242,-56 248,-56 254,-62 254,-68 254,-68 254,-80 254,-80 254,-86 248,-92 242,-92"/>
+<text text-anchor="middle" x="217.5" y="-70.6" font-family="DM Sans" font-size="13.00" fill="#204537">receipts</text>
+</g>
+<!-- transfers -->
+<g id="node7" class="node">
+<title>transfers</title>
+<path fill="#fae4d7" stroke="#c2d2c8" d="M66.5,-193C66.5,-193 13.5,-193 13.5,-193 7.5,-193 1.5,-187 1.5,-181 1.5,-181 1.5,-169 1.5,-169 1.5,-163 7.5,-157 13.5,-157 13.5,-157 66.5,-157 66.5,-157 72.5,-157 78.5,-163 78.5,-169 78.5,-169 78.5,-181 78.5,-181 78.5,-187 72.5,-193 66.5,-193"/>
+<text text-anchor="middle" x="40" y="-171.6" font-family="DM Sans" font-size="13.00" fill="#204537">transfers</text>
+</g>
+<!-- transfers&#45;&gt;wallets -->
+<g id="edge4" class="edge">
+<title>transfers&#45;&gt;wallets</title>
+<path fill="none" stroke="#779487" d="M78.73,-191.1C85.79,-194.08 93.11,-197.15 100,-200 126.05,-210.77 155.49,-222.65 178.26,-231.76"/>
+<polygon fill="#779487" stroke="#779487" points="177.39,-234.06 184.79,-234.38 179.21,-229.51 177.39,-234.06"/>
+<text text-anchor="middle" x="130.5" y="-226.8" font-family="DM Sans" font-size="9.00" fill="#38564a">from_id, to_id</text>
+</g>
+<!-- transfers&#45;&gt;categories -->
+<g id="edge5" class="edge">
+<title>transfers&#45;&gt;categories</title>
+<path fill="none" stroke="#779487" d="M78.64,-175.75C102.32,-175.88 133.5,-175.43 161,-173 235.09,-166.44 253.22,-160.36 326,-145 330.2,-144.11 334.54,-143.15 338.89,-142.16"/>
+<polygon fill="#779487" stroke="#779487" points="339.45,-144.55 345.72,-140.58 338.35,-139.77 339.45,-144.55"/>
+<text text-anchor="middle" x="217.5" y="-173.8" font-family="DM Sans" font-size="9.00" fill="#38564a">category_id</text>
+</g>
+<!-- transfers&#45;&gt;bills -->
+<g id="edge7" class="edge">
+<title>transfers&#45;&gt;bills</title>
+<path fill="none" stroke="#779487" d="M78.65,-165.35C109.79,-157.36 153.6,-146.13 183.41,-138.48"/>
+<polygon fill="#779487" stroke="#779487" points="184.13,-140.83 190.3,-136.72 182.91,-136.08 184.13,-140.83"/>
+<text text-anchor="middle" x="130.5" y="-161.8" font-family="DM Sans" font-size="9.00" fill="#38564a">bill_id</text>
+</g>
+<!-- transfers&#45;&gt;receipts -->
+<g id="edge6" class="edge">
+<title>transfers&#45;&gt;receipts</title>
+<path fill="none" stroke="#779487" d="M61.75,-156.99C72.7,-147.96 86.62,-137.24 100,-129 123.58,-114.49 151.59,-101.15 174.24,-91.25"/>
+<polygon fill="#779487" stroke="#779487" points="175.33,-93.45 180.78,-88.42 173.38,-88.95 175.33,-93.45"/>
+<text text-anchor="middle" x="130.5" y="-131.8" font-family="DM Sans" font-size="9.00" fill="#38564a">receipt_id</text>
+</g>
+<!-- audit_log -->
+<g id="node8" class="node">
+<title>audit_log</title>
+<path fill="#e6f0e8" stroke="#c2d2c8" d="M68,-333C68,-333 12,-333 12,-333 6,-333 0,-327 0,-321 0,-321 0,-309 0,-309 0,-303 6,-297 12,-297 12,-297 68,-297 68,-297 74,-297 80,-303 80,-309 80,-309 80,-321 80,-321 80,-327 74,-333 68,-333"/>
+<text text-anchor="middle" x="40" y="-311.6" font-family="DM Sans" font-size="13.00" fill="#204537">audit_log</text>
+</g>
+</g>
+</svg>
+</div><details id="wallets"><summary><b>wallets</b>Kas, jajan, tabungan dan akun lawan eksternal</summary><p>RK-16 RK-17 RK-18</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL DEFAULT &#x27;core&#x27; CHECK (space_kind=&#x27;core&#x27;)
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+child_id uuid
+kind text CHECK (kind IN (&#x27;cash&#x27;,&#x27;allowance&#x27;,&#x27;saving&#x27;,&#x27;external&#x27;)) NOT NULL
+label text NOT NULL
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,child_id) REFERENCES members (space_id,id)
+CHECK ((kind=&#x27;allowance&#x27;)=(child_id IS NOT NULL))
+
+CREATE INDEX ix_wallets_48 ON wallets (space_id,child_id);
+CREATE UNIQUE INDEX ix_wallets_49 ON wallets (space_id,child_id) WHERE kind=&#x27;allowance&#x27;;</pre></details><details id="categories"><summary><b>categories</b>Kategori laporan dan anggaran</summary><p>RK-16</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL DEFAULT &#x27;core&#x27; CHECK (space_kind=&#x27;core&#x27;)
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+label text NOT NULL
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+UNIQUE (space_id,label)
+</pre></details><details id="budgets"><summary><b>budgets</b>Batas per bulan dan kategori</summary><p>RK-16</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL DEFAULT &#x27;core&#x27; CHECK (space_kind=&#x27;core&#x27;)
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+category_id uuid NOT NULL
+month_start date NOT NULL
+limit_idr bigint CHECK (limit_idr&gt;=0) NOT NULL
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,category_id) REFERENCES categories (space_id,id)
+UNIQUE (space_id,month_start,category_id)
+
+CREATE INDEX ix_budgets_50 ON budgets (space_id,category_id);</pre></details><details id="bills"><summary><b>bills</b>Tagihan berulang</summary><p>RK-16</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL DEFAULT &#x27;core&#x27; CHECK (space_kind=&#x27;core&#x27;)
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+deleted_at timestamptz
+creator_id uuid NOT NULL
+category_id uuid NOT NULL
+title text NOT NULL
+amount_idr bigint CHECK (amount_idr&gt;0) NOT NULL
+due_at timestamptz NOT NULL
+rrule text
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,creator_id) REFERENCES members (space_id,id)
+FOREIGN KEY (space_id,category_id) REFERENCES categories (space_id,id)
+
+CREATE INDEX ix_bills_51 ON bills (space_id,creator_id);
+CREATE INDEX ix_bills_52 ON bills (space_id,category_id);</pre></details><details id="goals"><summary><b>goals</b>Target tabungan, progres dari mutasi</summary><p>RK-18</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL DEFAULT &#x27;core&#x27; CHECK (space_kind=&#x27;core&#x27;)
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+wallet_id uuid NOT NULL
+creator_id uuid NOT NULL
+target_idr bigint CHECK (target_idr&gt;0) NOT NULL
+deadline date
+archived_at timestamptz
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,wallet_id) REFERENCES wallets (space_id,id)
+FOREIGN KEY (space_id,creator_id) REFERENCES members (space_id,id)
+UNIQUE (space_id,wallet_id)
+
+CREATE INDEX ix_goals_53 ON goals (space_id,creator_id);</pre></details><details id="receipts"><summary><b>receipts</b>Hasil scan sementara milik pengunggah</summary><p>RK-19</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL DEFAULT &#x27;core&#x27; CHECK (space_kind=&#x27;core&#x27;)
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+asset_id uuid NOT NULL
+creator_id uuid NOT NULL
+preview_cipher bytea
+status text DEFAULT &#x27;draft&#x27; CHECK (status IN (&#x27;draft&#x27;,&#x27;confirmed&#x27;,&#x27;cancelled&#x27;,&#x27;failed&#x27;)) NOT NULL
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,asset_id) REFERENCES assets (space_id,id)
+FOREIGN KEY (space_id,creator_id) REFERENCES members (space_id,id)
+UNIQUE (space_id,asset_id)
+
+CREATE INDEX ix_receipts_54 ON receipts (space_id,creator_id);</pre></details><details id="transfers"><summary><b>transfers</b>Mutasi dua sisi, append-only dalam rupiah</summary><p>RK-16 RK-17 RK-18 RK-19</p><pre>space_id uuid NOT NULL
+space_kind text NOT NULL DEFAULT &#x27;core&#x27; CHECK (space_kind=&#x27;core&#x27;)
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+from_id uuid NOT NULL
+to_id uuid NOT NULL
+actor_id uuid NOT NULL
+category_id uuid
+receipt_id uuid
+bill_id uuid
+amount_idr bigint CHECK (amount_idr&gt;0) NOT NULL
+posted_at timestamptz DEFAULT now() NOT NULL
+request_key uuid NOT NULL
+reverses_id uuid
+note_cipher bytea
+
+FOREIGN KEY (space_id,space_kind) REFERENCES spaces (id,kind)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,from_id) REFERENCES wallets (space_id,id)
+FOREIGN KEY (space_id,to_id) REFERENCES wallets (space_id,id)
+FOREIGN KEY (space_id,actor_id) REFERENCES members (space_id,id)
+FOREIGN KEY (space_id,category_id) REFERENCES categories (space_id,id)
+FOREIGN KEY (space_id,receipt_id) REFERENCES receipts (space_id,id)
+FOREIGN KEY (space_id,bill_id) REFERENCES bills (space_id,id)
+CHECK (from_id&lt;&gt;to_id)
+UNIQUE (space_id,request_key)
+UNIQUE (space_id,receipt_id)
+UNIQUE (space_id,reverses_id)
+FOREIGN KEY (space_id,reverses_id) REFERENCES transfers (space_id,id)
+
+CREATE INDEX ix_transfers_55 ON transfers (space_id,from_id);
+CREATE INDEX ix_transfers_56 ON transfers (space_id,to_id);
+CREATE INDEX ix_transfers_57 ON transfers (space_id,actor_id);
+CREATE INDEX ix_transfers_58 ON transfers (space_id,category_id);
+CREATE INDEX ix_transfers_59 ON transfers (space_id,bill_id);
+CREATE INDEX ix_transfers_60 ON transfers (space_id,posted_at DESC);</pre></details><details id="audit_log"><summary><b>audit_log</b>Jejak perubahan tanpa teks privat</summary><p>RK-06 RK-16</p><pre>space_id uuid NOT NULL
+id uuid NOT NULL DEFAULT gen_random_uuid()
+created_at timestamptz NOT NULL DEFAULT now()
+actor_id uuid
+action text NOT NULL
+object_type text NOT NULL
+object_id uuid NOT NULL
+outcome text NOT NULL
+
+FOREIGN KEY (space_id) REFERENCES spaces (id)
+PRIMARY KEY (space_id,id)
+FOREIGN KEY (space_id,actor_id) REFERENCES members (space_id,id)
+
+CREATE INDEX ix_audit_log_61 ON audit_log (space_id,actor_id);
+CREATE INDEX ix_audit_log_62 ON audit_log (space_id,created_at DESC);</pre></details></section><h2 id="mod">Indeks modul</h2><table><tr><th>Modul</th><th>Tabel terkait</th></tr><tr><td>RK-01 · Autentikasi</td><td><span onclick="jump('accounts')" style="text-decoration:underline;cursor:pointer">accounts</span> · <span onclick="jump('identities')" style="text-decoration:underline;cursor:pointer">identities</span> · <span onclick="jump('sessions')" style="text-decoration:underline;cursor:pointer">sessions</span></td></tr><tr><td>RK-02 · Profil</td><td><span onclick="jump('profiles')" style="text-decoration:underline;cursor:pointer">profiles</span> · <span onclick="jump('accounts')" style="text-decoration:underline;cursor:pointer">accounts</span></td></tr><tr><td>RK-03 · Keluarga</td><td><span onclick="jump('spaces')" style="text-decoration:underline;cursor:pointer">spaces</span> · <span onclick="jump('members')" style="text-decoration:underline;cursor:pointer">members</span></td></tr><tr><td>RK-04 · Pindah ruang</td><td><span onclick="jump('sessions')" style="text-decoration:underline;cursor:pointer">sessions</span> · <span onclick="jump('spaces')" style="text-decoration:underline;cursor:pointer">spaces</span> · <span onclick="jump('members')" style="text-decoration:underline;cursor:pointer">members</span></td></tr><tr><td>RK-05 · Undangan QR</td><td><span onclick="jump('invites')" style="text-decoration:underline;cursor:pointer">invites</span> · <span onclick="jump('join_requests')" style="text-decoration:underline;cursor:pointer">join_requests</span></td></tr><tr><td>RK-06 · Hak akses</td><td><span onclick="jump('members')" style="text-decoration:underline;cursor:pointer">members</span> · <span onclick="jump('guardians')" style="text-decoration:underline;cursor:pointer">guardians</span> · <span onclick="jump('audit_log')" style="text-decoration:underline;cursor:pointer">audit_log</span></td></tr><tr><td>RK-07 · Beranda adaptif</td><td><span onclick="jump('profiles')" style="text-decoration:underline;cursor:pointer">profiles</span> · <span onclick="jump('members')" style="text-decoration:underline;cursor:pointer">members</span> · <span onclick="jump('events')" style="text-decoration:underline;cursor:pointer">events</span></td></tr><tr><td>RK-08 · Daily Mood</td><td><span onclick="jump('journals')" style="text-decoration:underline;cursor:pointer">journals</span> · <span onclick="jump('journal_grants')" style="text-decoration:underline;cursor:pointer">journal_grants</span></td></tr><tr><td>RK-09 · Diary</td><td><span onclick="jump('journals')" style="text-decoration:underline;cursor:pointer">journals</span> · <span onclick="jump('journal_grants')" style="text-decoration:underline;cursor:pointer">journal_grants</span> · <span onclick="jump('journal_media')" style="text-decoration:underline;cursor:pointer">journal_media</span></td></tr><tr><td>RK-10 · Kalender</td><td><span onclick="jump('events')" style="text-decoration:underline;cursor:pointer">events</span> · <span onclick="jump('attendees')" style="text-decoration:underline;cursor:pointer">attendees</span></td></tr><tr><td>RK-11 · Hari spesial</td><td><span onclick="jump('events')" style="text-decoration:underline;cursor:pointer">events</span></td></tr><tr><td>RK-12 · Notifikasi</td><td><span onclick="jump('notifications')" style="text-decoration:underline;cursor:pointer">notifications</span> · <span onclick="jump('preferences')" style="text-decoration:underline;cursor:pointer">preferences</span></td></tr><tr><td>RK-13 · Panduan</td><td><span onclick="jump('articles')" style="text-decoration:underline;cursor:pointer">articles</span></td></tr><tr><td>RK-14 · Refleksi AI</td><td><span onclick="jump('consents')" style="text-decoration:underline;cursor:pointer">consents</span> · <span onclick="jump('journals')" style="text-decoration:underline;cursor:pointer">journals</span> · <span onclick="jump('reflections')" style="text-decoration:underline;cursor:pointer">reflections</span></td></tr><tr><td>RK-15 · Google Drive</td><td><span onclick="jump('drive_links')" style="text-decoration:underline;cursor:pointer">drive_links</span> · <span onclick="jump('storage')" style="text-decoration:underline;cursor:pointer">storage</span> · <span onclick="jump('assets')" style="text-decoration:underline;cursor:pointer">assets</span></td></tr><tr><td>RK-16 · Keuangan</td><td><span onclick="jump('wallets')" style="text-decoration:underline;cursor:pointer">wallets</span> · <span onclick="jump('transfers')" style="text-decoration:underline;cursor:pointer">transfers</span> · <span onclick="jump('categories')" style="text-decoration:underline;cursor:pointer">categories</span> · <span onclick="jump('budgets')" style="text-decoration:underline;cursor:pointer">budgets</span> · <span onclick="jump('bills')" style="text-decoration:underline;cursor:pointer">bills</span> · <span onclick="jump('audit_log')" style="text-decoration:underline;cursor:pointer">audit_log</span></td></tr><tr><td>RK-17 · Uang jajan</td><td><span onclick="jump('guardians')" style="text-decoration:underline;cursor:pointer">guardians</span> · <span onclick="jump('wallets')" style="text-decoration:underline;cursor:pointer">wallets</span> · <span onclick="jump('transfers')" style="text-decoration:underline;cursor:pointer">transfers</span></td></tr><tr><td>RK-18 · Tabungan</td><td><span onclick="jump('goals')" style="text-decoration:underline;cursor:pointer">goals</span> · <span onclick="jump('wallets')" style="text-decoration:underline;cursor:pointer">wallets</span> · <span onclick="jump('transfers')" style="text-decoration:underline;cursor:pointer">transfers</span></td></tr><tr><td>RK-19 · Scan struk</td><td><span onclick="jump('receipts')" style="text-decoration:underline;cursor:pointer">receipts</span> · <span onclick="jump('assets')" style="text-decoration:underline;cursor:pointer">assets</span> · <span onclick="jump('transfers')" style="text-decoration:underline;cursor:pointer">transfers</span></td></tr><tr><td>RK-20 · Kenangan</td><td><span onclick="jump('albums')" style="text-decoration:underline;cursor:pointer">albums</span> · <span onclick="jump('resources')" style="text-decoration:underline;cursor:pointer">resources</span> · <span onclick="jump('resource_files')" style="text-decoration:underline;cursor:pointer">resource_files</span> · <span onclick="jump('recipients')" style="text-decoration:underline;cursor:pointer">recipients</span></td></tr><tr><td>RK-21 · Liburan</td><td><span onclick="jump('trips')" style="text-decoration:underline;cursor:pointer">trips</span> · <span onclick="jump('trip_items')" style="text-decoration:underline;cursor:pointer">trip_items</span> · <span onclick="jump('events')" style="text-decoration:underline;cursor:pointer">events</span> · <span onclick="jump('attendees')" style="text-decoration:underline;cursor:pointer">attendees</span></td></tr><tr><td>RK-22 · Darurat</td><td><span onclick="jump('resources')" style="text-decoration:underline;cursor:pointer">resources</span> · <span onclick="jump('sensitive_records')" style="text-decoration:underline;cursor:pointer">sensitive_records</span> · <span onclick="jump('recipients')" style="text-decoration:underline;cursor:pointer">recipients</span></td></tr><tr><td>RK-23 · Tugas</td><td><span onclick="jump('tasks')" style="text-decoration:underline;cursor:pointer">tasks</span> · <span onclick="jump('task_runs')" style="text-decoration:underline;cursor:pointer">task_runs</span></td></tr><tr><td>RK-24 · Belanja</td><td><span onclick="jump('shopping')" style="text-decoration:underline;cursor:pointer">shopping</span></td></tr><tr><td>RK-25 · Voting</td><td><span onclick="jump('polls')" style="text-decoration:underline;cursor:pointer">polls</span> · <span onclick="jump('options')" style="text-decoration:underline;cursor:pointer">options</span> · <span onclick="jump('ballots')" style="text-decoration:underline;cursor:pointer">ballots</span></td></tr><tr><td>RK-26 · Silsilah</td><td><span onclick="jump('kinships')" style="text-decoration:underline;cursor:pointer">kinships</span> · <span onclick="jump('profiles')" style="text-decoration:underline;cursor:pointer">profiles</span></td></tr><tr><td>RK-27 · Kesehatan</td><td><span onclick="jump('sensitive_records')" style="text-decoration:underline;cursor:pointer">sensitive_records</span> · <span onclick="jump('resources')" style="text-decoration:underline;cursor:pointer">resources</span> · <span onclick="jump('recipients')" style="text-decoration:underline;cursor:pointer">recipients</span></td></tr><tr><td>RK-28 · Dokumen</td><td><span onclick="jump('sensitive_records')" style="text-decoration:underline;cursor:pointer">sensitive_records</span> · <span onclick="jump('resources')" style="text-decoration:underline;cursor:pointer">resources</span> · <span onclick="jump('resource_files')" style="text-decoration:underline;cursor:pointer">resource_files</span> · <span onclick="jump('assets')" style="text-decoration:underline;cursor:pointer">assets</span></td></tr><tr><td>RK-29 · Resep</td><td><span onclick="jump('recipes')" style="text-decoration:underline;cursor:pointer">recipes</span> · <span onclick="jump('resources')" style="text-decoration:underline;cursor:pointer">resources</span> · <span onclick="jump('shopping')" style="text-decoration:underline;cursor:pointer">shopping</span></td></tr><tr><td>RK-30 · Kapsul waktu</td><td><span onclick="jump('capsules')" style="text-decoration:underline;cursor:pointer">capsules</span> · <span onclick="jump('resources')" style="text-decoration:underline;cursor:pointer">resources</span> · <span onclick="jump('recipients')" style="text-decoration:underline;cursor:pointer">recipients</span></td></tr><tr><td>RK-31 · Rekaman suara</td><td><span onclick="jump('journal_media')" style="text-decoration:underline;cursor:pointer">journal_media</span> · <span onclick="jump('resource_files')" style="text-decoration:underline;cursor:pointer">resource_files</span> · <span onclick="jump('assets')" style="text-decoration:underline;cursor:pointer">assets</span></td></tr><tr><td>RK-32 · Rekap keluarga</td><td><span onclick="jump('recaps')" style="text-decoration:underline;cursor:pointer">recaps</span> · <span onclick="jump('events')" style="text-decoration:underline;cursor:pointer">events</span> · <span onclick="jump('albums')" style="text-decoration:underline;cursor:pointer">albums</span></td></tr><tr><td>RK-33 · Saran lanjutan</td><td><span onclick="jump('suggestions')" style="text-decoration:underline;cursor:pointer">suggestions</span> · <span onclick="jump('events')" style="text-decoration:underline;cursor:pointer">events</span> · <span onclick="jump('attendees')" style="text-decoration:underline;cursor:pointer">attendees</span></td></tr></table></main><script>
+let q=document.querySelector('#q');function filter(){let n=0;document.querySelectorAll('section').forEach(s=>{let visible=false;s.querySelectorAll('details').forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(q.value.trim().toLowerCase());if(!d.hidden){visible=true;n++}});s.hidden=!visible;s.querySelector('.graph').hidden=!!q.value;s.querySelector('button').hidden=!!q.value});document.querySelector('#count').innerText=n+' tabel ditemukan'}q.oninput=filter;function jump(t){q.value='';filter();let d=document.getElementById(t);d.open=true;d.scrollIntoView()}function zoom(b){let v=b.parentNode.querySelector('svg');let z=v.style.minWidth;v.style.minWidth=z?'':'1450px';v.style.maxHeight=z?'':'none';b.textContent=z?'Perbesar':'Perkecil'}filter()</script></html>

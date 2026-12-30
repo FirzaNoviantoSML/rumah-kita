@@ -1,0 +1,5 @@
+{
+  "name":"@rk/contracts","version":"0.1.0","private":true,
+  "types":"index.d.ts","scripts":{"generate":"openapi-typescript ../../docs/10/openapi.json -o api.generated.ts","typecheck":"tsc --noEmit"},
+  "devDependencies":{"openapi-typescript":"^7.8.0","typescript":"^5.9.3","@rk/config":"workspace:*"}
+}

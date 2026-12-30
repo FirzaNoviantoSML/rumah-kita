@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  sharp: true
+  '@nestjs/core': false
+verifyDepsBeforeRun: false

@@ -1,0 +1,10 @@
+{
+  "version":"2.0.0",
+  "tasks":[
+    {"label":"RumahKita · Install","type":"shell","command":"pnpm install","problemMatcher":[]},
+    {"label":"RumahKita · Siapkan DB","type":"shell","command":"pnpm run setup","problemMatcher":[]},
+    {"label":"RumahKita · Web + API","type":"shell","command":"pnpm dev","problemMatcher":[],"isBackground":true},
+    {"label":"RumahKita · Cek koneksi","type":"shell","command":"pnpm smoke","problemMatcher":[]},
+    {"label":"RumahKita · Test","type":"shell","command":"pnpm test","group":"test","problemMatcher":[]}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "@rk/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "pnpm run build && concurrently -k \"tsc --watch --preserveWatchOutput\" \"node --watch dist/main.js\"",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test dist/test-build/tests/*.test.js",
+    "db:runtime": "pnpm run build && node dist/database.js runtime",
+    "db:migrate": "pnpm run build && node dist/database.js migrate",
+    "db:seed": "pnpm run build && node dist/database.js seed",
+    "db:test": "pnpm run build && node dist/database.js test && node --test --test-concurrency=1 tests/*.mjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/typeorm": "^11.0.0",
+    "@rk/contracts": "workspace:*",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "dotenv": "^17.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^11.4.1",
+    "pg": "^8.16.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typeorm": "^0.3.27"
+  },
+  "devDependencies": {
+    "@rk/config": "workspace:*",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "concurrently": "^9.2.0",
+    "typescript": "^5.9.3"
+  }
+}

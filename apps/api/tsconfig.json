@@ -1,0 +1,5 @@
+{"extends":"../../packages/config/base.json","compilerOptions":{
+  "module":"Node16","moduleResolution":"Node16","experimentalDecorators":true,
+  "emitDecoratorMetadata":true,"outDir":"dist","rootDir":"src","declaration":false,
+  "sourceMap":true,"types":["node"]
+},"include":["src/**/*.ts"]}

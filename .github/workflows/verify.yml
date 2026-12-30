@@ -1,0 +1,86 @@
+name: Starter checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-stack:
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install -g pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install fastapi PyYAML "jsonschema[format]"
+      - run: python docs/10/validate.py
+      - run: python database/tests/check.py
+      - run: pnpm contracts
+      - run: git diff --exit-code -- packages/contracts/api.generated.ts
+      - run: pnpm test
+      - run: pnpm run setup
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm db:test
+      - name: Verify dev proxy recovery
+        run: pnpm smoke:proxy
+      - name: Verify local runtime
+        run: |
+          pnpm --filter @rk/api start > /tmp/rk-api.log 2>&1 &
+          pnpm --filter @rk/web exec next start --hostname 127.0.0.1 -p 3000 > /tmp/rk-web.log 2>&1 &
+          for attempt in {1..40}; do
+            if curl -fsS http://127.0.0.1:3000/api/v1/health; then break; fi
+            sleep 2
+          done
+          pnpm smoke || { cat /tmp/rk-api.log /tmp/rk-web.log; exit 1; }
+      - if: always()
+        run: pnpm db:stop
+  e2e:
+    # Memakai Postgres dan Mailpit milik runner sendiri (docker compose), tidak ada data bersama.
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      RK_OAUTH_MODE: mock
+      MAILPIT_URL: http://127.0.0.1:8025
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install -g pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run setup
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+      - name: Start API and web
+        run: |
+          pnpm --filter @rk/api start > /tmp/rk-api.log 2>&1 &
+          pnpm --filter @rk/web exec next start --hostname 127.0.0.1 -p 3000 > /tmp/rk-web.log 2>&1 &
+          for attempt in {1..40}; do
+            if curl -fsS http://127.0.0.1:3000/api/v1/health; then break; fi
+            sleep 2
+          done
+      - name: E2E (${{ matrix.browser }})
+        run: pnpm e2e ${{ matrix.browser }} || { cat /tmp/rk-api.log /tmp/rk-web.log; exit 1; }
+      - name: E2E akun anak (${{ matrix.browser }})
+        # Memakai basis milik runner. psql menyiapkan verifikasi ulang karena akun penyedia uji tidak punya kata sandi.
+        env:
+          RK_E2E_PSQL: "1"
+        run: |
+          set -a; . ./.env; set +a
+          export PGHOST=127.0.0.1 PGPORT="$POSTGRES_PORT" PGUSER="$POSTGRES_USER"
+          node scripts/child-e2e.mjs ${{ matrix.browser }} || { cat /tmp/rk-api.log /tmp/rk-web.log; exit 1; }
+      - if: always()
+        run: pnpm db:stop

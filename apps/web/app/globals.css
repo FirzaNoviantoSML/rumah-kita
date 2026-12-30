@@ -1,0 +1,161 @@
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 'DM Sans',Arial,sans-serif}
+h1,h2,h3{font-family:Lora,Georgia,serif;letter-spacing:-.035em;line-height:1.16}
+p{color:var(--muted)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.rk-nav{display:flex;align-items:center;gap:.5rem}
+.rk-top>a{text-decoration:none}
+.waiting{display:grid;place-items:center;min-height:100vh}
+
+/* Halaman awal */
+.landing .welcome{min-height:27.5rem;padding:clamp(2rem,5vw,3.5rem);background-size:min(56%,38rem) auto;background-position:right bottom}
+.landing .welcome>*{position:relative}
+.landing h1{font-size:clamp(2.5rem,5vw,4rem);margin:1rem 0}
+.landing .welcome p{max-width:28rem;font-size:1.125rem;color:var(--ink)}
+.landing .row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:1.5rem}
+.benefits h2{font-size:1.25rem;margin:.75rem 0 .25rem}
+.benefits p{margin:0}
+.benefits .badge{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:.875rem;background:var(--soft);color:var(--accent)}
+.landing-note{text-align:center;font-size:.875rem;margin:1.5rem 0 0}
+
+/* Formulir masuk dan pendaftaran */
+.rk-auth form{display:grid;gap:1rem;margin-top:1.5rem}
+.rk-field[data-invalid=true] input,.rk-field[data-invalid=true] select{border-color:var(--danger)}
+.rk-field .rk-field-error{color:var(--danger);font-weight:700}
+.forgot{justify-self:end;margin-top:-.5rem;font-size:.9375rem}
+.rk-socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.75rem;margin-top:1rem}
+.rk-auth .rk-divider{margin-top:1.25rem}
+.rk-auth>.rk-card>.rk-toast{margin-top:1rem}
+.alternative{margin:1.25rem 0 0;text-align:center}
+.resume{display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:.75rem;text-align:center}
+.privacy{display:flex;gap:.75rem;align-items:flex-start;font-weight:700}
+.privacy input{width:1.25rem;height:1.25rem;margin-top:.15rem;accent-color:var(--accent)}
+.privacy small{display:block;font-weight:400;color:var(--muted)}
+.timer{display:flex;align-items:center;gap:.5rem;color:var(--muted)}
+.help{display:block;margin-top:1rem;color:var(--muted)}
+.rk-note{margin:0;font-size:.9375rem}
+.rk-choices{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:.75rem}
+.rk-choice{display:flex;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--line);border-radius:1rem;
+  background:var(--card);color:var(--ink);text-decoration:none;min-height:4.25rem}
+a.rk-choice:hover{border-color:var(--accent)}
+.rk-choice>span{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;border-radius:.875rem;background:var(--soft);color:var(--accent)}
+.rk-choice strong{display:block}
+.rk-choice small{display:block;color:var(--muted)}
+.rk-choice[aria-disabled=true]{background:transparent;border-style:dashed}
+
+/* Kerangka aplikasi */
+.rk-shell{display:grid;grid-template-columns:15.5rem minmax(0,1fr);min-height:100vh}
+.rk-main{min-width:0}
+.rk-bar{display:flex;align-items:center;gap:1rem;min-height:5.5rem;padding:0 clamp(1rem,3vw,2rem);max-width:74rem;margin:auto}
+.rk-bar-brand,.rk-bar-picker,.rk-burger{display:none}
+.rk-crumb{margin:0;color:var(--muted)}
+.rk-crumb strong{color:var(--ink)}
+.rk-date{margin-left:auto;font-size:.875rem;color:var(--muted)}
+.rk-content{max-width:74rem;margin:auto;padding:0 clamp(1rem,3vw,2rem) 3rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+.rk-picker{display:grid;gap:.5rem;min-width:0}
+.rk-select{position:relative}
+.rk-select select{appearance:none;width:100%;min-height:2.875rem;padding:.5rem 2.25rem .5rem .875rem;border:1px solid color-mix(in srgb,var(--line),var(--muted) 30%);
+  border-radius:.8125rem;background:var(--card);color:var(--ink);font:700 .9375rem 'DM Sans',Arial,sans-serif}
+.rk-select svg{position:absolute;right:.75rem;top:50%;margin-top:-.5rem;width:1rem;height:1rem;pointer-events:none;color:var(--muted)}
+
+.rk-hero{border-radius:1.75rem;background:var(--peach) url('/rumah.svg') right bottom/auto 100% no-repeat;
+  padding:clamp(1.5rem,4vw,2.5rem);min-height:15.5rem;display:flex;flex-direction:column;justify-content:center}
+.rk-hero .rk-kicker{margin:0;color:var(--ink)}
+.rk-hero>*{max-width:min(56%,32rem)}
+.rk-hero h1{font-size:clamp(2rem,4vw,2.75rem);margin:.5rem 0;overflow-wrap:anywhere}
+.rk-hero p:last-child{margin:0;color:var(--ink);font-size:1.0625rem}
+.rk-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.25rem}
+.rk-content .rk-card h2{font-size:1.5rem;margin:0 0 .5rem}
+.rk-meta{margin:0;font-size:.875rem}
+.rk-empty{display:grid;justify-items:start;gap:.25rem;padding:1.25rem 0 .5rem}
+.rk-empty p{margin:0}
+.rk-empty-icon{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-bottom:.5rem;border-radius:.875rem;background:var(--sky);color:var(--ink)}
+.rk-journal{padding:1.5rem;border-radius:1.375rem;background:var(--soft)}
+.rk-journal h2{display:flex;align-items:center;gap:.5rem;font-size:1.5rem;margin:0 0 .5rem}
+.rk-journal p{margin:.25rem 0 0;color:var(--ink)}
+.rk-journal .rk-meta{color:var(--muted)}
+
+/* Lebar menengah: ilustrasi lebih kecil agar tidak menimpa teks */
+@media(min-width:37.51rem) and (max-width:75rem){
+  .rk-hero{background-size:min(58%,30rem) auto}
+  .rk-hero>*{max-width:48%}
+}
+
+/* Tablet: sidebar dapat ditutup */
+@media(max-width:63.99rem){
+  .rk-shell{display:block}
+  .rk-burger{display:inline-flex}
+  .rk-bar{min-height:4.75rem}
+  .rk-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Ponsel: tab bawah */
+@media(max-width:37.5rem){
+  .rk-burger,.rk-crumb,.rk-date{display:none!important}
+  .rk-bar{gap:.5rem;min-height:4.5rem;padding:0 1rem}
+  .rk-bar-brand{display:block}
+  .rk-bar-brand .rk-brand{font-size:0}
+  .rk-bar-brand .rk-brand img{width:2.5rem;height:2.5rem}
+  .rk-bar-picker{display:block;flex:1;min-width:0}
+  .rk-content{padding-bottom:6rem}
+  .rk-hero{min-height:0;padding:1.5rem 1.25rem 46vw;background-size:100% auto}
+  .rk-hero>*{max-width:none}
+}
+
+@media(max-width:48rem){.benefits{grid-template-columns:1fr}.landing .welcome{padding-bottom:46vw;background-size:100% auto;min-height:0}}
+@media(max-width:37.5rem){
+  .landing .welcome{min-height:0;padding:1.5rem 1.25rem 46vw;background-size:100% auto}
+  .rk-nav .rk-theme span{display:none}
+  .rk-nav{gap:.125rem}
+  .rk-nav .rk-btn{padding:.5rem .625rem}
+}
+#main:focus{outline:none}
+
+/* Pengaturan akun dan halaman pemulihan */
+.rk-stack{display:grid;gap:1rem}
+.rk-pagehead h1{font-size:clamp(1.875rem,4vw,2.5rem);margin:0}
+.rk-pagehead p{margin:.25rem 0 0}
+.rk-list{list-style:none;margin:0;padding:0}
+.rk-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.rk-flash:empty{display:none}
+.rk-panel .rk-socials{margin-top:0}
+.rk-dialog p{color:var(--muted);margin:.5rem 0 1rem}
+.rk-dialog form{display:grid;gap:1rem}
+.rk-auth .rk-notice{display:flex;gap:.625rem;align-items:flex-start;overflow-wrap:anywhere;min-width:0}
+.rk-auth .rk-notice svg{flex:none;margin-top:.15rem}
+
+/* Keluarga */
+.rk-family-label,.rk-family-nav,.rk-invite{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.rk-family-label{font-weight:700}
+.rk-family-nav{gap:.375rem;padding:.375rem;background:var(--card);border:1px solid var(--line);border-radius:1.125rem;width:fit-content;max-width:100%}
+.rk-family-nav a{font-weight:700;text-decoration:none;border-radius:.75rem;padding:.625rem 1rem;min-height:var(--control);max-width:100%}
+.rk-family-nav a:hover{background:var(--soft)}
+.rk-family-nav a[aria-current]{color:var(--on);background:var(--accent)}
+.rk-symbols{padding:0;border:0;margin:0;min-width:0}
+.rk-symbols legend{font-weight:700;font-size:.875rem;padding:0;margin-bottom:.5rem}
+.rk-symbols label{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;cursor:pointer}
+.rk-symbols input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.rk-invite{gap:1.5rem}
+.rk-invite svg,#qr-reader video{max-width:100%;height:auto!important;border-radius:1rem}
+.rk-invite details{margin-bottom:.75rem}
+.rk-invite summary{color:var(--accent);cursor:pointer;font-weight:700}
+#qr-reader{max-width:28rem;width:100%}
+.rk-content,.rk-auth,.rk-dialog,.rk-crumb,.rk-choice{overflow-wrap:anywhere}
+.rk-panel,.rk-stack,.rk-choices,.rk-row-main{grid-template-columns:minmax(0,1fr)}
+.rk-actions>*,.rk-invite>*,.rk-choice>div,.rk-row-actions,.rk-crumb{min-width:0;max-width:100%}
+.rk-btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.rk-family-nav a,.rk-symbols label{min-width:0}
+.rk-panel .rk-field input[type=file]{overflow:hidden}
+.rk-content .rk-panel p{margin:.25rem 0}
+@media(max-width:40rem){.rk-invite{justify-content:center}.rk-content .rk-panel{padding:1.125rem}.rk-family-nav a{padding:.625rem}}
+.rk-check{display:flex;gap:.75rem;align-items:flex-start;min-height:var(--control);cursor:pointer}
+.rk-check input{margin-top:.25rem;width:1.25rem;height:1.25rem;flex:none}
+.rk-diary-text{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.rk-field textarea{font:inherit;min-width:0;width:100%;padding:1rem;border-radius:1rem;color:inherit;background:transparent;border:1px solid var(--muted);resize:vertical}
+.rk-field select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--muted);border-radius:.75rem;min-height:var(--control);padding:.5rem}
+.rk-mood-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem;text-align:center}
+.rk-mood-calendar button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:.5rem;min-height:2.75rem;padding:0}
+.rk-mood-calendar button:disabled{opacity:.55}
+.rk-mood-calendar button[aria-pressed=true]{border-color:var(--accent);color:var(--on);background:var(--accent)}

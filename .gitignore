@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.next/
+coverage/
+*.tsbuildinfo
+*.log
+.DS_Store
+*.pem
+*.key
+__pycache__/
+next-env.d.ts
